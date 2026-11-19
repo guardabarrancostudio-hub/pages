@@ -656,6 +656,9 @@
       ciudad: String(ciudad || 'Chinandega').trim(),
       direccion: String(direccion || ciudad || 'Chinandega').trim(),
       telefono: String(telefono || '').trim(),
+      fechaRegistro: todayISO(),
+      registeredAt: new Date().toISOString(),
+      origen: opts.origen || 'Registro Web',
       favoritos: [],
       pedidos: [],
       giftCards: [],
@@ -718,7 +721,7 @@
     }
     const created = registerClientUser(
       { nombre: cleanName, correo: cleanEmail, pin: cleanPin, ciudad, direccion, telefono },
-      { setActive: false }
+      { setActive: false, origen: 'Panel Admin' }
     );
     if (!created.ok) return created;
     return { ok: true, user: created.user, isEdit: false };
@@ -1459,14 +1462,123 @@
     return state.data;
   }
 
+  // ---- Analítica de Clientes y Compras (CRM Admin) ----
+  function getClientAnalytics(userId) {
+    const user = getUserById(userId);
+    if (!user) return null;
+
+    const allOrders = (Array.isArray(user.pedidos) ? user.pedidos : []).slice().sort((a, b) => {
+      const ta = a.createdAt || a.fecha || '';
+      const tb = b.createdAt || b.fecha || '';
+      return tb.localeCompare(ta);
+    });
+
+    const activeOrders = allOrders.filter((o) => o.estado !== 'Cancelado');
+    const totalSpentNio = activeOrders.reduce((s, o) => s + (Number(o.totalNio) || 0), 0);
+    const purchasedItems = [];
+    let totalUnitsBought = 0;
+
+    allOrders.forEach((o) => {
+      (o.items || []).forEach((it) => {
+        const qty = Number(it.qty) || 1;
+        if (o.estado !== 'Cancelado') totalUnitsBought += qty;
+        purchasedItems.push({
+          orderId: o.id,
+          fecha: o.fecha,
+          estado: o.estado || 'Enviado por WhatsApp',
+          id: it.id,
+          nombre: it.nombre,
+          talla: it.talla || '—',
+          color: it.color || '—',
+          qty,
+          precio: Number(it.precio) || 0,
+          subtotalNio: (Number(it.precio) || 0) * qty,
+        });
+      });
+    });
+
+    const cartBucket = state.cartsByUserId && state.cartsByUserId[user.id];
+    const cartItems = cartBucket && Array.isArray(cartBucket.items) ? deepClone(cartBucket.items) : [];
+    const favoriteProducts = (Array.isArray(user.favoritos) ? user.favoritos : [])
+      .map((pid) => getProductById(pid))
+      .filter(Boolean);
+
+    return {
+      user,
+      orders: allOrders,
+      totalOrders: activeOrders.length,
+      totalOrdersAll: allOrders.length,
+      totalSpentNio: Math.round(totalSpentNio),
+      totalUnitsBought,
+      purchasedItems,
+      cartItems,
+      cartUnits: cartItems.reduce((s, i) => s + (Number(i.qty) || 1), 0),
+      favoriteProducts,
+      lastPurchaseDate: allOrders.length > 0 ? allOrders[0].fecha : null,
+    };
+  }
+
+  function getTopPurchasedProducts() {
+    const orders = getAllOrders().filter((o) => o.estado !== 'Cancelado');
+    const map = {};
+    orders.forEach((o) => {
+      (o.items || []).forEach((it) => {
+        const key = it.nombre || it.id || 'Artículo';
+        if (!map[key]) {
+          map[key] = {
+            id: it.id || '',
+            nombre: key,
+            units: 0,
+            revenueNio: 0,
+            buyers: new Set(),
+          };
+        }
+        const qty = Number(it.qty) || 1;
+        map[key].units += qty;
+        map[key].revenueNio += (Number(it.precio) || 0) * qty;
+        if (o.clienteNombre) map[key].buyers.add(o.clienteNombre);
+      });
+    });
+    return Object.values(map)
+      .map((entry) => ({
+        id: entry.id,
+        nombre: entry.nombre,
+        units: entry.units,
+        revenueNio: Math.round(entry.revenueNio),
+        buyersCount: entry.buyers.size,
+      }))
+      .sort((a, b) => b.units - a.units || b.revenueNio - a.revenueNio);
+  }
+
+  async function refreshFromStorage() {
+    await initStore();
+    return state.data;
+  }
+
   function subscribeExternalSync(callback) {
     if (typeof global.addEventListener !== 'function') return;
-    global.addEventListener('storage', async (ev) => {
+    let lastSyncTs = 0;
+    const runSync = async (source) => {
+      const now = Date.now();
+      if (source !== 'storage' && now - lastSyncTs < 400) return;
+      lastSyncTs = now;
+      await initStore();
+      if (typeof callback === 'function') callback(source);
+    };
+
+    global.addEventListener('storage', (ev) => {
       if (ev.key === STORAGE_KEY || ev.key === ADMIN_SESSION_KEY) {
-        await initStore();
-        if (typeof callback === 'function') callback(ev.key);
+        runSync('storage');
       }
     });
+
+    // En modo local (file://) o al cambiar de pestaña, refrescar al recuperar foco/visibilidad
+    global.addEventListener('focus', () => runSync('focus'));
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') runSync('visibility');
+      });
+    }
   }
 
   function getConfig() {
@@ -1551,6 +1663,9 @@
     getAllOrders,
     getOrderById,
     updateOrderStatus,
+    getClientAnalytics,
+    getTopPurchasedProducts,
+    refreshFromStorage,
     // Gift Cards
     getAllGiftCards,
     findGiftCardByCode,

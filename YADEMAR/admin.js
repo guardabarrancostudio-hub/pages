@@ -18,6 +18,7 @@
 
   let prodModalInstance = null;
   let clientModalInstance = null;
+  let clientDetailModalInstance = null;
   let orderModalInstance = null;
   let activeGcTheme = 'crimson';
   let isGcFlipped = false;
@@ -219,15 +220,103 @@
     const seasons = Store.getSeasons();
     const cards = Store.getAllGiftCards();
     const orders = Store.getAllOrders();
+    const clients = Store.getUsers().filter((u) => u.rol === 'cliente');
     const totalUnits = products.reduce((sum, p) => sum + (Number(p.stock) || 0), 0);
+    const activeOrders = orders.filter((o) => o.estado !== 'Cancelado');
+    const totalRevenue = activeOrders.reduce((s, o) => s + (Number(o.totalNio) || 0), 0);
+    const buyersCount = clients.filter((c) => {
+      const stats = Store.getClientAnalytics(c.id);
+      return stats && stats.totalOrders > 0;
+    }).length;
 
     $('kpiProducts').textContent = String(products.length);
     if ($('kpiTotalUnits')) {
       $('kpiTotalUnits').textContent = `${totalUnits} unidades en inventario`;
     }
-    $('kpiSeasons').textContent = String(seasons.length);
+    if ($('kpiClients')) $('kpiClients').textContent = String(clients.length);
+    if ($('kpiClientsSub')) {
+      $('kpiClientsSub').textContent = `${buyersCount} con compras realizadas`;
+    }
     $('kpiGiftCards').textContent = String(cards.length);
+    if ($('kpiSeasonsSub')) {
+      $('kpiSeasonsSub').textContent = `${seasons.length} temporadas activas`;
+    }
     $('kpiOrders').textContent = String(orders.length);
+    if ($('kpiTotalRevenue')) {
+      $('kpiTotalRevenue').textContent = `${Store.formatMoney(totalRevenue, 'NIO')} en ventas`;
+    }
+
+    // Últimos clientes registrados y sus compras
+    const recentClientsEl = $('dashRecentClients');
+    if (recentClientsEl) {
+      const sortedClients = clients.slice().sort((a, b) => {
+        const ta = a.registeredAt || a.fechaRegistro || '';
+        const tb = b.registeredAt || b.fechaRegistro || '';
+        if (tb !== ta) return tb.localeCompare(ta);
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      });
+      if (sortedClients.length === 0) {
+        recentClientsEl.innerHTML = `<div class="text-muted py-3 text-center">No hay clientes registrados todavía.</div>`;
+      } else {
+        recentClientsEl.innerHTML = sortedClients
+          .slice(0, 5)
+          .map((c) => {
+            const st = Store.getClientAnalytics(c.id);
+            const spent = st ? Store.formatMoney(st.totalSpentNio, 'NIO') : 'C$0';
+            const ordCount = st ? st.totalOrders : 0;
+            const bagCount = st ? st.cartUnits : 0;
+            return `
+              <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light border">
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark text-truncate">
+                    ${Store.escapeHtml(c.nombre)}
+                    ${c.origen === 'Registro Web' ? `<span class="badge text-bg-danger ms-1">Web</span>` : ''}
+                  </div>
+                  <div class="text-muted text-truncate" style="font-size:0.74rem;">
+                    ${Store.escapeHtml(c.correo)} &bull; ${ordCount} pedido(s)${bagCount > 0 ? ` &bull; ${bagCount} en bolsa` : ''}
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                  <span class="fw-bold text-danger">${spent}</span>
+                  <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2" data-view-client="${Store.escapeHtml(c.id)}">Ver</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        recentClientsEl.querySelectorAll('[data-view-client]').forEach((b) => {
+          b.addEventListener('click', () => openClientDetailModal(b.dataset.viewClient));
+        });
+      }
+    }
+
+    // Artículos más comprados
+    const topProductsEl = $('dashTopProducts');
+    if (topProductsEl) {
+      const topList = Store.getTopPurchasedProducts();
+      if (topList.length === 0) {
+        topProductsEl.innerHTML = `<div class="text-muted py-3 text-center">Aún no hay compras registradas para calcular tendencias.</div>`;
+      } else {
+        topProductsEl.innerHTML = topList
+          .slice(0, 5)
+          .map(
+            (item, idx) => `
+            <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light border">
+              <div class="min-w-0">
+                <span class="badge text-bg-dark me-1">#${idx + 1}</span>
+                <strong class="text-dark">${Store.escapeHtml(item.nombre)}</strong>
+                <div class="text-muted" style="font-size:0.74rem;">
+                  ${item.units} unidad(es) vendida(s) &bull; ${item.buyersCount} cliente(s)
+                </div>
+              </div>
+              <div class="fw-bold text-success flex-shrink-0">${Store.formatMoney(item.revenueNio, 'NIO')}</div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
 
     const recentCardsEl = $('dashRecentCards');
     if (cards.length === 0) {
@@ -1287,74 +1376,311 @@
     }
   }
 
+  // ---- Modal Ficha Completa del Cliente y Sus Compras ----
+  function openClientDetailModal(userId) {
+    const stats = Store.getClientAnalytics(userId);
+    if (!stats || !stats.user) return;
+    const u = stats.user;
+
+    $('clientDetailTitle').textContent = `${u.nombre}`;
+    const regText = u.fechaRegistro ? `Registrado el ${Store.formatDateDMY(u.fechaRegistro)} (${u.origen || 'Web'})` : 'Cuenta base de tienda';
+    $('clientDetailMeta').textContent = `${u.id} • ${u.correo} • ${regText}`;
+
+    const purchasedRows =
+      stats.purchasedItems.length === 0
+        ? `<tr><td colspan="5" class="text-center py-3 text-muted">Este cliente aún no ha realizado compras.</td></tr>`
+        : stats.purchasedItems
+            .map(
+              (it) => `
+              <tr>
+                <td>
+                  <button type="button" class="btn btn-sm btn-link p-0 fw-bold text-decoration-none" data-open-order-from-client="${Store.escapeHtml(it.orderId)}">${Store.escapeHtml(it.orderId)}</button>
+                  <div class="text-muted" style="font-size:0.72rem;">${Store.formatDateDMY(it.fecha)}</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">${Store.escapeHtml(it.nombre)}</div>
+                  <div class="text-muted" style="font-size:0.72rem;">Talla: ${Store.escapeHtml(it.talla)} &bull; Color: ${Store.escapeHtml(it.color)}</div>
+                </td>
+                <td class="text-center fw-bold">${it.qty}</td>
+                <td><span class="badge ${it.estado === 'Cancelado' ? 'text-bg-secondary' : 'text-bg-success'} rounded-pill">${Store.escapeHtml(it.estado)}</span></td>
+                <td class="text-end fw-bold">${Store.formatMoney(it.subtotalNio, 'NIO')}</td>
+              </tr>
+            `
+            )
+            .join('');
+
+    const cartHtml =
+      stats.cartItems.length === 0
+        ? `<div class="text-muted small">Sin artículos pendientes en bolsa.</div>`
+        : stats.cartItems
+            .map(
+              (c) => `
+              <div class="d-flex justify-content-between align-items-center p-2 rounded-2 bg-white border mb-1">
+                <span><strong>${c.qty}×</strong> ${Store.escapeHtml(c.nombre)} <small class="text-muted">(${Store.escapeHtml(c.talla)}, ${Store.escapeHtml(c.color)})</small></span>
+                <strong class="text-danger">${Store.formatMoney((Number(c.precio) || 0) * (Number(c.qty) || 1), 'NIO')}</strong>
+              </div>
+            `
+            )
+            .join('');
+
+    const favsHtml =
+      stats.favoriteProducts.length === 0
+        ? `<div class="text-muted small">Sin prendas guardadas en favoritos.</div>`
+        : `<div class="d-flex flex-wrap gap-1">${stats.favoriteProducts
+            .map((p) => `<span class="badge text-bg-light border text-dark">${Store.escapeHtml(p.nombre)} (${Store.formatMoney(p.precio, 'NIO')})</span>`)
+            .join('')}</div>`;
+
+    $('clientDetailBody').innerHTML = `
+      <div class="row g-2 mb-3">
+        <div class="col-6 col-md-3">
+          <div class="p-2 rounded-3 bg-light border text-center">
+            <div class="text-muted" style="font-size:0.72rem;">Pedidos activos</div>
+            <div class="fs-5 fw-bold">${stats.totalOrders}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-2 rounded-3 bg-light border text-center">
+            <div class="text-muted" style="font-size:0.72rem;">Total gastado</div>
+            <div class="fs-5 fw-bold text-danger">${Store.formatMoney(stats.totalSpentNio, 'NIO')}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-2 rounded-3 bg-light border text-center">
+            <div class="text-muted" style="font-size:0.72rem;">Unidades compradas</div>
+            <div class="fs-5 fw-bold">${stats.totalUnitsBought}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-2 rounded-3 bg-light border text-center">
+            <div class="text-muted" style="font-size:0.72rem;">En bolsa / Favs</div>
+            <div class="fs-5 fw-bold">${stats.cartUnits} / ${stats.favoriteProducts.length}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-3 bg-light border mb-3">
+        <div class="row g-2">
+          <div class="col-sm-6"><strong>WhatsApp:</strong> ${Store.escapeHtml(u.telefono || 'No registrado')}</div>
+          <div class="col-sm-6"><strong>Ciudad:</strong> ${Store.escapeHtml(u.ciudad || 'Chinandega')}</div>
+          <div class="col-12"><strong>Dirección:</strong> ${Store.escapeHtml(u.direccion || 'No registrada')}</div>
+        </div>
+      </div>
+
+      <h6 class="fw-bold mb-2"><i class="bi bi-bag-check text-success me-1"></i> Qué ha comprado</h6>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Pedido</th>
+              <th>Artículo</th>
+              <th class="text-center">Cant.</th>
+              <th>Estado</th>
+              <th class="text-end">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>${purchasedRows}</tbody>
+        </table>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 bg-light border h-100">
+            <h6 class="fw-bold small mb-2"><i class="bi bi-cart3 text-danger me-1"></i> En su bolsa actualmente</h6>
+            ${cartHtml}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 bg-light border h-100">
+            <h6 class="fw-bold small mb-2"><i class="bi bi-heart-fill text-danger me-1"></i> Prendas favoritas</h6>
+            ${favsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+
+    $('clientDetailBody')
+      .querySelectorAll('[data-open-order-from-client]')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (clientDetailModalInstance) clientDetailModalInstance.hide();
+          openOrderDetailModal(btn.dataset.openOrderFromClient);
+        });
+      });
+
+    const cleanPhone = String(u.telefono || '').replace(/[^\d]/g, '');
+    const wspBtn = $('btnClientDetailWsp');
+    if (wspBtn) {
+      const targetPhone =
+        cleanPhone.length === 8 ? `505${cleanPhone}` : cleanPhone || Store.getConfig().whatsapp || '50589563257';
+      const msg = `Hola ${u.nombre}, te escribimos de Yademar Boutique Chinandega.`;
+      wspBtn.href = `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    const modalEl = $('ydAdminClientDetailModal');
+    if (modalEl && window.bootstrap) {
+      clientDetailModalInstance = window.bootstrap.Modal.getOrCreateInstance(modalEl);
+      clientDetailModalInstance.show();
+    }
+  }
+
   function renderUsersAndOrders() {
     const usersBody = $('adminUsersTbody');
     if (usersBody) {
-      const users = Store.getUsers();
-      usersBody.innerHTML = users
-        .map((u) => {
-          const isAdm = u.rol === 'admin';
-          const actionsHtml = isAdm
-            ? `<span class="text-muted small">Protegido</span>`
-            : `
-                <button type="button" class="btn btn-sm btn-outline-dark me-1" data-edit-client="${Store.escapeHtml(u.id)}" title="Editar cliente">
-                  <i class="bi bi-pencil"></i>
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-danger" data-del-client="${Store.escapeHtml(u.id)}" title="Eliminar cliente">
-                  <i class="bi bi-trash3"></i>
-                </button>
+      const searchTerm = ($('adminClientSearch') ? $('adminClientSearch').value : '').trim().toLowerCase();
+      const filterVal = $('adminClientFilter') ? $('adminClientFilter').value : 'todos';
+
+      const enriched = Store.getUsers().map((u) => ({
+        user: u,
+        stats: Store.getClientAnalytics(u.id),
+      }));
+
+      // Mostrar clientes nuevos registrados primero y admin al final o según filtro
+      enriched.sort((a, b) => {
+        if (a.user.rol !== b.user.rol) return a.user.rol === 'cliente' ? -1 : 1;
+        const ta = a.user.registeredAt || a.user.fechaRegistro || '';
+        const tb = b.user.registeredAt || b.user.fechaRegistro || '';
+        if (tb !== ta) return tb.localeCompare(ta);
+        return String(b.user.id || '').localeCompare(String(a.user.id || ''));
+      });
+
+      const filtered = enriched.filter(({ user: u, stats }) => {
+        if (filterVal === 'clientes' && u.rol !== 'cliente') return false;
+        if (filterVal === 'compradores' && (!stats || stats.totalOrders === 0)) return false;
+        if (filterVal === 'bolsa' && (!stats || stats.cartUnits === 0)) return false;
+        if (searchTerm) {
+          const boughtNames = stats ? stats.purchasedItems.map((i) => i.nombre).join(' ') : '';
+          const bagNames = stats ? stats.cartItems.map((i) => i.nombre).join(' ') : '';
+          const hay = `${u.id} ${u.nombre} ${u.correo} ${u.telefono || ''} ${u.ciudad || ''} ${boughtNames} ${bagNames}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        usersBody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">No hay clientes que coincidan con la búsqueda.</td></tr>`;
+      } else {
+        usersBody.innerHTML = filtered
+          .map(({ user: u, stats }) => {
+            const isAdm = u.rol === 'admin';
+            const regBadge = u.fechaRegistro
+              ? `<span class="badge text-bg-light border text-dark ms-1">${Store.formatDateDMY(u.fechaRegistro)}</span>`
+              : '';
+            const originBadge =
+              u.origen === 'Registro Web'
+                ? `<span class="badge text-bg-danger bg-opacity-75 ms-1">Web</span>`
+                : '';
+
+            let activityHtml = `<span class="text-muted">Cuenta administrativa</span>`;
+            if (!isAdm && stats) {
+              const uniqueBought = [...new Set(stats.purchasedItems.filter((i) => i.estado !== 'Cancelado').map((i) => i.nombre))];
+              const previewBought =
+                uniqueBought.length > 0
+                  ? `<div class="text-dark mt-1" style="font-size:0.75rem;"><i class="bi bi-bag-check-fill text-success me-1"></i>${Store.escapeHtml(uniqueBought.slice(0, 2).join(', '))}${uniqueBought.length > 2 ? ` +${uniqueBought.length - 2} más` : ''}</div>`
+                  : `<div class="text-muted" style="font-size:0.74rem;">Sin compras aún</div>`;
+              const bagBadge =
+                stats.cartUnits > 0
+                  ? `<span class="badge text-bg-warning text-dark ms-1">${stats.cartUnits} en bolsa</span>`
+                  : '';
+              const favBadge =
+                stats.favoriteProducts.length > 0
+                  ? `<span class="badge text-bg-light border text-dark ms-1"><i class="bi bi-heart-fill text-danger"></i> ${stats.favoriteProducts.length}</span>`
+                  : '';
+
+              activityHtml = `
+                <div>
+                  <strong class="text-danger">${Store.formatMoney(stats.totalSpentNio, 'NIO')}</strong>
+                  <span class="text-muted">(${stats.totalOrders} pedido${stats.totalOrders === 1 ? '' : 's'})</span>
+                  ${bagBadge}${favBadge}
+                </div>
+                ${previewBought}
               `;
-          return `
-            <tr>
-              <td>
-                <div class="fw-semibold text-dark">${Store.escapeHtml(u.nombre)}</div>
-                <div class="text-muted" style="font-size:0.74rem;">${Store.escapeHtml(u.id)} &bull; ${Store.escapeHtml(u.ciudad || 'Chinandega')}</div>
-              </td>
-              <td>
-                <div>${Store.escapeHtml(u.correo)}</div>
-                <div class="text-muted" style="font-size:0.74rem;">${Store.escapeHtml(u.telefono || 'Sin tel.')}</div>
-              </td>
-              <td>
-                <span class="badge ${isAdm ? 'text-bg-danger' : 'text-bg-secondary'} rounded-pill text-uppercase">
-                  ${Store.escapeHtml(u.rol)}
-                </span>
-              </td>
-              <td class="text-end text-nowrap">${actionsHtml}</td>
-            </tr>
-          `;
-        })
-        .join('');
+            }
 
-      usersBody.querySelectorAll('[data-edit-client]').forEach((btn) => {
-        btn.addEventListener('click', () => openClientModal(btn.dataset.editClient));
-      });
+            const actionsHtml = isAdm
+              ? `<span class="text-muted small">Protegido</span>`
+              : `
+                  <button type="button" class="btn btn-sm btn-outline-primary me-1" data-view-client="${Store.escapeHtml(u.id)}" title="Ver compras y perfil">
+                    <i class="bi bi-bag-check me-1"></i>Compras
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-dark me-1" data-edit-client="${Store.escapeHtml(u.id)}" title="Editar cliente">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger" data-del-client="${Store.escapeHtml(u.id)}" title="Eliminar cliente">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                `;
+            return `
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">${Store.escapeHtml(u.nombre)}${originBadge}</div>
+                  <div class="text-muted" style="font-size:0.74rem;">${Store.escapeHtml(u.id)} &bull; ${Store.escapeHtml(u.ciudad || 'Chinandega')}${regBadge}</div>
+                </td>
+                <td>
+                  <div>${Store.escapeHtml(u.correo)}</div>
+                  <div class="text-muted" style="font-size:0.74rem;">${Store.escapeHtml(u.telefono || 'Sin tel.')}</div>
+                </td>
+                <td>${activityHtml}</td>
+                <td>
+                  <span class="badge ${isAdm ? 'text-bg-danger' : 'text-bg-secondary'} rounded-pill text-uppercase">
+                    ${Store.escapeHtml(u.rol)}
+                  </span>
+                </td>
+                <td class="text-end text-nowrap">${actionsHtml}</td>
+              </tr>
+            `;
+          })
+          .join('');
 
-      usersBody.querySelectorAll('[data-del-client]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const u = Store.getUserById(btn.dataset.delClient);
-          if (!u) return;
-          if (!window.confirm(`¿Eliminar al cliente "${u.nombre}" (${u.correo})?`)) return;
-          const res = Store.deleteClientUser(u.id);
-          if (!res.ok) {
-            Store.showToast(res.error, 'error');
-            return;
-          }
-          refreshAllPanels();
-          Store.showToast(`Cliente "${u.nombre}" eliminado`);
+        usersBody.querySelectorAll('[data-view-client]').forEach((btn) => {
+          btn.addEventListener('click', () => openClientDetailModal(btn.dataset.viewClient));
         });
-      });
+
+        usersBody.querySelectorAll('[data-edit-client]').forEach((btn) => {
+          btn.addEventListener('click', () => openClientModal(btn.dataset.editClient));
+        });
+
+        usersBody.querySelectorAll('[data-del-client]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const u = Store.getUserById(btn.dataset.delClient);
+            if (!u) return;
+            if (!window.confirm(`¿Eliminar al cliente "${u.nombre}" (${u.correo})?`)) return;
+            const res = Store.deleteClientUser(u.id);
+            if (!res.ok) {
+              Store.showToast(res.error, 'error');
+              return;
+            }
+            refreshAllPanels();
+            Store.showToast(`Cliente "${u.nombre}" eliminado`);
+          });
+        });
+      }
     }
 
     const ordersBody = $('adminOrdersTbody');
     if (ordersBody) {
-      const orders = Store.getAllOrders();
+      const orderTerm = ($('adminOrderSearch') ? $('adminOrderSearch').value : '').trim().toLowerCase();
+      let orders = Store.getAllOrders();
+      if (orderTerm) {
+        orders = orders.filter((o) => {
+          const itemStr = (o.items || []).map((it) => it.nombre).join(' ');
+          return `${o.id} ${o.clienteNombre || ''} ${o.clienteCorreo || ''} ${o.estado || ''} ${itemStr}`
+            .toLowerCase()
+            .includes(orderTerm);
+        });
+      }
+
       const statuses = ['Enviado por WhatsApp', 'Confirmado', 'En Preparación', 'Entregado', 'Cancelado'];
       if (orders.length === 0) {
-        ordersBody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Aún no hay pedidos registrados.</td></tr>`;
+        ordersBody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">No hay pedidos registrados que coincidan.</td></tr>`;
       } else {
         ordersBody.innerHTML = orders
           .map((o) => {
             const totalUnits = (o.items || []).reduce((s, it) => s + (Number(it.qty) || 1), 0);
+            const itemsSummary = (o.items || [])
+              .slice(0, 2)
+              .map((it) => `${it.qty || 1}× ${it.nombre}`)
+              .join(', ');
+            const moreCount = Math.max(0, (o.items || []).length - 2);
             const optionsHtml = statuses
               .map(
                 (st) =>
@@ -1371,7 +1697,11 @@
                 </td>
                 <td>
                   <div class="fw-semibold">${Store.escapeHtml(o.clienteNombre || 'Cliente')}</div>
-                  <div class="text-muted" style="font-size:0.74rem;">${totalUnits} ud(s) &bull; ${Store.escapeHtml(o.entregaTipo || 'Tienda')}</div>
+                  <div class="text-muted" style="font-size:0.74rem;">${Store.escapeHtml(o.entregaTipo || 'Tienda')}</div>
+                </td>
+                <td>
+                  <div class="text-dark">${Store.escapeHtml(itemsSummary || 'Ver detalle')}${moreCount > 0 ? ` <span class="text-muted">+${moreCount} más</span>` : ''}</div>
+                  <div class="text-muted" style="font-size:0.72rem;">${totalUnits} unidad(es)</div>
                 </td>
                 <td>
                   <select class="form-select form-select-sm" data-order-status="${Store.escapeHtml(o.id)}" aria-label="Estado del pedido ${Store.escapeHtml(o.id)}">
@@ -1407,6 +1737,25 @@
   function bindClientAdminHandlers() {
     const btnNewClient = $('btnOpenNewClientModal');
     if (btnNewClient) btnNewClient.addEventListener('click', () => openClientModal(null));
+
+    const cliSearch = $('adminClientSearch');
+    if (cliSearch) cliSearch.addEventListener('input', renderUsersAndOrders);
+    const cliFilter = $('adminClientFilter');
+    if (cliFilter) cliFilter.addEventListener('change', renderUsersAndOrders);
+    const ordSearch = $('adminOrderSearch');
+    if (ordSearch) ordSearch.addEventListener('input', renderUsersAndOrders);
+
+    const btnRefresh = $('btnAdminRefresh');
+    if (btnRefresh) {
+      btnRefresh.addEventListener('click', async () => {
+        await Store.refreshFromStorage();
+        populateSeasonSelects();
+        refreshAllPanels();
+        const clients = Store.getUsers().filter((u) => u.rol === 'cliente').length;
+        const orders = Store.getAllOrders().length;
+        Store.showToast(`Datos actualizados: ${clients} cliente(s) y ${orders} pedido(s)`, 'success');
+      });
+    }
 
     const form = $('adminClientForm');
     if (form) {
