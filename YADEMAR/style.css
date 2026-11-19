@@ -1143,6 +1143,13 @@ h1, h2, .yd-display-title {
   color: #FFFFFF;
 }
 
+@media (max-width: 991.98px) {
+  .yd-admin-nav-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
 .yd-kpi-card {
   background: #FFFFFF;
   border: 1px solid var(--yd-border);

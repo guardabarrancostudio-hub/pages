@@ -97,11 +97,11 @@
               <label for="gateRegCity" class="form-label small fw-semibold mb-1">Ciudad</label>
               <input type="text" class="form-control form-control-sm" id="gateRegCity" value="Chinandega">
             </div>
-            <div class="col-8">
+            <div class="col-12 col-sm-7">
               <label for="gateRegAddress" class="form-label small fw-semibold mb-1">Dirección</label>
               <input type="text" class="form-control form-control-sm" id="gateRegAddress" placeholder="Referencia para entrega">
             </div>
-            <div class="col-4">
+            <div class="col-12 col-sm-5">
               <label for="gateRegPin" class="form-label small fw-semibold mb-1">PIN (4+)</label>
               <div class="input-group input-group-sm">
                 <input type="password" class="form-control" id="gateRegPin" inputmode="numeric" minlength="4" placeholder="1234" required>
@@ -809,7 +809,12 @@
                 </div>
                 <div>
                   <label for="cliLoginPin" class="form-label small fw-semibold">PIN de acceso</label>
-                  <input type="password" class="form-control" id="cliLoginPin" placeholder="••••" required>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="cliLoginPin" inputmode="numeric" placeholder="••••" required>
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-pin="cliLoginPin" aria-label="Mostrar u ocultar PIN">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
                 </div>
                 <div class="alert alert-danger py-2 small d-none mb-0" id="cliLoginError"></div>
                 <button type="submit" class="btn btn-yd-dark w-100">Cambiar de perfil</button>
@@ -835,13 +840,18 @@
                   <label for="regCity" class="form-label small fw-semibold mb-1">Ciudad</label>
                   <input type="text" class="form-control form-control-sm" id="regCity" value="Chinandega">
                 </div>
-                <div class="col-8">
+                <div class="col-12 col-sm-7">
                   <label for="regAddress" class="form-label small fw-semibold mb-1">Dirección</label>
                   <input type="text" class="form-control form-control-sm" id="regAddress" placeholder="Referencia para entrega">
                 </div>
-                <div class="col-4">
+                <div class="col-12 col-sm-5">
                   <label for="regPin" class="form-label small fw-semibold mb-1">PIN (4+)</label>
-                  <input type="password" class="form-control form-control-sm" id="regPin" minlength="4" placeholder="1234" required>
+                  <div class="input-group input-group-sm">
+                    <input type="password" class="form-control" id="regPin" inputmode="numeric" minlength="4" placeholder="1234" required>
+                    <button class="btn btn-outline-secondary px-2" type="button" data-toggle-pin="regPin" aria-label="Mostrar u ocultar PIN">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
                 </div>
                 <div class="col-12">
                   <div class="alert alert-danger py-2 small d-none mb-0" id="cliRegError"></div>
