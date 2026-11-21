@@ -360,9 +360,24 @@
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         ui.search = searchInput.value;
+        document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.quickTerm === ui.search.trim().toLowerCase());
+        });
         renderCatalog();
       });
     }
+
+    document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const term = btn.dataset.quickTerm || '';
+        ui.search = term;
+        if (searchInput) searchInput.value = term;
+        document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((b) =>
+          b.classList.toggle('is-active', b === btn)
+        );
+        renderCatalog();
+      });
+    });
 
     const sortSelect = $('ydSortSelect');
     if (sortSelect) {

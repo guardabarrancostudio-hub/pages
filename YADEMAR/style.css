@@ -1018,6 +1018,84 @@ h1, h2, .yd-display-title {
 }
 
 /* ============================================================
+   PANTALLA EDITORIAL DE BIENVENIDA BOUTIQUE (Vista Cliente)
+   ============================================================ */
+.yd-boutique-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(217, 4, 41, 0.08), transparent 40%),
+    radial-gradient(circle at 12% 85%, rgba(197, 155, 71, 0.12), transparent 42%),
+    var(--yd-ivory);
+}
+
+.yd-boutique-gate-shell {
+  width: 100%;
+  max-width: 960px;
+  background: #FFFFFF;
+  border: 1px solid var(--yd-border);
+  border-radius: var(--yd-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--yd-shadow-lg);
+}
+
+.yd-boutique-gate-visual {
+  position: relative;
+  min-height: 100%;
+  background: var(--yd-noir);
+  overflow: hidden;
+}
+
+.yd-boutique-gate-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.yd-boutique-gate-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 22, 0.22) 0%, rgba(20, 18, 22, 0.88) 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+
+.yd-quick-shop-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.yd-quick-shop-chip {
+  border: 1px solid var(--yd-border);
+  background: #FFFFFF;
+  color: var(--yd-noir);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.yd-quick-shop-chip:hover,
+.yd-quick-shop-chip.is-active {
+  border-color: var(--yd-crimson);
+  color: var(--yd-crimson);
+  background: var(--yd-crimson-soft);
+}
+
+/* ============================================================
    UBICACIÓN, CARDS Y FOOTER
    ============================================================ */
 .yd-info-card {

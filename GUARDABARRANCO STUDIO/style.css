@@ -1,38 +1,38 @@
 /* ==========================================================================
-   GUARDABARRANCO STUDIO - HOJA DE ESTILOS CORPORATIVA
-   Colores Tradicionales & Orgullo de Nicaragua | Marketing & Publicidad 360°
+   GUARDABARRANCO STUDIO - DESIGN SYSTEM DE AGENCIA CREATIVA
+   Paleta Editorial Tropical Noir: Marfil Galería, Tinta Selva, Esmeralda & Terracota
    ========================================================================== */
 
 :root {
-  /* Paleta Tradicional Inspirada en Nicaragua y el Guardabarranco */
-  --c-azul-patrio: #0056B3;        /* Azul bandera de Nicaragua */
-  --c-azul-profundo: #071E3D;      /* Azul marino corporativo de alta gama */
-  --c-azul-noche: #0B132B;         /* Fondo noche para contrastes */
-  --c-turquesa-guarda: #00A896;    /* Turquesa plumaje del ave nacional */
-  --c-verde-esmeralda: #02C39A;    /* Jade / selva tropical */
-  --c-verde-suave: #E6F7F5;        /* Fondos turquesa muy sutiles */
-  --c-naranja-sol: #F77F00;        /* Naranja atardecer tropical / sol */
-  --c-oro-tropical: #FCBF49;       /* Acentos dorados */
-  --c-naranja-claro: #FFF3E0;      /* Fondo naranja sutil */
+  /* Paleta Agencia Creativa Reconocida con Raíces Nicaragüenses */
+  --c-azul-patrio: #006B5E;        /* Esmeralda Guardabarranco profundo (color de marca) */
+  --c-azul-profundo: #0B1318;      /* Tinta Selva editorial para títulos y alto contraste */
+  --c-azul-noche: #070D11;         /* Obsidiana Selva para contrastes oscuros */
+  --c-turquesa-guarda: #14B8A6;    /* Turquesa plumaje luminoso sobre fondos oscuros */
+  --c-verde-esmeralda: #0D9488;    /* Esmeralda viva para estados activos */
+  --c-verde-suave: #E7F5F2;        /* Superficie esmeralda ultra sutil */
+  --c-naranja-sol: #E05A2B;        /* Terracota / Cobre Sol (acento único de conversión) */
+  --c-oro-tropical: #D4A359;       /* Oro cálido editorial */
+  --c-naranja-claro: #FDF1EC;      /* Fondo terracota muy suave */
   --c-blanco: #FFFFFF;
-  --c-fondo-crema: #FAF9F6;        /* Arena cálida artesanal */
-  --c-gris-100: #F1F5F9;
-  --c-gris-200: #E2E8F0;
+  --c-fondo-crema: #F7F5F0;        /* Marfil galería editorial */
+  --c-gris-100: #F1EFEA;
+  --c-gris-200: #E4E0D8;
   --c-gris-400: #94A3B8;
   --c-gris-500: #64748B;
   --c-gris-600: #475569;
-  --c-gris-700: #334155;
-  --c-gris-800: #1E293B;
-  --c-gris-900: #0F172A;
-  --c-azul-marino: #071E3D;
+  --c-gris-700: #2C353D;
+  --c-gris-800: #1A232B;
+  --c-gris-900: #0B1318;
+  --c-azul-marino: #0B1318;
 
-  /* Sombras y elevaciones */
-  --shadow-sm: 0 2px 4px rgba(7, 30, 61, 0.06);
-  --shadow-md: 0 6px 16px rgba(7, 30, 61, 0.08);
-  --shadow-lg: 0 14px 30px rgba(7, 30, 61, 0.12);
-  --shadow-xl: 0 22px 48px rgba(7, 30, 61, 0.16);
-  --shadow-color: 0 10px 25px rgba(0, 168, 150, 0.25);
-  --shadow-orange: 0 10px 25px rgba(247, 127, 0, 0.25);
+  /* Sombras y elevaciones editoriales */
+  --shadow-sm: 0 2px 6px rgba(11, 19, 24, 0.05);
+  --shadow-md: 0 8px 22px rgba(11, 19, 24, 0.08);
+  --shadow-lg: 0 18px 40px rgba(11, 19, 24, 0.12);
+  --shadow-xl: 0 28px 60px rgba(11, 19, 24, 0.16);
+  --shadow-color: 0 12px 28px rgba(0, 107, 94, 0.22);
+  --shadow-orange: 0 12px 28px rgba(224, 90, 43, 0.26);
 
   /* Transiciones */
   --transition-fast: 0.2s ease;
@@ -62,8 +62,8 @@ body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--c-gris-700);
   background-color: var(--c-fondo-crema);
-  line-height: 1.6;
-  overflow-x: hidden;
+  line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -99,13 +99,15 @@ img {
 }
 
 .text-gradient-nica {
-  background: linear-gradient(135deg, var(--c-azul-profundo) 0%, var(--c-azul-patrio) 45%, var(--c-turquesa-guarda) 100%);
+  color: var(--c-azul-patrio);
+  background: linear-gradient(135deg, #006B5E 0%, #0D9488 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-sun {
-  background: linear-gradient(135deg, var(--c-naranja-sol) 0%, var(--c-oro-tropical) 100%);
+  color: var(--c-naranja-sol);
+  background: linear-gradient(135deg, #E05A2B 0%, #C4481E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -114,101 +116,102 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 16px;
+  padding: 6px 15px;
   border-radius: var(--radius-full);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .badge-tag.badge-nica {
-  background-color: rgba(0, 86, 179, 0.08);
-  color: var(--c-azul-patrio);
-  border: 1px solid rgba(0, 86, 179, 0.2);
+  background-color: rgba(0, 107, 94, 0.09);
+  color: #00584D;
+  border: 1px solid rgba(0, 107, 94, 0.22);
 }
 
 .badge-tag.badge-orange {
-  background-color: rgba(247, 127, 0, 0.1);
-  color: #C05621;
-  border: 1px solid rgba(247, 127, 0, 0.25);
+  background-color: rgba(224, 90, 43, 0.1);
+  color: #B8421B;
+  border: 1px solid rgba(224, 90, 43, 0.24);
 }
 
 .badge-tag.badge-teal {
-  background-color: rgba(0, 168, 150, 0.1);
-  color: #00796B;
-  border: 1px solid rgba(0, 168, 150, 0.25);
+  background-color: rgba(0, 107, 94, 0.1);
+  color: #00584D;
+  border: 1px solid rgba(0, 107, 94, 0.24);
 }
 
-/* Botones Corporativos */
+/* Botones de Agencia Editorial */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 28px;
-  border-radius: var(--radius-md);
+  padding: 13px 26px;
+  border-radius: var(--radius-full);
   font-family: 'Outfit', sans-serif;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 600;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   transition: all var(--transition-normal);
   text-align: center;
   white-space: nowrap;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--c-azul-patrio) 0%, #0077B6 100%);
+  background: var(--c-azul-profundo);
   color: var(--c-blanco);
-  box-shadow: 0 6px 20px rgba(0, 86, 179, 0.3);
+  box-shadow: 0 8px 22px rgba(11, 19, 24, 0.18);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #004494 0%, var(--c-azul-patrio) 100%);
+  background: var(--c-azul-patrio);
   color: var(--c-blanco);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 86, 179, 0.4);
+  box-shadow: 0 12px 26px rgba(0, 107, 94, 0.26);
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, var(--c-naranja-sol) 0%, #FB8500 100%);
+  background: var(--c-naranja-sol);
   color: var(--c-blanco);
-  box-shadow: 0 6px 20px rgba(247, 127, 0, 0.35);
+  box-shadow: 0 8px 22px rgba(224, 90, 43, 0.28);
 }
 
 .btn-accent:hover {
-  background: linear-gradient(135deg, #D96800 0%, var(--c-naranja-sol) 100%);
+  background: #C4481E;
   color: var(--c-blanco);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(247, 127, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(224, 90, 43, 0.36);
 }
 
 .btn-secondary {
   background-color: var(--c-blanco);
   color: var(--c-azul-profundo);
-  border: 1.5px solid var(--c-gris-200);
+  border: 1.5px solid #D4CFC5;
   box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:hover {
-  border-color: var(--c-azul-patrio);
-  color: var(--c-azul-patrio);
+  border-color: var(--c-azul-profundo);
+  color: var(--c-azul-profundo);
+  background-color: #FFFFFF;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
 .btn-whatsapp {
-  background-color: #25D366;
+  background-color: #15803D;
   color: #FFFFFF;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 8px 22px rgba(21, 128, 61, 0.24);
 }
 
 .btn-whatsapp:hover {
-  background-color: #20BA5A;
+  background-color: #166534;
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+  box-shadow: 0 12px 26px rgba(21, 128, 61, 0.32);
 }
 
 /* ==========================================================================
@@ -355,11 +358,10 @@ img {
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 80px 0 90px;
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(0, 168, 150, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 30%, rgba(247, 127, 0, 0.07) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(0, 86, 179, 0.08) 0%, transparent 50%),
+  padding: 76px 0 88px;
+  background:
+    radial-gradient(circle at 88% 16%, rgba(0, 107, 94, 0.08) 0%, transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(224, 90, 43, 0.06) 0%, transparent 40%),
     var(--c-fondo-crema);
   overflow: hidden;
 }
@@ -370,10 +372,103 @@ img {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: radial-gradient(rgba(0, 86, 179, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.6;
+  background-image: radial-gradient(rgba(11, 19, 24, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
   pointer-events: none;
+}
+
+.hero-editorial-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--c-azul-profundo);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(11, 19, 24, 0.12);
+}
+
+.hero-editorial-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.hero-editorial-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hero-editorial-frame:hover .hero-editorial-media img {
+  transform: scale(1.03);
+}
+
+.hero-editorial-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 19, 24, 0.06) 35%, rgba(11, 19, 24, 0.85) 100%);
+}
+
+.hero-editorial-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 19, 24, 0.78);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-editorial-body {
+  padding: 24px 26px 26px;
+  background: var(--c-azul-profundo);
+  color: #FFFFFF;
+}
+
+.hero-editorial-body h4 {
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.hero-editorial-body p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.hero-editorial-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-editorial-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-editorial-pill i {
+  color: var(--c-turquesa-guarda);
 }
 
 .hero-grid {

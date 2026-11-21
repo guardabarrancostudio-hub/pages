@@ -1,40 +1,46 @@
 /* ==========================================================================
-   DEV STUDIO - DESIGN SYSTEM CORPORATIVO DE ALTA INGENIERÍA
-   Paleta Sobria: Blanco, Negro Obsidiana & Tonos Plata / Metálicos
+   DEV STUDIO - DESIGN SYSTEM ENTERPRISE DE INGENIERÍA DE SOFTWARE
+   Paleta Obsidian Precision & Electric Cobalt (Linear / Vercel / Stripe)
    ========================================================================== */
 
 :root {
-  /* Paleta Sobria & Metálica */
-  --bg-deep: #08090C;            /* Negro obsidiana profundo */
-  --bg-card: #0E1017;            /* Superficie oscura de tarjetas */
-  --bg-card-hover: #141822;      /* Superficie al hacer hover */
-  --bg-elevated: #1A1F2C;        /* Elementos destacados */
-  --bg-code: #050608;            /* Terminal / fondo de código */
+  /* Paleta Enterprise: Obsidiana + Cobalto Eléctrico + Blanco de Alto Contraste */
+  --bg-deep: #07090F;            /* Obsidiana profunda */
+  --bg-card: #0E1320;            /* Superficie elevada de tarjetas */
+  --bg-card-hover: #141B2D;      /* Superficie hover */
+  --bg-elevated: #1A2338;        /* Elementos destacados */
+  --bg-code: #05070C;            /* Terminal / consola */
+
+  /* Autoridad Tecnológica: Cobalto & Índigo */
+  --cobalt-primary: #3B82F6;     /* Azul cobalto ingeniería cloud */
+  --indigo-accent: #6366F1;      /* Índigo precisión */
+  --cobalt-soft: rgba(59, 130, 246, 0.14);
+  --cobalt-border: rgba(96, 165, 250, 0.34);
 
   /* Tonos Plata & Platino */
-  --silver-white: #FFFFFF;       /* Blanco puro de alto contraste */
+  --silver-white: #FFFFFF;       /* Blanco puro */
   --silver-bright: #F1F5F9;      /* Plata brillante */
   --silver-light: #E2E8F0;       /* Platino pulido */
-  --silver-mid: #94A3B8;         /* Plata satinada / texto secundario */
-  --silver-dark: #64748B;        /* Plata envejecida / acentos sutiles */
-  --silver-deep: #334155;        /* Acero oscuro para bordes */
-  --silver-border: rgba(226, 232, 240, 0.14); /* Borde metálico hairline */
-  --silver-border-glow: rgba(255, 255, 255, 0.28);
+  --silver-mid: #94A3B8;         /* Texto secundario */
+  --silver-dark: #64748B;        /* Acentos sutiles */
+  --silver-deep: #334155;        /* Acero oscuro */
+  --silver-border: rgba(148, 163, 184, 0.14);
+  --silver-border-glow: rgba(96, 165, 250, 0.36);
 
-  /* Indicadores de Telemetría Láser */
-  --laser-cyan: #38BDF8;
+  /* Indicadores de Telemetría */
+  --laser-cyan: #22D3EE;
   --laser-green: #10B981;
   --laser-silver: #CBD5E1;
 
-  /* Gradientes Metálicos */
-  --grad-silver-chrome: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 30%, #94A3B8 60%, #E2E8F0 100%);
-  --grad-silver-button: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 100%);
-  --grad-card-border: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.02) 100%);
+  /* Gradientes de Ingeniería */
+  --grad-silver-chrome: linear-gradient(135deg, #FFFFFF 0%, #93C5FD 52%, #6366F1 100%);
+  --grad-silver-button: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+  --grad-card-border: linear-gradient(180deg, rgba(96, 165, 250, 0.24) 0%, rgba(255, 255, 255, 0.02) 100%);
 
-  /* Sombras Metálicas */
-  --glow-subtle: 0 0 25px rgba(255, 255, 255, 0.08);
-  --glow-strong: 0 0 35px rgba(226, 232, 240, 0.2);
-  --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.7);
+  /* Sombras & Glow */
+  --glow-subtle: 0 0 28px rgba(59, 130, 246, 0.14);
+  --glow-strong: 0 0 42px rgba(59, 130, 246, 0.28);
+  --shadow-dark: 0 14px 36px rgba(0, 0, 0, 0.65);
 
   /* Bordes */
   --radius-xs: 4px;
@@ -66,7 +72,7 @@ body {
   color: var(--silver-light);
   background-color: var(--bg-deep);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -116,15 +122,17 @@ a:hover {
 }
 
 .orb-silver-1 {
-  background: #CBD5E1;
-  top: -150px;
-  left: 20%;
+  background: #3B82F6;
+  top: -180px;
+  left: 14%;
+  opacity: 0.14;
 }
 
 .orb-silver-2 {
-  background: #64748B;
-  bottom: 10%;
-  right: 10%;
+  background: #6366F1;
+  bottom: 8%;
+  right: 8%;
+  opacity: 0.12;
 }
 
 .container {
@@ -193,30 +201,30 @@ a:hover {
 }
 
 .btn-silver {
-  background: var(--grad-silver-button);
-  color: #08090C;
+  background: #FFFFFF;
+  color: #07090F;
   font-weight: 700;
   border: 1px solid #FFFFFF;
-  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 22px rgba(59, 130, 246, 0.18);
 }
 
 .btn-silver:hover {
-  background: #FFFFFF;
-  box-shadow: 0 6px 26px rgba(255, 255, 255, 0.35);
+  background: #F8FAFC;
+  box-shadow: 0 8px 28px rgba(59, 130, 246, 0.32);
   transform: translateY(-2px);
-  color: #000000;
+  color: #07090F;
 }
 
 .btn-outline-silver {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(59, 130, 246, 0.06);
   color: var(--silver-bright);
-  border: 1px solid var(--silver-border);
+  border: 1px solid var(--cobalt-border);
   backdrop-filter: blur(10px);
 }
 
 .btn-outline-silver:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(59, 130, 246, 0.16);
+  border-color: var(--cobalt-primary);
   color: var(--silver-white);
   transform: translateY(-2px);
   box-shadow: var(--glow-subtle);
@@ -386,7 +394,7 @@ a:hover {
   left: 0;
   width: 0%;
   height: 2px;
-  background: var(--silver-white);
+  background: linear-gradient(90deg, var(--cobalt-primary), var(--laser-cyan));
   transition: width var(--tr-normal);
 }
 
