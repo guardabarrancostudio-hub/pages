@@ -1855,6 +1855,8 @@ class OfflineDeltaSyncEngine {
         }
       }
     });
+
+    window.dispatchEvent(new CustomEvent('devStudioCurrencyChange', { detail: { curr } }));
   }
 
   // Botones rápidos "Cotizar en Configurador" + Deep-Link ?blueprint= + Barra Móvil + Tel Desktop

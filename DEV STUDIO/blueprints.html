@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dossier de Ingeniería & Blueprints de Arquitectura Cloud 2026 | Dev Studio</title>
+  <title>Dossier de Ingeniería &amp; Blueprints de Arquitectura Cloud 2026 | Dev Studio</title>
 
   <!-- SEO & Enterprise Meta -->
   <meta name="description" content="Dossier de especificaciones técnicas, topologías cloud y blueprints de software de Dev Studio. Sistemas ERP con DGI, plataformas SaaS multi-tenant, apps offline-first, microservicios y telemetría IoT.">
   <meta name="keywords" content="blueprints software nicaragua, arquitectura cloud dotnet nextjs, erp dgi facturacion electronica, apps offline flutter, dev studio">
-  <meta property="og:title" content="Dossier de Arquitectura & Blueprints 2026 | Dev Studio">
-  <meta property="og:description" content="Especificaciones de ingeniería, topologías de microservicios y objetivos de disponibilidad (SLA) para juntas directivas y CTOs.">
+  <meta name="theme-color" content="#07090F">
+  <meta property="og:title" content="Dossier de Arquitectura &amp; Blueprints 2026 | Dev Studio">
+  <meta property="og:description" content="Especificaciones de ingeniería, topologías de microservicios, selector interactivo de RFP y acuerdos SLA para juntas directivas y CTOs.">
   <meta property="og:image" content="assets/blueprints/erp-core.jpg">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://guardabarrancostudio-hub.github.io/pages/DEV%20STUDIO/blueprints.html">
@@ -17,10 +18,10 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 
-  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -29,41 +30,205 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* Estilos Especializados para el Dossier de Ingeniería */
-    .dossier-topbar {
-      background: #050608;
-      border-bottom: 1px solid var(--silver-border);
-      padding: 10px 0;
-      font-size: 0.82rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--silver-mid);
-    }
-
-    .dossier-topbar .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    /* =========================================================================
+       DEV STUDIO — WHITEPAPER & BLUEPRINTS DE ARQUITECTURA 2026
+       Paleta: Obsidian Precision & Electric Cobalt (#07090F · #0E1320 · #3B82F6 · #6366F1 · #22D3EE)
+       ========================================================================= */
+    body {
+      background: #07090F;
+      padding-bottom: 92px;
     }
 
     .blueprint-hero {
-      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
-                  linear-gradient(180deg, #050608 0%, #08090C 100%);
-      border-bottom: 1px solid var(--silver-border);
-      padding: 60px 0 50px;
+      background:
+        radial-gradient(circle at 78% 12%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 14% 85%, rgba(99, 102, 241, 0.14) 0%, transparent 44%),
+        linear-gradient(180deg, #07090F 0%, #0B101B 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 64px 0 54px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .blueprint-card {
-      background: var(--bg-card);
-      border: 1px solid var(--silver-border);
-      border-radius: var(--radius-lg);
-      margin-bottom: 50px;
-      overflow: hidden;
-      box-shadow: var(--shadow-dark);
-      transition: var(--tr-normal);
+    .blueprint-hero-grid {
       display: grid;
-      grid-template-columns: 440px 1fr;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .blueprint-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bp-doc-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .bp-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+    }
+
+    .bp-meta-chip i {
+      color: #60A5FA;
+    }
+
+    .bp-standards-card {
+      background: rgba(14, 19, 32, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Sticky CTO Filter & RFP Toolbar */
+    .bp-sticky-toolbar {
+      position: sticky;
+      top: 72px;
+      z-index: 40;
+      background: rgba(7, 9, 15, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      padding: 13px 0;
+    }
+
+    .bp-toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bp-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bp-filter-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(14, 19, 32, 0.8);
+      color: #CBD5E1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .bp-filter-btn:hover {
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .bp-filter-btn.active {
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+    }
+
+    .bp-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .bp-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .bp-search-wrap i {
+      position: absolute;
+      left: 12px;
+      color: #94A3B8;
+      font-size: 0.82rem;
+      pointer-events: none;
+    }
+
+    .bp-search-input {
+      background: #0E1320;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      padding: 7px 14px 7px 34px;
+      color: #F8FAFC;
+      font-size: 0.8rem;
+      width: 220px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bp-search-input:focus {
+      outline: none;
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .bp-currency-switch {
+      display: inline-flex;
+      background: #0E1320;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .bp-currency-switch button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bp-currency-switch button.active {
+      background: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    /* Tarjetas de Blueprint */
+    .blueprint-card {
+      background: #0E1320;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 20px;
+      margin-bottom: 42px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      display: grid;
+      grid-template-columns: 420px 1fr;
     }
 
     @media (max-width: 991px) {
@@ -73,15 +238,24 @@
     }
 
     .blueprint-card:hover {
-      border-color: var(--laser-cyan);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 22px 54px rgba(59, 130, 246, 0.14);
       transform: translateY(-2px);
+    }
+
+    .blueprint-card.is-selected {
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28), 0 24px 54px rgba(59, 130, 246, 0.18);
+    }
+
+    .blueprint-card.is-hidden {
+      display: none;
     }
 
     .blueprint-preview-box {
       position: relative;
-      background: #030406;
-      border-right: 1px solid var(--silver-border);
+      background: #07090F;
+      border-right: 1px solid rgba(148, 163, 184, 0.14);
       overflow: hidden;
       min-height: 320px;
     }
@@ -89,7 +263,7 @@
     @media (max-width: 991px) {
       .blueprint-preview-box {
         border-right: none;
-        border-bottom: 1px solid var(--silver-border);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       }
     }
 
@@ -109,32 +283,85 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(8, 9, 12, 0.9);
-      border: 1px solid var(--silver-border);
-      padding: 4px 12px;
-      border-radius: var(--radius-xs);
+      background: rgba(7, 9, 15, 0.9);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      padding: 5px 12px;
+      border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--laser-cyan);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #60A5FA;
       backdrop-filter: blur(8px);
     }
 
+    .bp-selected-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .blueprint-card.is-selected .bp-selected-badge {
+      display: inline-flex;
+    }
+
     .blueprint-body {
-      padding: 32px 36px;
+      padding: 30px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    @media (max-width: 640px) {
+      .blueprint-body {
+        padding: 22px 20px;
+      }
+    }
+
+    .bp-price-box {
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .bp-price-box {
+        text-align: left;
+      }
+    }
+
+    .bp-price-primary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: #60A5FA;
+      display: block;
+    }
+
+    .bp-price-secondary {
+      display: block;
+      font-size: 0.76rem;
+      color: #94A3B8;
+      margin-top: 3px;
+    }
+
     .blueprint-spec-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: var(--radius-md);
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px 18px;
+      background: rgba(7, 9, 15, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
       padding: 18px 20px;
-      margin: 20px 0;
+      margin: 18px 0;
     }
 
     .spec-item {
@@ -145,93 +372,302 @@
 
     .spec-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--silver-dark);
+      font-size: 0.7rem;
+      color: #94A3B8;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.06em;
     }
 
     .spec-val {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 700;
-      color: var(--silver-white);
+      color: #F8FAFC;
     }
 
     .stack-badges-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
+      gap: 7px;
+      margin-top: 12px;
     }
 
     .stack-badge {
-      background: rgba(226, 232, 240, 0.08);
-      border: 1px solid rgba(226, 232, 240, 0.16);
-      color: var(--silver-light);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      color: #DBEAFE;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: var(--radius-xs);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-rfp-select {
+      appearance: none;
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      background: rgba(59, 130, 246, 0.1);
+      color: #93C5FD;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-rfp-select:hover {
+      background: rgba(59, 130, 246, 0.24);
+      color: #FFFFFF;
+    }
+
+    .btn-rfp-select.is-selected {
+      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Empty search state */
+    .bp-empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+      background: #0E1320;
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 18px;
+      margin-bottom: 36px;
+    }
+
+    .bp-empty-state.visible {
+      display: block;
+    }
+
+    /* SLA Matrix */
+    .sla-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-top: 22px;
     }
 
     .sla-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
-      background: var(--bg-card);
-      border: 1px solid var(--silver-border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      margin-top: 25px;
+      background: #0E1320;
     }
 
     .sla-table th {
-      background: #0D1017;
-      color: var(--silver-white);
-      padding: 14px 18px;
+      background: #07090F;
+      color: #F8FAFC;
+      padding: 15px 18px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      border-bottom: 1px solid var(--silver-border);
+      font-size: 0.78rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
       text-align: left;
     }
 
     .sla-table td {
       padding: 14px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--silver-mid);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      color: #CBD5E1;
     }
 
     .sla-table tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--silver-white);
+      background: rgba(59, 130, 246, 0.06);
+      color: #FFFFFF;
     }
 
-    /* Reglas de Impresión / Whitepaper Mode */
+    /* Floating RFP Shortlist Bar */
+    .ds-rfp-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 140%);
+      width: min(1060px, calc(100% - 28px));
+      background: rgba(7, 9, 15, 0.96);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 18px;
+      padding: 14px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 90;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .ds-rfp-bar.is-open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ds-rfp-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1 1 320px;
+    }
+
+    .ds-rfp-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #60A5FA;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .ds-rfp-total {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .ds-rfp-list {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 480px;
+    }
+
+    .ds-rfp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ds-rfp-ghost {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #E2E8F0;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .ds-rfp-ghost:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .bp-toast {
+      position: fixed;
+      top: 22px;
+      right: 22px;
+      z-index: 120;
+      background: #0E1320;
+      color: #F8FAFC;
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .bp-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .print-only-header,
+    .print-signatures-row {
+      display: none;
+    }
+
+    /* Whitepaper Print Mode */
     @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #000000 !important;
+      @page {
+        margin: 14mm;
       }
 
-      .dossier-topbar,
-      .site-header,
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        padding-bottom: 0 !important;
+      }
+
+      .scroll-progress-bar,
+      .telemetry-bar,
+      .navbar,
+      .bp-sticky-toolbar,
+      .ds-rfp-bar,
+      .bp-toast,
       .site-footer,
       .no-print,
       .btn,
-      .blueprint-tag-overlay {
+      .btn-rfp-select,
+      .blueprint-tag-overlay,
+      .bp-selected-badge {
         display: none !important;
+      }
+
+      .print-only-header {
+        display: flex !important;
+        justify-content: space-between;
+        border-bottom: 1px solid #CBD5E1;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8.5pt;
+        color: #334155;
       }
 
       .blueprint-hero {
         background: none !important;
-        padding: 10px 0 20px !important;
-        border-bottom: 2px solid #000000 !important;
+        padding: 10px 0 18px !important;
+        border-bottom: 2px solid #0F172A !important;
       }
 
       .blueprint-hero h1,
       .blueprint-hero p,
-      .blueprint-hero .text-silver-mid {
-        color: #000000 !important;
+      .blueprint-hero .text-silver-gradient,
+      .bp-standards-card h4,
+      .bp-standards-card li {
+        color: #0F172A !important;
+        -webkit-text-fill-color: #0F172A !important;
+      }
+
+      .bp-standards-card {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+
+      .bp-meta-chip {
+        background: #F1F5F9 !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
       }
 
       .blueprint-card {
@@ -239,8 +675,12 @@
         border: 1px solid #94A3B8 !important;
         box-shadow: none !important;
         page-break-inside: avoid;
-        margin-bottom: 30px !important;
-        grid-template-columns: 220px 1fr !important;
+        margin-bottom: 24px !important;
+        grid-template-columns: 205px 1fr !important;
+      }
+
+      body.print-only-selected .blueprint-card:not(.is-selected) {
+        display: none !important;
       }
 
       .blueprint-preview-box {
@@ -249,13 +689,20 @@
       }
 
       .blueprint-preview-box img {
-        filter: grayscale(20%);
-        max-height: 200px !important;
+        filter: grayscale(15%);
+        max-height: 190px !important;
       }
 
       .blueprint-body h3,
-      .blueprint-body h4 {
-        color: #000000 !important;
+      .blueprint-body p,
+      .bp-price-primary,
+      .spec-val {
+        color: #0F172A !important;
+      }
+
+      .bp-price-secondary,
+      .spec-label {
+        color: #475569 !important;
       }
 
       .blueprint-spec-grid {
@@ -263,8 +710,10 @@
         border: 1px solid #CBD5E1 !important;
       }
 
-      .spec-val {
-        color: #000000 !important;
+      .stack-badge {
+        background: #F1F5F9 !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
       }
 
       .sla-table th {
@@ -275,32 +724,31 @@
       }
 
       .sla-table td {
-        color: #000000 !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
         border-bottom: 1px solid #CBD5E1 !important;
       }
 
       .print-signatures-row {
         display: flex !important;
         justify-content: space-between;
-        margin-top: 50px;
+        margin-top: 44px;
         page-break-inside: avoid;
       }
 
       .signature-box {
         width: 45%;
-        border-top: 1px solid #000000;
+        border-top: 1px solid #0F172A;
         padding-top: 8px;
         text-align: center;
         font-size: 9pt;
       }
     }
-
-    .print-signatures-row {
-      display: none;
-    }
   </style>
 </head>
 <body>
+
+  <div class="scroll-progress-bar no-print" id="scrollProgressBar"></div>
 
   <!-- Top Utility & Telemetry Bar -->
   <div class="telemetry-bar no-print">
@@ -312,13 +760,13 @@
         </a>
         <span class="telemetry-sep">&bull;</span>
         <span class="live-indicator-dot"></span>
-        <span>DOSSIER TÉCNICO &bull; BLUEPRINTS DE ARQUITECTURA &amp; SLA v2026</span>
+        <span>DOC: DS-ARCH-2026 &bull; BLUEPRINTS DE ARQUITECTURA &amp; MATRIZ SLA</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
   </div>
 
-  <!-- Header & Navbar Principal -->
+  <!-- Header & Navbar Principal (6 enlaces sincronizados con index.html) -->
   <header class="navbar no-print" id="navbar">
     <div class="container nav-container">
       <a href="index.html" class="nav-brand" aria-label="Dev Studio Inicio">
@@ -329,18 +777,17 @@
         <li><a href="index.html" class="nav-link">Inicio</a></li>
         <li><a href="soluciones-software.html" class="nav-link">Soluciones</a></li>
         <li><a href="industrias.html" class="nav-link">Industrias</a></li>
-        <li><a href="impacto-roi.html" class="nav-link">Impacto &amp; ROI</a></li>
         <li><a href="blueprints.html" class="nav-link active">Blueprints</a></li>
         <li><a href="index.html#estimador" class="nav-link">Calculadora</a></li>
         <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button type="button" onclick="window.print()" class="btn btn-outline-silver" style="padding: 9px 16px; font-size: 0.85rem;">
+        <button type="button" id="dsNavPrintBtn" class="btn btn-outline-silver" style="padding: 9px 16px; font-size: 0.84rem;">
           <i class="bi bi-printer"></i>
-          <span>Imprimir PDF</span>
+          <span>PDF Whitepaper</span>
         </button>
-        <a href="index.html#estimador" class="btn btn-silver" style="padding: 9px 18px; font-size: 0.85rem;">
+        <a href="index.html#estimador" class="btn btn-silver" style="padding: 9px 18px; font-size: 0.84rem;">
           <i class="bi bi-cpu"></i>
           <span>Cotizar</span>
         </a>
@@ -355,79 +802,121 @@
   <!-- Hero del Dossier -->
   <header class="blueprint-hero">
     <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
-        <div style="max-width: 720px;">
+      <div class="print-only-header">
+        <span><strong>DEV STUDIO</strong> // WHITEPAPER DE ARQUITECTURA &amp; SLA (DS-ARCH-2026)</span>
+        <span id="dsPrintDateMeta">Especificaciones Técnicas &bull; Nicaragua &amp; CA-4</span>
+      </div>
+
+      <div class="blueprint-hero-grid">
+        <div>
           <div class="terminal-badge mb-3">
             <span class="pulse-indicator"></span>
-            <span>SPECIFICATION REPOSITORY // CLOUD TOPOLOGY & SLA MATRIX</span>
+            <span>DOC: DS-ARCH-2026 // CLOUD TOPOLOGY &amp; SLA SPECIFICATION</span>
           </div>
-          <h1 style="color: var(--silver-white); font-size: 2.8rem; margin-bottom: 16px;">
+          <h1 style="color: var(--silver-white); font-size: clamp(2.1rem, 4vw, 3.05rem); line-height: 1.08; margin-bottom: 16px;">
             Catálogo Oficial de <span class="text-silver-gradient">Blueprints de Arquitectura</span>
           </h1>
-          <p style="color: var(--silver-mid); font-size: 1.05rem; line-height: 1.6; margin-bottom: 24px;">
-            Compendio de arquitecturas de software empresarial diseñadas por Dev Studio. Cada blueprint define topología de red, tolerancia a fallos, modelo de persistencia, integración con entes tributarios (DGI Nicaragua) y acuerdos de nivel de servicio (SLA) para directores de tecnología y comités ejecutivos.
+          <p style="color: var(--silver-mid); font-size: 1.04rem; line-height: 1.65; margin-bottom: 20px; max-width: 680px;">
+            Compendio de arquitecturas de software empresarial diseñadas por Dev Studio. Filtra por categoría o tecnología, agrega arquitecturas a tu <strong>Shortlist Técnico (RFP)</strong> y exporta el whitepaper listo para junta directiva o CTO.
           </p>
+
+          <div class="bp-doc-chip-row">
+            <span class="bp-meta-chip"><i class="bi bi-diagram-3"></i> 6 Topologías Productivas</span>
+            <span class="bp-meta-chip"><i class="bi bi-shield-check"></i> DGI Nicaragua Ready</span>
+            <span class="bp-meta-chip"><i class="bi bi-code-square"></i> 100% Propiedad de Código</span>
+            <span class="bp-meta-chip"><i class="bi bi-file-earmark-pdf"></i> Modo Whitepaper PDF</span>
+          </div>
+
           <div class="no-print" style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <button type="button" onclick="window.print()" class="btn btn-silver">
-              <i class="bi bi-file-earmark-pdf-fill me-1"></i> Exportar Dossier en PDF
+            <button type="button" id="dsHeroPrintBtn" class="btn btn-silver">
+              <i class="bi bi-file-earmark-pdf-fill me-1"></i> Exportar Dossier Completo PDF
             </button>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20estoy%20analizando%20los%20Blueprints%20de%20Arquitectura%20y%20deseo%20una%20sesi%C3%B3n%20t%C3%A9cnica" target="_blank" rel="noopener" class="btn btn-outline-silver">
-              <i class="bi bi-whatsapp me-1"></i> Agendar Discovery Call con Arquitecto
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20estoy%20analizando%20los%20Blueprints%20de%20Arquitectura%20(DS-ARCH-2026)%20y%20deseo%20una%20sesi%C3%B3n%20t%C3%A9cnica%20con%20un%20Arquitecto." target="_blank" rel="noopener" class="btn btn-outline-silver">
+              <i class="bi bi-whatsapp me-1"></i> Discovery Call con Arquitecto
             </a>
           </div>
         </div>
 
-        <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--silver-border); border-radius: var(--radius-md); padding: 22px 26px; min-width: 290px;">
-          <h4 style="font-size: 0.92rem; color: var(--silver-white); font-family: 'JetBrains Mono', monospace; margin-bottom: 14px;">
-            <i class="bi bi-shield-check text-success me-1"></i> Estándares de Seguridad y Calidad Aplicados
+        <div class="bp-standards-card">
+          <h4 style="font-size: 0.9rem; color: var(--silver-white); font-family: 'JetBrains Mono', monospace; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(148,163,184,0.14);">
+            <i class="bi bi-shield-check me-1" style="color: #60A5FA;"></i> Estándares de Ingeniería &amp; Entrega
           </h4>
-          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.82rem; color: var(--silver-mid); display: flex; flex-direction: column; gap: 8px;">
-            <li><i class="bi bi-check-circle text-info me-1"></i> <strong>DGI Compliance:</strong> Retenciones IR/IVA y facturación Nicaragua</li>
-            <li><i class="bi bi-check-circle text-info me-1"></i> <strong>Pago Seguro por Hitos:</strong> 40% Inicio / 30% Staging / 30% Entrega</li>
-            <li><i class="bi bi-check-circle text-info me-1"></i> <strong>Seguridad:</strong> Controles OWASP Top 10 y bitácoras RBAC</li>
-            <li><i class="bi bi-check-circle text-info me-1"></i> <strong>Despliegue Flexible:</strong> AWS, DigitalOcean, GCP o servidor en planta</li>
-            <li><i class="bi bi-check-circle text-info me-1"></i> <strong>Propiedad Total:</strong> Repositorio privado y 6 meses de garantía</li>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.83rem; color: var(--silver-mid); display: flex; flex-direction: column; gap: 9px;">
+            <li><i class="bi bi-check-circle me-1" style="color: #60A5FA;"></i> <strong>DGI Compliance:</strong> Retenciones IR/IVA y facturación Nicaragua</li>
+            <li><i class="bi bi-check-circle me-1" style="color: #60A5FA;"></i> <strong>Pago Seguro por Hitos:</strong> 40% Inicio / 30% Staging / 30% Entrega</li>
+            <li><i class="bi bi-check-circle me-1" style="color: #60A5FA;"></i> <strong>Seguridad:</strong> Controles OWASP Top 10 y bitácoras RBAC</li>
+            <li><i class="bi bi-check-circle me-1" style="color: #60A5FA;"></i> <strong>Despliegue Flexible:</strong> AWS, DigitalOcean, GCP o servidor en planta</li>
+            <li><i class="bi bi-check-circle me-1" style="color: #60A5FA;"></i> <strong>Propiedad Total:</strong> Repositorio privado y 6 meses de garantía</li>
           </ul>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- Barra Sticky de Filtros CTO, Buscador Técnico y Moneda -->
+  <nav class="bp-sticky-toolbar no-print" aria-label="Filtros de Blueprints de Arquitectura">
+    <div class="container bp-toolbar-inner">
+      <div class="bp-filter-pills" id="bpFilterPills" role="tablist" aria-label="Filtrar blueprints por categoría">
+        <button type="button" class="bp-filter-btn active" data-bp-filter="all">
+          <i class="bi bi-grid-fill"></i> Todas (6)
+        </button>
+        <button type="button" class="bp-filter-btn" data-bp-filter="core">
+          <i class="bi bi-building-gear"></i> Core ERP &amp; SaaS (2)
+        </button>
+        <button type="button" class="bp-filter-btn" data-bp-filter="mobile-web">
+          <i class="bi bi-phone"></i> Móvil &amp; Comercio (2)
+        </button>
+        <button type="button" class="bp-filter-btn" data-bp-filter="infra-iot">
+          <i class="bi bi-cpu"></i> Cloud, API &amp; IoT (2)
+        </button>
+        <a href="#sla-matrix" class="bp-filter-btn" style="text-decoration: none;">
+          <i class="bi bi-shield-shaded"></i> Matriz SLA
+        </a>
+      </div>
+
+      <div class="bp-toolbar-right">
+        <div class="bp-search-wrap">
+          <i class="bi bi-terminal"></i>
+          <input type="search" id="bpSearchInput" class="bp-search-input" placeholder="Buscar: DGI, Flutter, MQTT..." aria-label="Buscar blueprint por stack o solución">
+        </div>
+        <div class="bp-currency-switch" id="bpCurrencySwitch" role="group" aria-label="Cambiar moneda principal">
+          <button type="button" class="active" data-curr="USD">$ USD</button>
+          <button type="button" data-curr="NIO">C$ NIO</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
   <!-- CONTENIDO PRINCIPAL: 6 BLUEPRINTS DE ARQUITECTURA -->
   <main class="container py-5" style="padding-top: 40px; padding-bottom: 60px;">
 
-    <!-- Navegación Rápida de Blueprints (Solo Web) -->
-    <nav class="no-print" aria-label="Navegación rápida de Blueprints" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; margin-bottom: 32px; background: rgba(15, 20, 29, 0.85); border: 1px solid var(--silver-border); border-radius: var(--radius-md); align-items: center; justify-content: space-between;">
-      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--silver-mid); text-transform: uppercase; letter-spacing: 0.06em;">
-        <i class="bi bi-compass text-info me-1"></i> Índice de Arquitecturas:
-      </span>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <a href="#bp-erp" class="btn btn-sm btn-outline-silver" style="padding: 5px 12px; font-size: 0.76rem;">01. ERP &amp; DGI</a>
-        <a href="#bp-saas" class="btn btn-sm btn-outline-silver" style="padding: 5px 12px; font-size: 0.76rem;">02. SaaS Multi-Tenant</a>
-        <a href="#bp-mobile" class="btn btn-sm btn-outline-silver" style="padding: 5px 12px; font-size: 0.76rem;">03. App Offline-First</a>
-        <a href="#bp-gateway" class="btn btn-sm btn-outline-silver" style="padding: 5px 12px; font-size: 0.76rem;">04. API Gateway</a>
-        <a href="#bp-ecommerce" class="btn btn-sm btn-outline-silver" style="padding: 5px 12px; font-size: 0.76rem;">05. E-Commerce</a>
-        <a href="#bp-iot" class="btn btn-sm btn-outline-silver" style="padding: 5px 12px; font-size: 0.76rem;">06. Telemetría IoT</a>
-        <a href="#sla-matrix" class="btn btn-sm btn-silver" style="padding: 5px 12px; font-size: 0.76rem;">Matriz SLA</a>
-      </div>
-    </nav>
+    <!-- Estado Vacío de Búsqueda -->
+    <div class="bp-empty-state no-print" id="bpEmptyState">
+      <i class="bi bi-search" style="font-size: 1.9rem; color: #60A5FA; display: block; margin-bottom: 10px;"></i>
+      <h4 style="color: #FFFFFF; margin-bottom: 6px;">Sin blueprints coincidentes</h4>
+      <p style="color: #94A3B8; margin-bottom: 16px;">No encontramos una arquitectura con ese filtro o término técnico.</p>
+      <button type="button" id="bpResetFiltersBtn" class="btn btn-sm btn-silver">
+        <i class="bi bi-arrow-counterclockwise me-1"></i> Restablecer Vista (6)
+      </button>
+    </div>
 
     <!-- BLUEPRINT 1: ERP CLOUD CORE -->
-    <article class="blueprint-card" id="bp-erp">
+    <article class="blueprint-card" id="bp-erp" data-bp-cat="core" data-bp-code="SYS-ARCH-01" data-bp-name="ERP Cloud Core & Facturación DGI" data-bp-usd="1850" data-bp-max-usd="4800" data-bp-weeks="3-4 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/erp-core.jpg" alt="Blueprint ERP Cloud Core & Facturación DGI" loading="lazy">
         <div class="blueprint-tag-overlay">SYS-ARCH // 01</div>
+        <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
             <div>
               <span class="badge-tag badge-dark mb-1">MÓDULO CRÍTICO EMPRESARIAL</span>
-              <h3 style="color: var(--silver-white); font-size: 1.6rem; margin-bottom: 6px;">ERP Cloud Core & Facturación Electrónica DGI</h3>
+              <h3 style="color: var(--silver-white); font-size: 1.58rem; margin-bottom: 6px;">ERP Cloud Core &amp; Facturación Electrónica DGI</h3>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--laser-cyan);">$1,850 USD base</span>
-              <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">~C$ 67,747 NIO &bull; Escala Enterprise: $1,850 - $4,800</span>
+            <div class="bp-price-box">
+              <span class="bp-price-primary" data-bp-price-primary>$1,850 USD base</span>
+              <span class="bp-price-secondary" data-bp-price-secondary>~C$ 67,747 NIO &bull; Escala Enterprise: $1,850 - $4,800</span>
             </div>
           </div>
 
@@ -464,16 +953,19 @@
           </div>
         </div>
 
-        <div style="border-top: 1px solid var(--silver-border); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="border-top: 1px solid rgba(148,163,184,0.14); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <span style="font-size: 0.8rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
-            <i class="bi bi-clock me-1"></i> Despliegue base: 3 a 4 semanas (escala enterprise: 8-12 sem) &bull; Pago 40/30/30
+            <i class="bi bi-clock me-1"></i> Despliegue base: 3 a 4 semanas (enterprise: 8-12 sem) &bull; Pago 40/30/30
           </span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <button type="button" class="btn-rfp-select" data-rfp-target="bp-erp">
+              <i class="bi bi-plus-lg"></i> Agregar a RFP
+            </button>
             <a href="index.html?blueprint=erp#estimador" class="btn btn-sm btn-outline-silver">
-              <i class="bi bi-sliders me-1"></i> Simular en Calculadora
+              <i class="bi bi-sliders me-1"></i> Simular
             </a>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20cotizar%20la%20arquitectura%20ERP%20Cloud%20con%20DGI" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
-              <i class="bi bi-whatsapp me-1"></i> Solicitar Blueprint ERP
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20cotizar%20la%20arquitectura%20ERP%20Cloud%20con%20DGI%20(SYS-ARCH-01)" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
+              <i class="bi bi-whatsapp me-1"></i> Solicitar ERP
             </a>
           </div>
         </div>
@@ -481,21 +973,22 @@
     </article>
 
     <!-- BLUEPRINT 2: SAAS MULTI-TENANT -->
-    <article class="blueprint-card" id="bp-saas">
+    <article class="blueprint-card" id="bp-saas" data-bp-cat="core" data-bp-code="SYS-ARCH-02" data-bp-name="Plataforma SaaS B2B Multi-Tenant" data-bp-usd="3200" data-bp-max-usd="7500" data-bp-weeks="6-8 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/saas-platform.jpg" alt="Blueprint Plataforma SaaS Multi-Tenant" loading="lazy">
         <div class="blueprint-tag-overlay">SYS-ARCH // 02</div>
+        <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
             <div>
               <span class="badge-tag badge-dark mb-1">ESCALABILIDAD HORIZONTAL</span>
-              <h3 style="color: var(--silver-white); font-size: 1.6rem; margin-bottom: 6px;">Plataforma SaaS B2B Multi-Tenant</h3>
+              <h3 style="color: var(--silver-white); font-size: 1.58rem; margin-bottom: 6px;">Plataforma SaaS B2B Multi-Tenant</h3>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--laser-cyan);">$3,200 USD base</span>
-              <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">~C$ 117,184 NIO &bull; Escala Enterprise: $3,200 - $7,500</span>
+            <div class="bp-price-box">
+              <span class="bp-price-primary" data-bp-price-primary>$3,200 USD base</span>
+              <span class="bp-price-secondary" data-bp-price-secondary>~C$ 117,184 NIO &bull; Escala Enterprise: $3,200 - $7,500</span>
             </div>
           </div>
 
@@ -531,16 +1024,19 @@
           </div>
         </div>
 
-        <div style="border-top: 1px solid var(--silver-border); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="border-top: 1px solid rgba(148,163,184,0.14); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <span style="font-size: 0.8rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
             <i class="bi bi-clock me-1"></i> Despliegue base: 6 a 8 semanas &bull; Pago seguro por hitos 40/30/30
           </span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <button type="button" class="btn-rfp-select" data-rfp-target="bp-saas">
+              <i class="bi bi-plus-lg"></i> Agregar a RFP
+            </button>
             <a href="index.html?blueprint=suite#estimador" class="btn btn-sm btn-outline-silver">
-              <i class="bi bi-sliders me-1"></i> Simular en Calculadora
+              <i class="bi bi-sliders me-1"></i> Simular
             </a>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20cotizar%20una%20plataforma%20SaaS%20Multi-tenant" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
-              <i class="bi bi-whatsapp me-1"></i> Solicitar Blueprint SaaS
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20cotizar%20una%20plataforma%20SaaS%20Multi-tenant%20(SYS-ARCH-02)" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
+              <i class="bi bi-whatsapp me-1"></i> Solicitar SaaS
             </a>
           </div>
         </div>
@@ -548,21 +1044,22 @@
     </article>
 
     <!-- BLUEPRINT 3: APP MÓVIL OFFLINE-FIRST -->
-    <article class="blueprint-card" id="bp-mobile">
+    <article class="blueprint-card" id="bp-mobile" data-bp-cat="mobile-web" data-bp-code="SYS-ARCH-03" data-bp-name="App Móvil Offline-First de Campo & Ruteo" data-bp-usd="2450" data-bp-max-usd="5200" data-bp-weeks="4-6 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/app-mobile.jpg" alt="Blueprint App Móvil Offline-First de Campo" loading="lazy">
         <div class="blueprint-tag-overlay">SYS-ARCH // 03</div>
+        <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
             <div>
-              <span class="badge-tag badge-dark mb-1">RUTAS, AGRO & DISTRIBUCIÓN</span>
-              <h3 style="color: var(--silver-white); font-size: 1.6rem; margin-bottom: 6px;">App Móvil Offline-First de Campo & Ruteo</h3>
+              <span class="badge-tag badge-dark mb-1">RUTAS, AGRO &amp; DISTRIBUCIÓN</span>
+              <h3 style="color: var(--silver-white); font-size: 1.58rem; margin-bottom: 6px;">App Móvil Offline-First de Campo &amp; Ruteo</h3>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--laser-cyan);">$2,450 USD base</span>
-              <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">~C$ 89,719 NIO &bull; Escala iOS + Android: $2,450 - $5,200</span>
+            <div class="bp-price-box">
+              <span class="bp-price-primary" data-bp-price-primary>$2,450 USD base</span>
+              <span class="bp-price-secondary" data-bp-price-secondary>~C$ 89,719 NIO &bull; Escala iOS + Android: $2,450 - $5,200</span>
             </div>
           </div>
 
@@ -599,16 +1096,19 @@
           </div>
         </div>
 
-        <div style="border-top: 1px solid var(--silver-border); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="border-top: 1px solid rgba(148,163,184,0.14); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <span style="font-size: 0.8rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
             <i class="bi bi-clock me-1"></i> Despliegue base: 4 a 6 semanas &bull; Pago seguro por hitos 40/30/30
           </span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <button type="button" class="btn-rfp-select" data-rfp-target="bp-mobile">
+              <i class="bi bi-plus-lg"></i> Agregar a RFP
+            </button>
             <a href="index.html?blueprint=mobile#estimador" class="btn btn-sm btn-outline-silver">
-              <i class="bi bi-sliders me-1"></i> Simular en Calculadora
+              <i class="bi bi-sliders me-1"></i> Simular
             </a>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20cotizar%20una%20App%20M%C3%B3vil%20Offline-First%20para%20rutas" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
-              <i class="bi bi-whatsapp me-1"></i> Solicitar Blueprint Móvil
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20cotizar%20una%20App%20M%C3%B3vil%20Offline-First%20para%20rutas%20(SYS-ARCH-03)" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
+              <i class="bi bi-whatsapp me-1"></i> Solicitar Móvil
             </a>
           </div>
         </div>
@@ -616,21 +1116,22 @@
     </article>
 
     <!-- BLUEPRINT 4: API GATEWAY & MICROSERVICIOS -->
-    <article class="blueprint-card" id="bp-gateway">
+    <article class="blueprint-card" id="bp-gateway" data-bp-cat="infra-iot" data-bp-code="SYS-ARCH-04" data-bp-name="API Gateway & Microservicios Alta Concurrencia" data-bp-usd="2100" data-bp-max-usd="4800" data-bp-weeks="3-5 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/api-gateway.jpg" alt="Blueprint API Gateway y Microservicios" loading="lazy">
         <div class="blueprint-tag-overlay">SYS-ARCH // 04</div>
+        <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
             <div>
               <span class="badge-tag badge-dark mb-1">ULTRA BAJA LATENCIA</span>
-              <h3 style="color: var(--silver-white); font-size: 1.6rem; margin-bottom: 6px;">API Gateway & Microservicios de Alta Concurrencia</h3>
+              <h3 style="color: var(--silver-white); font-size: 1.58rem; margin-bottom: 6px;">API Gateway &amp; Microservicios de Alta Concurrencia</h3>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--laser-cyan);">$2,100 USD base</span>
-              <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">~C$ 76,902 NIO &bull; Escala Throughput: $2,100 - $4,800</span>
+            <div class="bp-price-box">
+              <span class="bp-price-primary" data-bp-price-primary>$2,100 USD base</span>
+              <span class="bp-price-secondary" data-bp-price-secondary>~C$ 76,902 NIO &bull; Escala Throughput: $2,100 - $4,800</span>
             </div>
           </div>
 
@@ -662,21 +1163,24 @@
             <span class="stack-badge">gRPC Binary Proto</span>
             <span class="stack-badge">Redis Cluster</span>
             <span class="stack-badge">Go Microservices</span>
-            <span class="stack-badge">Prometheus & Grafana</span>
+            <span class="stack-badge">Prometheus &amp; Grafana</span>
             <span class="stack-badge">OpenTelemetry</span>
           </div>
         </div>
 
-        <div style="border-top: 1px solid var(--silver-border); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="border-top: 1px solid rgba(148,163,184,0.14); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <span style="font-size: 0.8rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
             <i class="bi bi-clock me-1"></i> Despliegue base: 3 a 5 semanas &bull; Pago seguro por hitos 40/30/30
           </span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <button type="button" class="btn-rfp-select" data-rfp-target="bp-gateway">
+              <i class="bi bi-plus-lg"></i> Agregar a RFP
+            </button>
             <a href="index.html?blueprint=suite#estimador" class="btn btn-sm btn-outline-silver">
-              <i class="bi bi-sliders me-1"></i> Simular en Calculadora
+              <i class="bi bi-sliders me-1"></i> Simular
             </a>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20cotizar%20un%20API%20Gateway%20de%20alta%20concurrencia" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
-              <i class="bi bi-whatsapp me-1"></i> Solicitar Blueprint Gateway
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20cotizar%20un%20API%20Gateway%20de%20alta%20concurrencia%20(SYS-ARCH-04)" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
+              <i class="bi bi-whatsapp me-1"></i> Solicitar Gateway
             </a>
           </div>
         </div>
@@ -684,21 +1188,22 @@
     </article>
 
     <!-- BLUEPRINT 5: E-COMMERCE HEADLESS -->
-    <article class="blueprint-card" id="bp-ecommerce">
+    <article class="blueprint-card" id="bp-ecommerce" data-bp-cat="mobile-web" data-bp-code="SYS-ARCH-05" data-bp-name="E-Commerce Headless & Portal Transaccional" data-bp-usd="980" data-bp-max-usd="2800" data-bp-weeks="2-3 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/web-transaccional.jpg" alt="Blueprint E-Commerce Headless y Portal Web" loading="lazy">
         <div class="blueprint-tag-overlay">SYS-ARCH // 05</div>
+        <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
             <div>
               <span class="badge-tag badge-dark mb-1">FRONTEND DESACOPLADO</span>
-              <h3 style="color: var(--silver-white); font-size: 1.6rem; margin-bottom: 6px;">E-Commerce Headless & Portal Web Transaccional</h3>
+              <h3 style="color: var(--silver-white); font-size: 1.58rem; margin-bottom: 6px;">E-Commerce Headless &amp; Portal Web Transaccional</h3>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--laser-cyan);">$980 USD base</span>
-              <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">~C$ 35,887 NIO &bull; Escala Transaccional: $980 - $2,800</span>
+            <div class="bp-price-box">
+              <span class="bp-price-primary" data-bp-price-primary>$980 USD base</span>
+              <span class="bp-price-secondary" data-bp-price-secondary>~C$ 35,888 NIO &bull; Escala Transaccional: $980 - $2,800</span>
             </div>
           </div>
 
@@ -735,16 +1240,19 @@
           </div>
         </div>
 
-        <div style="border-top: 1px solid var(--silver-border); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="border-top: 1px solid rgba(148,163,184,0.14); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <span style="font-size: 0.8rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
             <i class="bi bi-clock me-1"></i> Despliegue base: 2 a 3 semanas &bull; Pago seguro por hitos 40/30/30
           </span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <button type="button" class="btn-rfp-select" data-rfp-target="bp-ecommerce">
+              <i class="bi bi-plus-lg"></i> Agregar a RFP
+            </button>
             <a href="index.html?blueprint=pos#estimador" class="btn btn-sm btn-outline-silver">
-              <i class="bi bi-sliders me-1"></i> Simular en Calculadora
+              <i class="bi bi-sliders me-1"></i> Simular
             </a>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20cotizar%20un%20E-Commerce%20Headless%20con%20BAC%20Credomatic" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
-              <i class="bi bi-whatsapp me-1"></i> Solicitar Blueprint E-Commerce
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20cotizar%20un%20E-Commerce%20Headless%20con%20BAC%20Credomatic%20(SYS-ARCH-05)" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
+              <i class="bi bi-whatsapp me-1"></i> Solicitar E-Commerce
             </a>
           </div>
         </div>
@@ -752,34 +1260,35 @@
     </article>
 
     <!-- Puente Limpio de Retención hacia Guardabarranco Studio -->
-    <div class="section-bridge-bar no-print" style="margin-bottom: 32px;">
+    <div class="section-bridge-bar no-print" style="margin-bottom: 36px;">
       <div class="section-bridge-text">
         <strong>¿Buscas un Sitio Web Corporativo ligero desde $490 USD, Branding o campañas de Meta/Google Ads y Dron 4K?</strong>
         <span>Nuestra división creativa <strong>Guardabarranco Studio</strong> ofrece sitios web ágiles y tráfico de compradores para escalar tus ventas.</span>
       </div>
       <div class="section-bridge-actions">
-        <a href="../GUARDABARRANCO%20STUDIO/index.html" class="btn btn-sm btn-silver">
-          <i class="bi bi-gem"></i> Ver Guardabarranco Studio &rarr;
+        <a href="../GUARDABARRANCO%20STUDIO/catalogo.html" class="btn btn-sm btn-silver">
+          <i class="bi bi-gem"></i> Ver Dossier Guardabarranco &rarr;
         </a>
       </div>
     </div>
 
     <!-- BLUEPRINT 6: TELEMETRÍA IOT INDUSTRIAL -->
-    <article class="blueprint-card" id="bp-iot">
+    <article class="blueprint-card" id="bp-iot" data-bp-cat="infra-iot" data-bp-code="SYS-ARCH-06" data-bp-name="Telemetría IoT & Control Industrial SCADA" data-bp-usd="2800" data-bp-max-usd="6500" data-bp-weeks="4-6 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/iot-industrial.jpg" alt="Blueprint Telemetría IoT y Control SCADA" loading="lazy">
         <div class="blueprint-tag-overlay">SYS-ARCH // 06</div>
+        <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
             <div>
-              <span class="badge-tag badge-dark mb-1">AGROINDUSTRIA & MANUFACTURA</span>
-              <h3 style="color: var(--silver-white); font-size: 1.6rem; margin-bottom: 6px;">Telemetría IoT & Control Industrial SCADA</h3>
+              <span class="badge-tag badge-dark mb-1">AGROINDUSTRIA &amp; MANUFACTURA</span>
+              <h3 style="color: var(--silver-white); font-size: 1.58rem; margin-bottom: 6px;">Telemetría IoT &amp; Control Industrial SCADA</h3>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--laser-cyan);">$2,800 USD base</span>
-              <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">~C$ 102,536 NIO &bull; Escala Industrial: $2,800 - $6,500</span>
+            <div class="bp-price-box">
+              <span class="bp-price-primary" data-bp-price-primary>$2,800 USD base</span>
+              <span class="bp-price-secondary" data-bp-price-secondary>~C$ 102,536 NIO &bull; Escala Industrial: $2,800 - $6,500</span>
             </div>
           </div>
 
@@ -802,7 +1311,7 @@
             </div>
             <div class="spec-item">
               <span class="spec-label">Alertas Críticas</span>
-              <span class="spec-val">SMS, Telegram & Llamada de emergencia</span>
+              <span class="spec-val">SMS, Telegram &amp; Llamada de emergencia</span>
             </div>
           </div>
 
@@ -816,16 +1325,19 @@
           </div>
         </div>
 
-        <div style="border-top: 1px solid var(--silver-border); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="border-top: 1px solid rgba(148,163,184,0.14); padding-top: 18px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <span style="font-size: 0.8rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
             <i class="bi bi-clock me-1"></i> Despliegue base: 4 a 6 semanas &bull; Pago seguro por hitos 40/30/30
           </span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <button type="button" class="btn-rfp-select" data-rfp-target="bp-iot">
+              <i class="bi bi-plus-lg"></i> Agregar a RFP
+            </button>
             <a href="index.html?blueprint=suite#estimador" class="btn btn-sm btn-outline-silver">
-              <i class="bi bi-sliders me-1"></i> Simular en Calculadora
+              <i class="bi bi-sliders me-1"></i> Simular
             </a>
-            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20cotizar%20un%20sistema%20IoT%20Industrial%20para%20mi%20planta" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
-              <i class="bi bi-whatsapp me-1"></i> Solicitar Blueprint Industrial
+            <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20cotizar%20un%20sistema%20IoT%20Industrial%20para%20mi%20planta%20(SYS-ARCH-06)" target="_blank" rel="noopener" class="btn btn-sm btn-silver">
+              <i class="bi bi-whatsapp me-1"></i> Solicitar IoT
             </a>
           </div>
         </div>
@@ -833,55 +1345,57 @@
     </article>
 
     <!-- MATRIZ DE NIVELES DE SERVICIO (SLA) & SOPORTE -->
-    <section id="sla-matrix" class="mt-5" style="margin-top: 50px;">
-      <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+    <section id="sla-matrix" class="mt-5" style="margin-top: 52px;">
+      <div class="section-header" style="text-align: left; margin-bottom: 18px;">
         <span class="badge-tag badge-dark"><i class="bi bi-shield-shaded me-1"></i> Compromisos de Calidad</span>
         <h3 style="color: var(--silver-white);">Matriz de Acuerdos de Nivel de Servicio (SLA)</h3>
         <p style="color: var(--silver-mid);">Niveles de respuesta objetivo aplicables bajo plan de soporte y monitoreo activo contratado; los alcances finales se pactan por contrato.</p>
       </div>
 
-      <table class="sla-table">
-        <thead>
-          <tr>
-            <th>Nivel de Severidad</th>
-            <th>Definición del Incidente</th>
-            <th>Tiempo de Respuesta</th>
-            <th>Tiempo Objetivo de Resolución</th>
-            <th>Canal de Notificación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong style="color: #EF4444;"><i class="bi bi-exclamation-octagon-fill me-1"></i> Severidad 1 (Crítico)</strong></td>
-            <td>Parada total del sistema ERP, ventas caídas o servidor principal inaccesible.</td>
-            <td>&lt; 15–30 min (Plan Monitoreo)</td>
-            <td>&lt; 2 horas (objetivo)</td>
-            <td>Línea directa + Alerta WhatsApp/Monitor</td>
-          </tr>
-          <tr>
-            <td><strong style="color: #F59E0B;"><i class="bi bi-exclamation-triangle-fill me-1"></i> Severidad 2 (Mayor)</strong></td>
-            <td>Degradación de rendimiento, módulo no esencial con error.</td>
-            <td>&lt; 2 horas laborables</td>
-            <td>&lt; 6 horas laborables</td>
-            <td>Canal dedicado + Ticket</td>
-          </tr>
-          <tr>
-            <td><strong style="color: #38BDF8;"><i class="bi bi-info-circle-fill me-1"></i> Severidad 3 (Menor)</strong></td>
-            <td>Duda operativa, ajuste cosmético o solicitud de nuevo reporte.</td>
-            <td>&lt; 4 horas laborables</td>
-            <td>Siguiente release / Sprint</td>
-            <td>Helpdesk portal</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="sla-table-wrap">
+        <table class="sla-table">
+          <thead>
+            <tr>
+              <th>Nivel de Severidad</th>
+              <th>Definición del Incidente</th>
+              <th>Tiempo de Respuesta</th>
+              <th>Tiempo Objetivo de Resolución</th>
+              <th>Canal de Notificación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: #F87171;"><i class="bi bi-exclamation-octagon-fill me-1"></i> Severidad 1 (Crítico)</strong></td>
+              <td>Parada total del sistema ERP, ventas caídas o servidor principal inaccesible.</td>
+              <td>&lt; 15&ndash;30 min (Plan Monitoreo)</td>
+              <td>&lt; 2 horas (objetivo)</td>
+              <td>Línea directa + Alerta WhatsApp/Monitor</td>
+            </tr>
+            <tr>
+              <td><strong style="color: #FBBF24;"><i class="bi bi-exclamation-triangle-fill me-1"></i> Severidad 2 (Mayor)</strong></td>
+              <td>Degradación de rendimiento, módulo no esencial con error.</td>
+              <td>&lt; 2 horas laborables</td>
+              <td>&lt; 6 horas laborables</td>
+              <td>Canal dedicado + Ticket</td>
+            </tr>
+            <tr>
+              <td><strong style="color: #60A5FA;"><i class="bi bi-info-circle-fill me-1"></i> Severidad 3 (Menor)</strong></td>
+              <td>Duda operativa, ajuste cosmético o solicitud de nuevo reporte.</td>
+              <td>&lt; 4 horas laborables</td>
+              <td>Siguiente release / Sprint</td>
+              <td>Helpdesk portal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- FIRMAS PARA IMPRESIÓN (SOLO APARECE EN PRINT) -->
     <div class="print-signatures-row">
       <div class="signature-box">
-        <strong>POR DEV STUDIO S.A.</strong><br>
-        Chief Technology Officer (CTO) & Lead Architect<br>
-        Ingeniería de Software & Arquitectura Cloud
+        <strong>POR DEV STUDIO</strong><br>
+        Lead Software Architect &amp; Dirección Técnica<br>
+        Ingeniería de Software &amp; Arquitectura Cloud
       </div>
       <div class="signature-box">
         <strong>CONFORMIDAD DEL CLIENTE / ENTERPRISE</strong><br>
@@ -892,22 +1406,51 @@
 
   </main>
 
+  <!-- Barra Flotante de Shortlist Técnico (RFP) -->
+  <aside class="ds-rfp-bar no-print" id="dsRfpBar" aria-label="Shortlist técnico de arquitecturas RFP">
+    <div class="ds-rfp-info">
+      <span class="ds-rfp-kicker" id="dsRfpCount">0 arquitecturas en RFP</span>
+      <div class="ds-rfp-total" id="dsRfpTotal">$0 USD base</div>
+      <div class="ds-rfp-list" id="dsRfpNames">Selecciona blueprints para armar tu ficha técnica</div>
+    </div>
+    <div class="ds-rfp-actions">
+      <button type="button" class="ds-rfp-ghost" id="dsCopyRfpBtn" title="Copiar ficha técnica para junta">
+        <i class="bi bi-clipboard-check"></i> Copiar Ficha
+      </button>
+      <button type="button" class="ds-rfp-ghost" id="dsPrintRfpBtn" title="Imprimir solo las arquitecturas seleccionadas">
+        <i class="bi bi-printer"></i> PDF RFP
+      </button>
+      <a href="#" target="_blank" rel="noopener" class="btn btn-sm btn-silver" id="dsSendRfpWa">
+        <i class="bi bi-whatsapp me-1"></i> Discovery Call
+      </a>
+      <button type="button" class="ds-rfp-ghost" id="dsClearRfpBtn" aria-label="Limpiar selección" title="Limpiar selección">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Técnico -->
+  <div class="bp-toast no-print" id="dsBpToast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill" style="color: #60A5FA;"></i>
+    <span id="dsBpToastMsg">Actualizado</span>
+  </div>
+
   <!-- PIE DE PÁGINA DEV STUDIO -->
-  <footer class="site-footer no-print" style="margin-top: 50px; background: #050608; border-top: 1px solid var(--silver-border);">
+  <footer class="site-footer no-print" style="margin-top: 40px; background: #07090F; border-top: 1px solid rgba(148,163,184,0.14);">
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: 30px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
         <div>
           <h4 style="color: var(--silver-white); margin-bottom: 4px;">Dev Studio</h4>
-          <p style="color: var(--silver-mid); font-size: 0.88rem; margin: 0;">High-End Software Engineering & Cloud Architecture</p>
+          <p style="color: var(--silver-mid); font-size: 0.88rem; margin: 0;">High-End Software Engineering &amp; Cloud Architecture</p>
         </div>
-        <div style="display: flex; gap: 12px; align-items: center;">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <a href="../index.html" class="btn btn-sm btn-outline-silver">
             <i class="bi bi-grid-fill me-1"></i> Portal Hub
           </a>
           <a href="index.html" class="btn btn-sm btn-outline-silver">
             <i class="bi bi-house-door-fill me-1"></i> Portada Principal
           </a>
-          <button type="button" onclick="window.print()" class="btn btn-sm btn-silver">
+          <button type="button" id="dsFooterPrintBtn" class="btn btn-sm btn-silver">
             <i class="bi bi-printer me-1"></i> Imprimir Dossier
           </button>
           <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio%2C%20revis%C3%A9%20el%20Dossier%20de%20Blueprints%20y%20SLA%20y%20deseo%20cotizar%20un%20sistema." target="_blank" rel="noopener" class="btn btn-sm btn-outline-silver">
@@ -916,11 +1459,263 @@
         </div>
       </div>
       <div style="text-align: center; padding: 20px 0 10px; font-size: 0.82rem; color: var(--silver-dark); font-family: 'JetBrains Mono', monospace;">
-        &copy; 2026 Dev Studio S.A. High-End Software Engineering.
+        &copy; 2026 Dev Studio. High-End Software Engineering &bull; Nicaragua &amp; Centroamérica.
       </div>
     </div>
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const RATE_NIO = 36.62;
+      let activeCurrency = localStorage.getItem('devStudioCurrency') || 'USD';
+      let activeFilter = 'all';
+      const selectedBps = new Set();
+
+      const cards = Array.from(document.querySelectorAll('.blueprint-card'));
+      const filterBtns = Array.from(document.querySelectorAll('#bpFilterPills .bp-filter-btn[data-bp-filter]'));
+      const searchInput = document.getElementById('bpSearchInput');
+      const currencyBtns = Array.from(document.querySelectorAll('#bpCurrencySwitch button'));
+      const emptyState = document.getElementById('bpEmptyState');
+      const resetFiltersBtn = document.getElementById('bpResetFiltersBtn');
+      const rfpBar = document.getElementById('dsRfpBar');
+      const rfpCount = document.getElementById('dsRfpCount');
+      const rfpTotal = document.getElementById('dsRfpTotal');
+      const rfpNames = document.getElementById('dsRfpNames');
+      const copyRfpBtn = document.getElementById('dsCopyRfpBtn');
+      const printRfpBtn = document.getElementById('dsPrintRfpBtn');
+      const sendRfpWa = document.getElementById('dsSendRfpWa');
+      const clearRfpBtn = document.getElementById('dsClearRfpBtn');
+      const toastEl = document.getElementById('dsBpToast');
+      const toastMsg = document.getElementById('dsBpToastMsg');
+      const printDateMeta = document.getElementById('dsPrintDateMeta');
+
+      if (printDateMeta) {
+        const today = new Date().toLocaleDateString('es-NI', { year: 'numeric', month: 'long', day: 'numeric' });
+        printDateMeta.textContent = `Emitido el ${today} • Tasa ref. C$ ${RATE_NIO}/USD`;
+      }
+
+      function fmtUSD(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtNIO(usd) {
+        return 'C$ ' + Math.round(usd * RATE_NIO).toLocaleString('en-US');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function syncCurrencyUI(curr, updateStorage) {
+        activeCurrency = curr === 'NIO' ? 'NIO' : 'USD';
+        if (updateStorage) {
+          localStorage.setItem('devStudioCurrency', activeCurrency);
+          document.querySelectorAll('#globalCurrencyToggle .currency-opt').forEach(opt => {
+            opt.classList.toggle('active', opt.getAttribute('data-curr') === activeCurrency);
+          });
+        }
+
+        currencyBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-curr') === activeCurrency);
+        });
+
+        cards.forEach(card => {
+          const baseUsd = Number(card.getAttribute('data-bp-usd')) || 0;
+          const maxUsd = Number(card.getAttribute('data-bp-max-usd')) || baseUsd;
+          const primaryEl = card.querySelector('[data-bp-price-primary]');
+          const secondaryEl = card.querySelector('[data-bp-price-secondary]');
+          if (!primaryEl || !secondaryEl) return;
+
+          if (activeCurrency === 'NIO') {
+            primaryEl.textContent = `${fmtNIO(baseUsd)} NIO base`;
+            secondaryEl.textContent = `~${fmtUSD(baseUsd)} USD • Escala Enterprise: ${fmtNIO(baseUsd)} - ${fmtNIO(maxUsd)}`;
+          } else {
+            primaryEl.textContent = `${fmtUSD(baseUsd)} USD base`;
+            secondaryEl.textContent = `~${fmtNIO(baseUsd)} NIO • Escala Enterprise: ${fmtUSD(baseUsd)} - ${fmtUSD(maxUsd)}`;
+          }
+        });
+
+        renderRfpBar();
+      }
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-bp-cat') || '';
+          const txt = (card.textContent || '').toLowerCase();
+          const ok = (activeFilter === 'all' || cat === activeFilter) && (!q || txt.includes(q));
+          card.classList.toggle('is-hidden', !ok);
+          if (ok) visible++;
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('visible', visible === 0);
+        }
+      }
+
+      function getSelectedBlueprints() {
+        return cards
+          .filter(c => selectedBps.has(c.id))
+          .map(c => ({
+            id: c.id,
+            code: c.getAttribute('data-bp-code'),
+            name: c.getAttribute('data-bp-name'),
+            usd: Number(c.getAttribute('data-bp-usd')) || 0,
+            maxUsd: Number(c.getAttribute('data-bp-max-usd')) || 0,
+            weeks: c.getAttribute('data-bp-weeks') || ''
+          }));
+      }
+
+      function buildRfpText(items) {
+        const totalBase = items.reduce((s, i) => s + i.usd, 0);
+        const lines = [
+          'Hola Dev Studio, preparé este Shortlist Técnico desde el Dossier DS-ARCH-2026:',
+          ''
+        ];
+        items.forEach(i => {
+          lines.push(`• [${i.code}] ${i.name} — ${fmtUSD(i.usd)} USD base (~${fmtNIO(i.usd)} NIO) | ${i.weeks}`);
+        });
+        lines.push('');
+        lines.push(`Inversión Base Estimada Combinada: ${fmtUSD(totalBase)} USD (~${fmtNIO(totalBase)} NIO)`);
+        lines.push('Esquema de pago referencial: 40% Inicio / 30% Staging / 30% Entrega.');
+        lines.push('Deseo agendar un Discovery Call con un Lead Architect.');
+        return lines.join('\n');
+      }
+
+      function renderRfpBar() {
+        const items = getSelectedBlueprints();
+        cards.forEach(card => {
+          const isSel = selectedBps.has(card.id);
+          card.classList.toggle('is-selected', isSel);
+          const btn = card.querySelector(`[data-rfp-target="${card.id}"]`);
+          if (btn) {
+            btn.classList.toggle('is-selected', isSel);
+            btn.innerHTML = isSel
+              ? '<i class="bi bi-check2-circle"></i> En RFP'
+              : '<i class="bi bi-plus-lg"></i> Agregar a RFP';
+          }
+        });
+
+        if (!rfpBar) return;
+        if (!items.length) {
+          rfpBar.classList.remove('is-open');
+          return;
+        }
+
+        rfpBar.classList.add('is-open');
+        const totalBase = items.reduce((s, i) => s + i.usd, 0);
+        rfpCount.textContent = `${items.length} ${items.length === 1 ? 'blueprint seleccionado' : 'blueprints seleccionados'} // DS-ARCH-2026`;
+        rfpTotal.textContent = activeCurrency === 'NIO'
+          ? `${fmtNIO(totalBase)} NIO base (${fmtUSD(totalBase)} USD)`
+          : `${fmtUSD(totalBase)} USD base (~${fmtNIO(totalBase)} NIO)`;
+        rfpNames.textContent = items.map(i => `${i.code}: ${i.name}`).join(' • ');
+
+        if (sendRfpWa) {
+          sendRfpWa.href = `https://wa.me/50585574484?text=${encodeURIComponent(buildRfpText(items))}`;
+        }
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-bp-filter') || 'all';
+          filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-bp-filter') === 'all'));
+          applyFilters();
+        });
+      }
+
+      currencyBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-curr') || 'USD';
+          syncCurrencyUI(next, true);
+          showToast(`Moneda cambiada a ${next === 'NIO' ? 'NIO (C$)' : 'USD ($)'}`);
+        });
+      });
+
+      window.addEventListener('devStudioCurrencyChange', (ev) => {
+        if (ev && ev.detail && ev.detail.curr) {
+          syncCurrencyUI(ev.detail.curr, false);
+        }
+      });
+
+      document.querySelectorAll('[data-rfp-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-rfp-target');
+          if (!id) return;
+          if (selectedBps.has(id)) {
+            selectedBps.delete(id);
+          } else {
+            selectedBps.add(id);
+          }
+          renderRfpBar();
+        });
+      });
+
+      if (copyRfpBtn) {
+        copyRfpBtn.addEventListener('click', async () => {
+          const items = getSelectedBlueprints();
+          if (!items.length) return;
+          try {
+            await navigator.clipboard.writeText(buildRfpText(items));
+            showToast('Ficha técnica RFP copiada al portapapeles');
+          } catch (e) {
+            showToast('Usa el botón Discovery Call para enviar tu RFP');
+          }
+        });
+      }
+
+      if (clearRfpBtn) {
+        clearRfpBtn.addEventListener('click', () => {
+          selectedBps.clear();
+          renderRfpBar();
+        });
+      }
+
+      function triggerPrint(onlySelected) {
+        if (onlySelected && selectedBps.size > 0) {
+          document.body.classList.add('print-only-selected');
+        } else {
+          document.body.classList.remove('print-only-selected');
+        }
+        window.print();
+      }
+
+      window.addEventListener('afterprint', () => {
+        document.body.classList.remove('print-only-selected');
+      });
+
+      ['dsNavPrintBtn', 'dsHeroPrintBtn', 'dsFooterPrintBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => triggerPrint(false));
+      });
+
+      if (printRfpBtn) {
+        printRfpBtn.addEventListener('click', () => triggerPrint(true));
+      }
+
+      syncCurrencyUI(activeCurrency, false);
+      applyFilters();
+    })();
+  </script>
 </body>
 </html>
