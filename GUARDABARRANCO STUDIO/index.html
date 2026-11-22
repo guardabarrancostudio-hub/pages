@@ -55,6 +55,9 @@
 </head>
 <body>
 
+  <!-- Barra Ejecutiva de Progreso de Lectura -->
+  <div class="gb-scroll-progress no-print" id="gbScrollProgress" aria-hidden="true"></div>
+
   <!-- Topbar Informativa -->
   <div class="topbar">
     <div class="container topbar-content">
@@ -97,14 +100,18 @@
       <ul class="nav-menu" id="navMenu">
         <li><a href="#inicio" class="nav-link active">Inicio</a></li>
         <li><a href="#servicios" class="nav-link">Servicios</a></li>
-        <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
-        <li><a href="#portafolio" class="nav-link">Trabajos</a></li>
+        <li><a href="#catalogo" class="nav-link">Paquetes</a></li>
+        <li><a href="#portafolio" class="nav-link">Portafolio</a></li>
         <li><a href="#cotizador" class="nav-link">Cotizador</a></li>
-        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
         <li><a href="#contacto" class="nav-link">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="gb-cmd-trigger" id="gbCmdOpenBtn" aria-label="Abrir navegador rápido (Ctrl+K)" title="Navegación rápida (Ctrl+K)">
+          <i class="bi bi-search"></i>
+          <span class="gb-cmd-label">Explorar</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <a href="#diagnostico" class="btn btn-primary" id="btnCotizarNav">
           <i class="bi bi-stars"></i>
           <span>Diagnóstico Gratis</span>
@@ -1369,35 +1376,39 @@
       </div>
 
       <div class="about-grid">
-        <div style="background: var(--c-fondo-crema); padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--c-gris-200);">
-          <div style="font-size: 2.5rem; color: var(--c-azul-patrio); margin-bottom: 18px;">
-            <i class="bi bi-shield-check"></i>
-          </div>
-          <h4 style="font-size: 1.3rem; margin-bottom: 12px;">Compromiso & Palabra de Honor</h4>
-          <p style="color: #64748B; font-size: 0.95rem; line-height: 1.6;">
-            Trabajamos con plazos cumplidos al 100%. Te entregamos reportes claros, métricas comprensibles sin términos inflados y comunicación transparente en todo momento.
+        <article class="about-card">
+          <span class="about-card-num">01 // GOBERNANZA</span>
+          <div class="about-card-icon"><i class="bi bi-shield-check"></i></div>
+          <h4>Compromiso &amp; Palabra de Honor</h4>
+          <p>
+            Trabajamos con cronogramas verificables, reportes ejecutivos sin tecnicismos vacíos y comunicación directa con gerencia en todo momento.
           </p>
-        </div>
+        </article>
 
-        <div style="background: var(--c-fondo-crema); padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--c-gris-200);">
-          <div style="font-size: 2.5rem; color: var(--c-naranja-sol); margin-bottom: 18px;">
-            <i class="bi bi-heart-pulse"></i>
-          </div>
-          <h4 style="font-size: 1.3rem; margin-bottom: 12px;">Entendimiento de la Psicología Nica</h4>
-          <p style="color: #64748B; font-size: 0.95rem; line-height: 1.6;">
-            Sabemos cómo compra un chinandegano, qué busca una familia en Managua y cómo ganar la confianza de un cliente en San Salvador o Tegucigalpa.
+        <article class="about-card">
+          <span class="about-card-num">02 // MERCADO REGIONAL</span>
+          <div class="about-card-icon about-icon-accent"><i class="bi bi-compass"></i></div>
+          <h4>Estrategia con Contexto Local</h4>
+          <p>
+            Entendemos cómo decide un cliente en Chinandega, Managua, San Salvador o Tegucigalpa para convertir atención digital en ventas reales.
           </p>
-        </div>
+        </article>
 
-        <div style="background: var(--c-fondo-crema); padding: 35px; border-radius: var(--radius-lg); border: 1px solid var(--c-gris-200);">
-          <div style="font-size: 2.5rem; color: var(--c-turquesa-guarda); margin-bottom: 18px;">
-            <i class="bi bi-gear-wide-connected"></i>
-          </div>
-          <h4 style="font-size: 1.3rem; margin-bottom: 12px;">Sinergia Tecnológica Propia</h4>
-          <p style="color: #64748B; font-size: 0.95rem; line-height: 1.6;">
-            A diferencia de otras agencias que subcontratan programadores lentos, contamos con el respaldo directo de nuestro laboratorio de ingeniería de software a medida Dev Studio.
+        <article class="about-card">
+          <span class="about-card-num">03 // ECOSISTEMA PROPIO</span>
+          <div class="about-card-icon"><i class="bi bi-gear-wide-connected"></i></div>
+          <h4>Sinergia Tecnológica Propia</h4>
+          <p>
+            Respaldados directamente por nuestro laboratorio de ingeniería <strong>Dev Studio</strong> para webs ultrarrápidas, integraciones y sistemas comerciales.
           </p>
-        </div>
+        </article>
+      </div>
+
+      <div class="gb-governance-bar">
+        <span><i class="bi bi-check2-circle"></i> Propuesta formal en 24 horas</span>
+        <span><i class="bi bi-check2-circle"></i> Facturación fiscal DGI</span>
+        <span><i class="bi bi-check2-circle"></i> Cuentas publicitarias 100% tuyas</span>
+        <span><i class="bi bi-check2-circle"></i> Entrega de archivos editables</span>
       </div>
     </div>
   </section>

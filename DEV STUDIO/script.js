@@ -2117,16 +2117,32 @@ class OfflineDeltaSyncEngine {
   cmdBackdrop.addEventListener('click', (e) => {
     if (e.target === cmdBackdrop) closeCmdPalette();
   });
+  let cmdSelectedIdx = 0;
+
   if (cmdSearchInput) {
     cmdSearchInput.addEventListener('input', (e) => {
+      cmdSelectedIdx = 0;
       renderCmdResults(e.target.value);
     });
     cmdSearchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const firstActive = cmdResultsList.querySelector('.cmd-result-item');
-        if (firstActive) {
+      const items = Array.from(cmdResultsList.querySelectorAll('.cmd-result-item'));
+      if (items.length === 0) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === cmdSelectedIdx));
+        items[cmdSelectedIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === cmdSelectedIdx));
+        items[cmdSelectedIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const activeItem = items[cmdSelectedIdx] || items[0];
+        if (activeItem) {
           closeCmdPalette();
-          firstActive.click();
+          activeItem.click();
         }
       }
     });
@@ -2138,10 +2154,103 @@ class OfflineDeltaSyncEngine {
       if (cmdBackdrop.classList.contains('open')) {
         closeCmdPalette();
       } else {
+        cmdSelectedIdx = 0;
         openCmdPalette();
       }
     } else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) {
       closeCmdPalette();
     }
   });
+
+  // 18. Sistema Ejecutivo de UX: Chapter Rail, Back-to-Top, Spotlight Cobalto y Scroll-Reveal
+  const devBackTop = document.createElement('button');
+  devBackTop.type = 'button';
+  devBackTop.className = 'dev-back-to-top no-print';
+  devBackTop.id = 'devBackToTop';
+  devBackTop.setAttribute('aria-label', 'Volver arriba');
+  devBackTop.innerHTML = '<i class="bi bi-arrow-up"></i>';
+  document.body.appendChild(devBackTop);
+  devBackTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const devChapters = [
+    { id: 'inicio', label: '01 Inicio' },
+    { id: 'bento-interactivo', label: '02 Control Operativo' },
+    { id: 'tipos-software', label: '03 Sistemas' },
+    { id: 'industrias', label: '04 Industrias' },
+    { id: 'catalogo', label: '05 Blueprints' },
+    { id: 'stack', label: '06 Stack & Proceso' },
+    { id: 'estimador', label: '07 Calculadora' },
+    { id: 'contacto', label: '08 Contacto' },
+  ].filter(c => document.getElementById(c.id));
+
+  let devRailDots = [];
+  if (devChapters.length >= 4) {
+    const rail = document.createElement('nav');
+    rail.className = 'dev-chapter-rail no-print';
+    rail.id = 'devChapterRail';
+    rail.setAttribute('aria-label', 'Índice rápido de capítulos');
+    rail.innerHTML = devChapters
+      .map((c, i) => `<button type="button" class="dev-rail-dot ${i === 0 ? 'active' : ''}" data-jump="${c.id}" data-label="${c.label}" aria-label="${c.label}"></button>`)
+      .join('');
+    document.body.appendChild(rail);
+    devRailDots = Array.from(rail.querySelectorAll('.dev-rail-dot'));
+    devRailDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const target = document.getElementById(dot.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  const updateDevScrollUX = () => {
+    devBackTop.classList.toggle('is-visible', window.scrollY > 420);
+    if (devRailDots.length > 0) {
+      let activeId = devChapters[0].id;
+      const y = window.scrollY + 180;
+      devChapters.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (el && el.offsetTop <= y) activeId = c.id;
+      });
+      devRailDots.forEach(d => d.classList.toggle('active', d.dataset.jump === activeId));
+    }
+  };
+  window.addEventListener('scroll', updateDevScrollUX, { passive: true });
+  updateDevScrollUX();
+
+  // Spotlight táctil cobalto en tarjetas (solo escritorio con puntero fino)
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document
+      .querySelectorAll('.bento-live-card, .sw-type-card, .ind-card, .catalog-card, .stack-item-card, .blueprint-card, .dev-governance-strip')
+      .forEach(card => {
+        card.classList.add('dev-spotlight-card');
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+  }
+
+  // Scroll-Reveal escalonado
+  const devRevealNodes = document.querySelectorAll(
+    '.section-header, .bento-live-card, .sw-type-card, .ind-card, .catalog-card, .stack-item-card, .blueprint-card, .dev-governance-strip, .faq-entry'
+  );
+  if ('IntersectionObserver' in window && devRevealNodes.length > 0) {
+    devRevealNodes.forEach((el, idx) => {
+      el.classList.add('dev-reveal');
+      el.style.transitionDelay = `${(idx % 4) * 50}ms`;
+    });
+    const devObs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    devRevealNodes.forEach(el => devObs.observe(el));
+  }
 });

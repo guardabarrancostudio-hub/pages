@@ -1276,12 +1276,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const revealItems = document.querySelectorAll(
-    '.service-card, .catalog-card, .pricing-card, .process-card, .commit-card, .portfolio-card, .about-card'
+    '.section-header, .quiz-card, .service-card, .catalog-card, .pricing-card, .process-card, .commit-card, .portfolio-card, .about-card, .gb-governance-bar, .faq-item, .contact-card'
   );
   if ('IntersectionObserver' in window && revealItems.length > 0) {
     revealItems.forEach((el, idx) => {
       el.classList.add('reveal-on-scroll');
-      el.style.transitionDelay = `${(idx % 3) * 60}ms`;
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
     });
 
     const revealObserver = new IntersectionObserver(
@@ -1293,9 +1293,201 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -35px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
     revealItems.forEach(el => revealObserver.observe(el));
   }
+
+  // ---- Sistema Ejecutivo: Progreso de Lectura, Back-to-Top, Chapter Rail, Spotlight y Ctrl+K ----
+  const scrollProg = document.getElementById('gbScrollProgress');
+  const backTopBtn = document.createElement('button');
+  backTopBtn.type = 'button';
+  backTopBtn.className = 'gb-back-to-top no-print';
+  backTopBtn.id = 'gbBackToTop';
+  backTopBtn.setAttribute('aria-label', 'Volver al inicio');
+  backTopBtn.innerHTML = '<i class="bi bi-arrow-up"></i>';
+  document.body.appendChild(backTopBtn);
+  backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Rail lateral de capítulos ejecutivos
+  const chapterDefs = [
+    { id: 'inicio', label: '01 Inicio' },
+    { id: 'diagnostico', label: '02 Diagnóstico' },
+    { id: 'servicios', label: '03 Servicios' },
+    { id: 'catalogo', label: '04 Paquetes' },
+    { id: 'portafolio', label: '05 Portafolio' },
+    { id: 'cotizador', label: '06 Cotizador' },
+    { id: 'nosotros', label: '07 Firma' },
+    { id: 'contacto', label: '08 Contacto' },
+  ].filter(c => document.getElementById(c.id));
+
+  let railDots = [];
+  if (chapterDefs.length >= 4) {
+    const rail = document.createElement('nav');
+    rail.className = 'gb-chapter-rail no-print';
+    rail.id = 'gbChapterRail';
+    rail.setAttribute('aria-label', 'Navegación rápida por secciones');
+    rail.innerHTML = chapterDefs
+      .map((c, i) => `<button type="button" class="gb-rail-dot ${i === 0 ? 'active' : ''}" data-jump="${c.id}" data-label="${c.label}" aria-label="${c.label}"></button>`)
+      .join('');
+    document.body.appendChild(rail);
+    railDots = Array.from(rail.querySelectorAll('.gb-rail-dot'));
+    railDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const target = document.getElementById(dot.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  const updateScrollUX = () => {
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+    if (scrollProg) scrollProg.style.width = `${pct.toFixed(1)}%`;
+    backTopBtn.classList.toggle('is-visible', window.scrollY > 420);
+
+    if (railDots.length > 0) {
+      let currentId = chapterDefs[0].id;
+      const y = window.scrollY + 180;
+      chapterDefs.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (el && el.offsetTop <= y) currentId = c.id;
+      });
+      railDots.forEach(d => d.classList.toggle('active', d.dataset.jump === currentId));
+    }
+  };
+  window.addEventListener('scroll', updateScrollUX, { passive: true });
+  updateScrollUX();
+
+  // Spotlight sutil en tarjetas (solo escritorio con puntero fino)
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document
+      .querySelectorAll('.service-card, .catalog-card, .portfolio-card, .process-card, .commit-card, .about-card')
+      .forEach(card => {
+        card.classList.add('gb-spotlight-card');
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+  }
+
+  // Navegador Ejecutivo Instantáneo (Ctrl+K)
+  const gbCmdItems = [
+    { title: 'Diagnóstico Gratuito en 60 Segundos', sub: 'Descubre el paquete ideal para tu negocio sin registrarte', tag: 'Quiz', icon: 'bi-stars', url: '#diagnostico' },
+    { title: 'Catálogo de Paquetes desde $145 USD', sub: 'Precios públicos en USD y Córdobas con entregables claros', tag: 'Paquetes', icon: 'bi-journal-bookmark', url: '#catalogo' },
+    { title: 'Dossier Corporativo & PDF Imprimible', sub: 'Vista ejecutiva de planes lista para junta directiva', tag: 'Dossier PDF', icon: 'bi-file-earmark-pdf', url: 'catalogo.html' },
+    { title: 'Cotizador Interactivo de Inversión', sub: 'Calcula tu campaña mensual en tiempo real (USD / C$)', tag: 'Cotizador', icon: 'bi-calculator', url: '#cotizador' },
+    { title: 'Portafolio & Proyectos Reales', sub: 'Casos reales en Occidente y conceptos de campaña', tag: 'Portafolio', icon: 'bi-briefcase', url: '#portafolio' },
+    { title: 'Servicios 360° (Branding, Ads & Dron 4K)', sub: 'Identidad, pauta Meta/Google y rodaje comercial', tag: 'Servicios', icon: 'bi-camera-reels', url: '#servicios' },
+    { title: 'Reglas Claras & Compromisos de Agencia', sub: 'Cuentas 100% tuyas, factura DGI y propuesta en 24h', tag: 'Gobernanza', icon: 'bi-shield-check', url: '#compromisos' },
+    { title: 'Hablar Directo por WhatsApp (+505 8557 4484)', sub: 'Respuesta directa de nuestro equipo comercial', tag: 'WhatsApp', icon: 'bi-whatsapp', url: 'https://wa.me/50585574484?text=Hola%20Guardabarranco%20Studio,%20deseo%20cotizar%20una%20campa%C3%B1a' }
+  ];
+
+  const gbCmdBackdrop = document.createElement('div');
+  gbCmdBackdrop.className = 'gb-cmd-backdrop no-print';
+  gbCmdBackdrop.id = 'gbCmdBackdrop';
+  gbCmdBackdrop.innerHTML = `
+    <div class="gb-cmd-modal" role="dialog" aria-modal="true" aria-label="Navegador rápido Guardabarranco Studio">
+      <div class="gb-cmd-head">
+        <i class="bi bi-search text-muted"></i>
+        <input type="text" id="gbCmdInput" placeholder="Buscar paquete, servicio, cotizador, dossier PDF..." autocomplete="off">
+        <button type="button" id="gbCmdClose" class="btn btn-secondary" style="padding:4px 10px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="gb-cmd-list" id="gbCmdList"></div>
+      <div class="gb-cmd-foot">
+        <span>Guardabarranco Studio &bull; Navegación Ejecutiva</span>
+        <span>↑↓ navegar &bull; Enter abrir</span>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(gbCmdBackdrop);
+
+  const gbCmdInput = document.getElementById('gbCmdInput');
+  const gbCmdList = document.getElementById('gbCmdList');
+  let gbCmdIdx = 0;
+
+  function renderGbCmd(query = '') {
+    const q = query.trim().toLowerCase();
+    const list = q
+      ? gbCmdItems.filter(it => `${it.title} ${it.sub} ${it.tag}`.toLowerCase().includes(q))
+      : gbCmdItems;
+    gbCmdIdx = 0;
+    if (list.length === 0) {
+      gbCmdList.innerHTML = `<div style="padding:22px;text-align:center;color:var(--c-gris-500);font-size:0.88rem;">Sin coincidencias para esa búsqueda.</div>`;
+      return;
+    }
+    gbCmdList.innerHTML = list
+      .map((it, i) => `
+        <a href="${it.url}" class="gb-cmd-item ${i === 0 ? 'active' : ''}" ${it.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+          <span class="gb-cmd-item-left">
+            <span class="gb-cmd-item-icon"><i class="bi ${it.icon}"></i></span>
+            <span>
+              <span class="gb-cmd-item-title">${it.title}</span>
+              <span class="gb-cmd-item-sub">${it.sub}</span>
+            </span>
+          </span>
+          <span class="gb-cmd-tag">${it.tag}</span>
+        </a>
+      `)
+      .join('');
+    gbCmdList.querySelectorAll('.gb-cmd-item').forEach(a => {
+      a.addEventListener('click', () => gbCmdBackdrop.classList.remove('open'));
+    });
+  }
+
+  function openGbCmd() {
+    gbCmdBackdrop.classList.add('open');
+    renderGbCmd('');
+    if (gbCmdInput) {
+      gbCmdInput.value = '';
+      setTimeout(() => gbCmdInput.focus(), 40);
+    }
+  }
+
+  const gbCmdOpenBtn = document.getElementById('gbCmdOpenBtn');
+  if (gbCmdOpenBtn) gbCmdOpenBtn.addEventListener('click', openGbCmd);
+  const gbCmdClose = document.getElementById('gbCmdClose');
+  if (gbCmdClose) gbCmdClose.addEventListener('click', () => gbCmdBackdrop.classList.remove('open'));
+  gbCmdBackdrop.addEventListener('click', (e) => {
+    if (e.target === gbCmdBackdrop) gbCmdBackdrop.classList.remove('open');
+  });
+
+  if (gbCmdInput) {
+    gbCmdInput.addEventListener('input', () => renderGbCmd(gbCmdInput.value));
+    gbCmdInput.addEventListener('keydown', (e) => {
+      const items = Array.from(gbCmdList.querySelectorAll('.gb-cmd-item'));
+      if (items.length === 0) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        gbCmdIdx = (gbCmdIdx + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === gbCmdIdx));
+        items[gbCmdIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        gbCmdIdx = (gbCmdIdx - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === gbCmdIdx));
+        items[gbCmdIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const active = items[gbCmdIdx] || items[0];
+        if (active) {
+          gbCmdBackdrop.classList.remove('open');
+          active.click();
+        }
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (gbCmdBackdrop.classList.contains('open')) gbCmdBackdrop.classList.remove('open');
+      else openGbCmd();
+    } else if (e.key === 'Escape' && gbCmdBackdrop.classList.contains('open')) {
+      gbCmdBackdrop.classList.remove('open');
+    }
+  });
 });
