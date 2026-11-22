@@ -5060,6 +5060,33 @@ textarea.form-control {
   }
 }
 
+@media print {
+  .hero-content > *,
+  .hero-terminal-wrap,
+  .dev-reveal,
+  .reveal-on-scroll,
+  .blueprint-card,
+  .section-header {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+
+  .tech-grid-bg,
+  .ambient-light-orb,
+  .dev-chapter-rail,
+  .dev-back-to-top,
+  .ux-back-top-btn,
+  .dev-ux-toast,
+  .cmd-palette-backdrop,
+  .mobile-calc-sticky-bar,
+  .dev-spotlight-card::before {
+    display: none !important;
+  }
+}
+
 
 
 

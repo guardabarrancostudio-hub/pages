@@ -791,22 +791,39 @@
       display: none;
     }
 
-    /* Reglas de Impresión Profesionales (PDF Junta Directiva) */
+    /* Reglas de Impresión Profesionales — Calibrado para PDF Junta Directiva sin páginas en blanco */
     @media print {
       @page {
-        margin: 14mm;
+        size: letter portrait;
+        margin: 11mm 12mm;
       }
 
+      html,
       body {
         background: #FFFFFF !important;
         color: #0B1318 !important;
-        font-size: 10.5pt !important;
-        padding-bottom: 0 !important;
+        font-size: 9.5pt !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .reveal-on-scroll,
+      .dossier-pkg-card,
+      .section-header,
+      .dossier-header-hero {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        visibility: visible !important;
       }
 
       .gb-scroll-progress,
       .dossier-topbar,
       .dossier-sticky-toolbar,
+      .dossier-empty-state,
       .gb-proposal-bar,
       .dossier-toast,
       .site-footer,
@@ -819,97 +836,269 @@
         display: none !important;
       }
 
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      main.container {
+        padding-top: 14px !important;
+        padding-bottom: 10px !important;
+      }
+
       .print-only-meta {
         display: flex !important;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid #CBD5E1;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
-        font-size: 8.5pt;
-        color: #475569;
+        border-bottom: 1.5px solid #0B1318;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+        font-size: 7.8pt;
+        color: #334155;
       }
 
       .dossier-header-hero {
         background: none !important;
         color: #0B1318 !important;
-        padding: 8px 0 18px !important;
+        padding: 0 0 12px !important;
         border-bottom: 2px solid #0B1318 !important;
+        overflow: visible !important;
       }
 
       .dossier-header-hero::after {
         display: none !important;
       }
 
-      .dossier-hero-title,
-      .dossier-hero-lead,
-      .dossier-cred-box h4,
-      .dossier-cred-list,
-      .dossier-cred-list strong {
-        color: #0B1318 !important;
+      .dossier-hero-grid {
+        display: grid !important;
+        grid-template-columns: 1.35fr 0.85fr !important;
+        gap: 14px !important;
+        align-items: start !important;
       }
 
       .dossier-kicker {
-        background: #F1F5F9 !important;
+        background: #FFF7ED !important;
+        color: #9A3412 !important;
+        border: 1px solid #FDBA74 !important;
+        padding: 3px 8px !important;
+        font-size: 6.8pt !important;
+        margin-bottom: 6px !important;
+      }
+
+      .dossier-hero-title {
         color: #0B1318 !important;
-        border: 1px solid #94A3B8 !important;
+        font-size: 17.5pt !important;
+        line-height: 1.12 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .dossier-hero-lead {
+        color: #334155 !important;
+        font-size: 8.5pt !important;
+        line-height: 1.42 !important;
+        margin-bottom: 8px !important;
+      }
+
+      .dossier-hero-meta {
+        gap: 5px !important;
+        margin-bottom: 0 !important;
       }
 
       .dossier-meta-chip {
         background: #F8FAFC !important;
         color: #0B1318 !important;
         border: 1px solid #CBD5E1 !important;
+        font-size: 6.8pt !important;
+        padding: 2px 7px !important;
       }
 
       .dossier-cred-box {
         background: #F8FAFC !important;
         border: 1px solid #CBD5E1 !important;
+        border-radius: 10px !important;
+        padding: 10px 12px !important;
         box-shadow: none !important;
       }
 
+      .dossier-cred-box h4 {
+        color: #0B1318 !important;
+        font-size: 8.5pt !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 5px !important;
+        border-bottom-color: #CBD5E1 !important;
+      }
+
+      .dossier-cred-list {
+        gap: 4px !important;
+        font-size: 7.4pt !important;
+        color: #1E293B !important;
+      }
+
+      .dossier-cred-list strong {
+        color: #0B1318 !important;
+      }
+
+      .section-header {
+        margin-bottom: 10px !important;
+      }
+
+      .section-header h2,
+      .section-header h3 {
+        font-size: 12.5pt !important;
+        margin-bottom: 3px !important;
+        color: #0B1318 !important;
+      }
+
+      .section-header p {
+        font-size: 8.2pt !important;
+        color: #334155 !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* Tarjetas en Flexbox compacto (2 por página, 0 huecos en blanco) */
       .dossier-pkg-card {
-        page-break-inside: avoid;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
         box-shadow: none !important;
         border: 1px solid #94A3B8 !important;
-        margin-bottom: 22px !important;
-        grid-template-columns: 195px 1fr !important;
+        border-radius: 10px !important;
+        overflow: visible !important;
+        margin-bottom: 14px !important;
+      }
+
+      .dossier-pkg-card.is-hidden {
+        display: none !important;
       }
 
       body.print-only-selected .dossier-pkg-card:not(.is-selected) {
         display: none !important;
       }
 
+      .dossier-pkg-visual {
+        flex: 0 0 155px !important;
+        width: 155px !important;
+        min-height: 0 !important;
+        border-right: 1px solid #CBD5E1 !important;
+        border-radius: 9px 0 0 9px !important;
+        overflow: hidden !important;
+      }
+
       .dossier-pkg-visual img {
-        filter: grayscale(10%);
-        max-height: 180px !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 170px !important;
+        object-fit: cover !important;
+        filter: none !important;
+      }
+
+      .dossier-pkg-content {
+        flex: 1 1 auto !important;
+        padding: 12px 15px !important;
+      }
+
+      .dossier-pkg-content > div:first-child > div:first-child {
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+      }
+
+      .dossier-pkg-pricing {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .dossier-pkg-content h3 {
+        font-size: 11.5pt !important;
+        margin-bottom: 2px !important;
+      }
+
+      .dossier-pkg-content p {
+        font-size: 8.2pt !important;
+        line-height: 1.38 !important;
+        margin: 5px 0 7px !important;
+      }
+
+      .dossier-pkg-content h5 {
+        font-size: 7.4pt !important;
+        margin-bottom: 5px !important;
+      }
+
+      .dossier-pkg-price-primary {
+        font-size: 13.5pt !important;
+      }
+
+      .dossier-pkg-price-secondary {
+        font-size: 7.6pt !important;
+      }
+
+      .dossier-deliverables-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 4px 12px !important;
+        margin: 6px 0 8px !important;
+      }
+
+      .dossier-deliverable-item {
+        font-size: 7.6pt !important;
+        line-height: 1.32 !important;
+      }
+
+      .dossier-pkg-footer {
+        padding-top: 7px !important;
+        margin-top: 6px !important;
+      }
+
+      .dossier-pkg-footer span {
+        font-size: 7.4pt !important;
+        color: #334155 !important;
+      }
+
+      #comparativa-planes {
+        margin-top: 16px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .dossier-table-wrap {
+        margin-top: 8px !important;
+        box-shadow: none !important;
+        border: 1px solid #94A3B8 !important;
+        border-radius: 8px !important;
       }
 
       .dossier-table th {
         background: #0B1318 !important;
         color: #FFFFFF !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        padding: 8px 10px !important;
+        font-size: 8pt !important;
       }
 
       .dossier-table th.col-featured {
         background: #006B5E !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+      }
+
+      .dossier-table td {
+        padding: 7px 10px !important;
+        font-size: 7.8pt !important;
       }
 
       .print-signatures-row {
         display: flex !important;
         justify-content: space-between;
-        margin-top: 44px;
-        page-break-inside: avoid;
+        margin-top: 28px;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
 
       .signature-box {
         width: 45%;
         border-top: 1px solid #0B1318;
-        padding-top: 8px;
+        padding-top: 6px;
         text-align: center;
-        font-size: 9pt;
+        font-size: 8.5pt;
       }
     }
   </style>
@@ -955,7 +1144,7 @@
             Catálogo Oficial de Soluciones Comerciales
           </h1>
           <p class="dossier-hero-lead">
-            Presentación técnica y económica de los paquetes de marketing 360°, producción audiovisual con dron 4K, branding comercial y sitios web de Guardabarranco Studio. Selecciona uno o varios paquetes para armar tu propuesta ejecutiva en segundos.
+            Presentación técnica y económica de los paquetes de marketing 360°, producción audiovisual con dron 4K, branding comercial y sitios web de Guardabarranco Studio. <span class="no-print">Selecciona uno o varios paquetes para armar tu propuesta ejecutiva en segundos.</span>
           </p>
 
           <div class="dossier-hero-meta">
@@ -1030,7 +1219,7 @@
       <span class="badge-tag badge-teal"><i class="bi bi-boxes me-1"></i> Paquetes Llave en Mano</span>
       <h2>Desglose Técnico de Soluciones Comerciales</h2>
       <p style="max-width: 820px;">
-        Cada propuesta incluye cronograma detallado, entrega de archivos fuente (editables y cuentas publicitarias a tu nombre) y acompañamiento estratégico continuo. Marca los paquetes de interés con <strong>&ldquo;Agregar a Propuesta&rdquo;</strong> para calcular tu inversión y enviarla por WhatsApp o PDF.
+        Cada propuesta incluye cronograma detallado, entrega de archivos fuente (editables y cuentas publicitarias a tu nombre) y acompañamiento estratégico continuo. <span class="no-print">Marca los paquetes de interés con <strong>&ldquo;Agregar a Propuesta&rdquo;</strong> para calcular tu inversión y enviarla por WhatsApp o PDF.</span>
       </p>
     </div>
 
@@ -1068,7 +1257,7 @@
     <!-- PAQUETE 1: PLAN IMPULSO PYME LOCAL -->
     <article class="dossier-pkg-card" id="pkg-pyme" data-dossier-cat="pauta" data-pkg-code="GBS-PKG-01" data-pkg-name="Plan Impulso Pyme Local" data-pkg-usd="220" data-pkg-period="mes" data-search-tags="pyme local chinandega leon meta ads whatsapp fotos pauta mensual">
       <div class="dossier-pkg-visual">
-        <img src="assets/catalogo/pyme-local.jpg" alt="Plan Impulso Pyme Local" loading="lazy">
+        <img src="assets/catalogo/pyme-local.jpg" alt="Plan Impulso Pyme Local" loading="eager">
         <div class="dossier-pkg-badge-overlay">
           <i class="bi bi-geo-alt-fill" style="color: #FDBA74;"></i> Solución PYME Occidente
         </div>
@@ -1122,7 +1311,7 @@
     <!-- PAQUETE 2: PLAN MARCA LÍDER NACIONAL -->
     <article class="dossier-pkg-card" id="pkg-nacional" data-dossier-cat="pauta" data-pkg-code="GBS-PKG-02" data-pkg-name="Plan Marca Líder Nacional" data-pkg-usd="580" data-pkg-period="mes" data-search-tags="marca lider nacional managua google search tiktok ads reels dron looker studio community manager pauta mensual">
       <div class="dossier-pkg-visual">
-        <img src="assets/catalogo/marca-nacional.jpg" alt="Plan Marca Líder Nacional" loading="lazy">
+        <img src="assets/catalogo/marca-nacional.jpg" alt="Plan Marca Líder Nacional" loading="eager">
         <div class="dossier-pkg-badge-overlay badge-terracota">
           <i class="bi bi-fire"></i> Alta Demanda Nacional
         </div>
@@ -1176,7 +1365,7 @@
     <!-- PAQUETE 3: PLAN EXPANSIÓN CENTROAMÉRICA B2B -->
     <article class="dossier-pkg-card" id="pkg-centroamerica" data-dossier-cat="pauta" data-pkg-code="GBS-PKG-03" data-pkg-name="Plan Expansión Centroamérica B2B" data-pkg-usd="1250" data-pkg-period="mes" data-search-tags="expansion centroamerica ca4 b2b exportadores linkedin crm hubspot zoho nda pauta mensual regional">
       <div class="dossier-pkg-visual">
-        <img src="assets/catalogo/expansion-ca.jpg" alt="Plan Expansión Centroamérica B2B" loading="lazy">
+        <img src="assets/catalogo/expansion-ca.jpg" alt="Plan Expansión Centroamérica B2B" loading="eager">
         <div class="dossier-pkg-badge-overlay badge-esmeralda">
           <i class="bi bi-globe-americas"></i> Escala Regional CA-4
         </div>
@@ -1230,7 +1419,7 @@
     <!-- PAQUETE 4: SPOT PUBLICITARIO & PRODUCCIÓN DRON 4K -->
     <article class="dossier-pkg-card" id="pkg-dron" data-dossier-cat="produccion" data-pkg-code="GBS-PKG-04" data-pkg-name="Spot Publicitario & Producción Dron 4K" data-pkg-usd="350" data-pkg-period="proyecto" data-search-tags="spot publicitario cine produccion dron 4k video sony fx3 mavic inac locucion reels tiktok">
       <div class="dossier-pkg-visual">
-        <img src="assets/catalogo/spot-dron.jpg" alt="Spot Publicitario y Producción Dron 4K" loading="lazy">
+        <img src="assets/catalogo/spot-dron.jpg" alt="Spot Publicitario y Producción Dron 4K" loading="eager">
         <div class="dossier-pkg-badge-overlay">
           <i class="bi bi-camera-reels-fill" style="color: #FDBA74;"></i> Cine Publicitario 4K
         </div>
@@ -1284,7 +1473,7 @@
     <!-- PAQUETE 5: BRANDING & PACKAGING COMERCIAL -->
     <article class="dossier-pkg-card" id="pkg-branding" data-dossier-cat="produccion" data-pkg-code="GBS-PKG-05" data-pkg-name="Branding & Packaging Comercial" data-pkg-usd="450" data-pkg-period="proyecto" data-search-tags="branding identidad visual logotipo manual marca packaging empaque etiqueta exportacion papeleria figma canva">
       <div class="dossier-pkg-visual">
-        <img src="assets/catalogo/branding-pack.jpg" alt="Branding y Packaging Comercial" loading="lazy">
+        <img src="assets/catalogo/branding-pack.jpg" alt="Branding y Packaging Comercial" loading="eager">
         <div class="dossier-pkg-badge-overlay badge-esmeralda">
           <i class="bi bi-palette-fill"></i> Identidad de Marca
         </div>
@@ -1338,7 +1527,7 @@
     <!-- PAQUETE 6: SITIO WEB CORPORATIVO & CATÁLOGO DIGITAL -->
     <article class="dossier-pkg-card" id="pkg-web" data-dossier-cat="web" data-pkg-code="GBS-PKG-06" data-pkg-name="Sitio Web Corporativo & Catálogo Digital" data-pkg-usd="490" data-pkg-period="único" data-search-tags="sitio web corporativo pagina catalogo digital seo dominio hosting ssl correo analytics pixel whatsapp">
       <div class="dossier-pkg-visual">
-        <img src="assets/catalogo/web-corp.jpg" alt="Sitio Web Corporativo y Catálogo Digital" loading="lazy">
+        <img src="assets/catalogo/web-corp.jpg" alt="Sitio Web Corporativo y Catálogo Digital" loading="eager">
         <div class="dossier-pkg-badge-overlay">
           <i class="bi bi-laptop-fill" style="color: #5EEAD4;"></i> Presencia Web 95+ Speed
         </div>

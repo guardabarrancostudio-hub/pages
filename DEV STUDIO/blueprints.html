@@ -605,16 +605,35 @@
       display: none;
     }
 
-    /* Whitepaper Print Mode */
+    /* Whitepaper Print Mode — Calibrado para PDF Ejecutivo sin páginas en blanco */
     @media print {
       @page {
-        margin: 14mm;
+        size: letter portrait;
+        margin: 11mm 12mm;
       }
 
+      html,
       body {
         background: #FFFFFF !important;
         color: #0F172A !important;
-        padding-bottom: 0 !important;
+        font-size: 9.5pt !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Garantizar que NINGUNA animación o scroll-reveal oculte tarjetas en PDF */
+      .dev-reveal,
+      .blueprint-card,
+      .section-header,
+      .blueprint-hero,
+      .blueprint-hero-grid > * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        visibility: visible !important;
       }
 
       .scroll-progress-bar,
@@ -623,60 +642,153 @@
       .bp-sticky-toolbar,
       .ds-rfp-bar,
       .bp-toast,
+      .dev-ux-toast,
+      .ux-back-top-btn,
+      .bp-empty-state,
       .site-footer,
       .no-print,
       .btn,
       .btn-rfp-select,
       .blueprint-tag-overlay,
-      .bp-selected-badge {
+      .bp-selected-badge,
+      .dev-spotlight-card::before,
+      .dev-back-to-top,
+      .dev-chapter-rail,
+      .cmd-palette-backdrop {
         display: none !important;
+      }
+
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      main.container {
+        padding-top: 14px !important;
+        padding-bottom: 10px !important;
       }
 
       .print-only-header {
         display: flex !important;
         justify-content: space-between;
-        border-bottom: 1px solid #CBD5E1;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
+        align-items: center;
+        border-bottom: 1.5px solid #1E293B;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 8.5pt;
+        font-size: 7.8pt;
         color: #334155;
       }
 
       .blueprint-hero {
         background: none !important;
-        padding: 10px 0 18px !important;
+        padding: 0 0 12px !important;
         border-bottom: 2px solid #0F172A !important;
+        overflow: visible !important;
       }
 
-      .blueprint-hero h1,
-      .blueprint-hero p,
-      .blueprint-hero .text-silver-gradient,
-      .bp-standards-card h4,
-      .bp-standards-card li {
+      .blueprint-hero-grid {
+        display: grid !important;
+        grid-template-columns: 1.35fr 0.85fr !important;
+        gap: 14px !important;
+        align-items: start !important;
+      }
+
+      .terminal-badge {
+        background: #EFF6FF !important;
+        border: 1px solid #93C5FD !important;
+        color: #1E3A8A !important;
+        padding: 3px 8px !important;
+        font-size: 7pt !important;
+        margin-bottom: 6px !important;
+      }
+
+      .pulse-indicator {
+        background: #2563EB !important;
+      }
+
+      .blueprint-hero h1 {
+        font-size: 17.5pt !important;
+        line-height: 1.12 !important;
+        margin-bottom: 6px !important;
         color: #0F172A !important;
-        -webkit-text-fill-color: #0F172A !important;
       }
 
-      .bp-standards-card {
-        background: #F8FAFC !important;
-        border: 1px solid #CBD5E1 !important;
-        box-shadow: none !important;
+      .blueprint-hero p {
+        font-size: 8.5pt !important;
+        line-height: 1.42 !important;
+        margin-bottom: 8px !important;
+        color: #334155 !important;
+      }
+
+      .blueprint-hero .text-silver-gradient {
+        background: none !important;
+        color: #1D4ED8 !important;
+        -webkit-text-fill-color: #1D4ED8 !important;
+      }
+
+      .bp-doc-chip-row {
+        gap: 5px !important;
+        margin-bottom: 0 !important;
       }
 
       .bp-meta-chip {
         background: #F1F5F9 !important;
         color: #0F172A !important;
         border: 1px solid #CBD5E1 !important;
+        font-size: 6.8pt !important;
+        padding: 2px 7px !important;
       }
 
+      .bp-meta-chip i {
+        color: #1D4ED8 !important;
+      }
+
+      .bp-standards-card {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 10px !important;
+        padding: 10px 12px !important;
+        box-shadow: none !important;
+      }
+
+      .bp-standards-card h4 {
+        color: #0F172A !important;
+        font-size: 8pt !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 5px !important;
+        border-bottom-color: #CBD5E1 !important;
+      }
+
+      .bp-standards-card ul {
+        gap: 4px !important;
+        font-size: 7.4pt !important;
+      }
+
+      .bp-standards-card li,
+      .bp-standards-card strong {
+        color: #1E293B !important;
+      }
+
+      /* Tarjetas en Flexbox compacto para paginación limpia sin hojas vacías */
       .blueprint-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
         background: #FFFFFF !important;
         border: 1px solid #94A3B8 !important;
+        border-radius: 10px !important;
         box-shadow: none !important;
-        page-break-inside: avoid;
-        margin-bottom: 24px !important;
-        grid-template-columns: 205px 1fr !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 14px !important;
+      }
+
+      .blueprint-card.is-hidden {
+        display: none !important;
       }
 
       body.print-only-selected .blueprint-card:not(.is-selected) {
@@ -684,64 +796,179 @@
       }
 
       .blueprint-preview-box {
-        background: #FFFFFF !important;
-        border-right: 1px solid #94A3B8 !important;
+        flex: 0 0 155px !important;
+        width: 155px !important;
+        min-height: 0 !important;
+        background: #F1F5F9 !important;
+        border-right: 1px solid #CBD5E1 !important;
+        border-bottom: none !important;
+        border-radius: 9px 0 0 9px !important;
+        overflow: hidden !important;
       }
 
       .blueprint-preview-box img {
-        filter: grayscale(15%);
-        max-height: 190px !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 170px !important;
+        object-fit: cover !important;
+        filter: none !important;
       }
 
-      .blueprint-body h3,
-      .blueprint-body p,
-      .bp-price-primary,
-      .spec-val {
+      .blueprint-body {
+        flex: 1 1 auto !important;
+        padding: 12px 15px !important;
+      }
+
+      .blueprint-body > div:first-child > div:first-child {
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+      }
+
+      .blueprint-body .badge-tag {
+        background: #EFF6FF !important;
+        color: #1E3A8A !important;
+        border: 1px solid #BFDBFE !important;
+        font-size: 6.5pt !important;
+        padding: 2px 7px !important;
+      }
+
+      .blueprint-body h3 {
         color: #0F172A !important;
+        font-size: 11pt !important;
+        line-height: 1.2 !important;
+        margin-bottom: 3px !important;
       }
 
-      .bp-price-secondary,
-      .spec-label {
+      .blueprint-body p {
+        color: #334155 !important;
+        font-size: 8.2pt !important;
+        line-height: 1.38 !important;
+        margin: 6px 0 8px !important;
+      }
+
+      .bp-price-box {
+        text-align: right !important;
+        flex-shrink: 0 !important;
+      }
+
+      .bp-price-primary {
+        color: #1D4ED8 !important;
+        font-size: 10.2pt !important;
+        white-space: nowrap !important;
+      }
+
+      .bp-price-secondary {
         color: #475569 !important;
+        font-size: 6.8pt !important;
+        white-space: nowrap !important;
       }
 
       .blueprint-spec-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px 14px !important;
         background: #F8FAFC !important;
         border: 1px solid #CBD5E1 !important;
+        border-radius: 7px !important;
+        padding: 7px 10px !important;
+        margin: 8px 0 !important;
+      }
+
+      .spec-label {
+        color: #475569 !important;
+        font-size: 6.4pt !important;
+      }
+
+      .spec-val {
+        color: #0F172A !important;
+        font-size: 7.8pt !important;
+      }
+
+      .stack-badges-wrap {
+        gap: 4px !important;
+        margin-top: 6px !important;
       }
 
       .stack-badge {
         background: #F1F5F9 !important;
         color: #0F172A !important;
         border: 1px solid #CBD5E1 !important;
+        font-size: 6.8pt !important;
+        padding: 2px 6px !important;
+      }
+
+      .blueprint-body > div:last-child {
+        padding-top: 8px !important;
+        margin-top: 8px !important;
+        border-top-color: #CBD5E1 !important;
+      }
+
+      .blueprint-body > div:last-child span {
+        color: #334155 !important;
+        font-size: 7.2pt !important;
+      }
+
+      #sla-matrix {
+        margin-top: 16px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      #sla-matrix .badge-tag {
+        background: #EFF6FF !important;
+        color: #1E3A8A !important;
+        border: 1px solid #BFDBFE !important;
+        font-size: 6.8pt !important;
+      }
+
+      #sla-matrix h3 {
+        color: #0F172A !important;
+        font-size: 12.5pt !important;
+        margin-bottom: 4px !important;
+      }
+
+      #sla-matrix p {
+        color: #334155 !important;
+        font-size: 8.2pt !important;
+        margin-bottom: 8px !important;
+      }
+
+      .sla-table-wrap {
+        border: 1px solid #94A3B8 !important;
+        border-radius: 8px !important;
+        margin-top: 8px !important;
       }
 
       .sla-table th {
         background: #0F172A !important;
         color: #FFFFFF !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        font-size: 7.5pt !important;
+        padding: 8px 10px !important;
       }
 
       .sla-table td {
         background: #FFFFFF !important;
         color: #0F172A !important;
+        font-size: 8pt !important;
+        padding: 7px 10px !important;
         border-bottom: 1px solid #CBD5E1 !important;
       }
 
       .print-signatures-row {
         display: flex !important;
         justify-content: space-between;
-        margin-top: 44px;
-        page-break-inside: avoid;
+        margin-top: 28px;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
 
       .signature-box {
         width: 45%;
         border-top: 1px solid #0F172A;
-        padding-top: 8px;
+        padding-top: 6px;
         text-align: center;
-        font-size: 9pt;
+        font-size: 8.5pt;
+        color: #0F172A !important;
       }
     }
   </style>
@@ -817,7 +1044,7 @@
             Catálogo Oficial de <span class="text-silver-gradient">Blueprints de Arquitectura</span>
           </h1>
           <p style="color: var(--silver-mid); font-size: 1.04rem; line-height: 1.65; margin-bottom: 20px; max-width: 680px;">
-            Compendio de arquitecturas de software empresarial diseñadas por Dev Studio. Filtra por categoría o tecnología, agrega arquitecturas a tu <strong>Shortlist Técnico (RFP)</strong> y exporta el whitepaper listo para junta directiva o CTO.
+            Compendio oficial de arquitecturas de software empresarial diseñadas por Dev Studio, con topología de red, persistencia, cumplimiento fiscal DGI Nicaragua y compromisos SLA para juntas directivas y CTOs. <span class="no-print">Filtra por categoría o tecnología, agrega arquitecturas a tu <strong>Shortlist Técnico (RFP)</strong> y exporta el whitepaper en PDF.</span>
           </p>
 
           <div class="bp-doc-chip-row">
@@ -903,7 +1130,7 @@
     <!-- BLUEPRINT 1: ERP CLOUD CORE -->
     <article class="blueprint-card" id="bp-erp" data-bp-cat="core" data-bp-code="SYS-ARCH-01" data-bp-name="ERP Cloud Core & Facturación DGI" data-bp-usd="1850" data-bp-max-usd="4800" data-bp-weeks="3-4 sem base">
       <div class="blueprint-preview-box">
-        <img src="assets/blueprints/erp-core.jpg" alt="Blueprint ERP Cloud Core & Facturación DGI" loading="lazy">
+        <img src="assets/blueprints/erp-core.jpg" alt="Blueprint ERP Cloud Core & Facturación DGI" loading="eager">
         <div class="blueprint-tag-overlay">SYS-ARCH // 01</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
@@ -975,7 +1202,7 @@
     <!-- BLUEPRINT 2: SAAS MULTI-TENANT -->
     <article class="blueprint-card" id="bp-saas" data-bp-cat="core" data-bp-code="SYS-ARCH-02" data-bp-name="Plataforma SaaS B2B Multi-Tenant" data-bp-usd="3200" data-bp-max-usd="7500" data-bp-weeks="6-8 sem base">
       <div class="blueprint-preview-box">
-        <img src="assets/blueprints/saas-platform.jpg" alt="Blueprint Plataforma SaaS Multi-Tenant" loading="lazy">
+        <img src="assets/blueprints/saas-platform.jpg" alt="Blueprint Plataforma SaaS Multi-Tenant" loading="eager">
         <div class="blueprint-tag-overlay">SYS-ARCH // 02</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
@@ -1046,7 +1273,7 @@
     <!-- BLUEPRINT 3: APP MÓVIL OFFLINE-FIRST -->
     <article class="blueprint-card" id="bp-mobile" data-bp-cat="mobile-web" data-bp-code="SYS-ARCH-03" data-bp-name="App Móvil Offline-First de Campo & Ruteo" data-bp-usd="2450" data-bp-max-usd="5200" data-bp-weeks="4-6 sem base">
       <div class="blueprint-preview-box">
-        <img src="assets/blueprints/app-mobile.jpg" alt="Blueprint App Móvil Offline-First de Campo" loading="lazy">
+        <img src="assets/blueprints/app-mobile.jpg" alt="Blueprint App Móvil Offline-First de Campo" loading="eager">
         <div class="blueprint-tag-overlay">SYS-ARCH // 03</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
@@ -1118,7 +1345,7 @@
     <!-- BLUEPRINT 4: API GATEWAY & MICROSERVICIOS -->
     <article class="blueprint-card" id="bp-gateway" data-bp-cat="infra-iot" data-bp-code="SYS-ARCH-04" data-bp-name="API Gateway & Microservicios Alta Concurrencia" data-bp-usd="2100" data-bp-max-usd="4800" data-bp-weeks="3-5 sem base">
       <div class="blueprint-preview-box">
-        <img src="assets/blueprints/api-gateway.jpg" alt="Blueprint API Gateway y Microservicios" loading="lazy">
+        <img src="assets/blueprints/api-gateway.jpg" alt="Blueprint API Gateway y Microservicios" loading="eager">
         <div class="blueprint-tag-overlay">SYS-ARCH // 04</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
@@ -1190,7 +1417,7 @@
     <!-- BLUEPRINT 5: E-COMMERCE HEADLESS -->
     <article class="blueprint-card" id="bp-ecommerce" data-bp-cat="mobile-web" data-bp-code="SYS-ARCH-05" data-bp-name="E-Commerce Headless & Portal Transaccional" data-bp-usd="980" data-bp-max-usd="2800" data-bp-weeks="2-3 sem base">
       <div class="blueprint-preview-box">
-        <img src="assets/blueprints/web-transaccional.jpg" alt="Blueprint E-Commerce Headless y Portal Web" loading="lazy">
+        <img src="assets/blueprints/web-transaccional.jpg" alt="Blueprint E-Commerce Headless y Portal Web" loading="eager">
         <div class="blueprint-tag-overlay">SYS-ARCH // 05</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
@@ -1275,7 +1502,7 @@
     <!-- BLUEPRINT 6: TELEMETRÍA IOT INDUSTRIAL -->
     <article class="blueprint-card" id="bp-iot" data-bp-cat="infra-iot" data-bp-code="SYS-ARCH-06" data-bp-name="Telemetría IoT & Control Industrial SCADA" data-bp-usd="2800" data-bp-max-usd="6500" data-bp-weeks="4-6 sem base">
       <div class="blueprint-preview-box">
-        <img src="assets/blueprints/iot-industrial.jpg" alt="Blueprint Telemetría IoT y Control SCADA" loading="lazy">
+        <img src="assets/blueprints/iot-industrial.jpg" alt="Blueprint Telemetría IoT y Control SCADA" loading="eager">
         <div class="blueprint-tag-overlay">SYS-ARCH // 06</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
@@ -1692,6 +1919,7 @@
       }
 
       function triggerPrint(onlySelected) {
+        document.querySelectorAll('.dev-reveal').forEach(el => el.classList.add('is-visible'));
         if (onlySelected && selectedBps.size > 0) {
           document.body.classList.add('print-only-selected');
         } else {

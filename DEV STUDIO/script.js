@@ -1624,7 +1624,7 @@ class OfflineDeltaSyncEngine {
   if (!toastEl) {
     toastEl = document.createElement('div');
     toastEl.id = 'devUxToast';
-    toastEl.className = 'dev-ux-toast';
+    toastEl.className = 'dev-ux-toast no-print';
     toastEl.setAttribute('role', 'status');
     toastEl.setAttribute('aria-live', 'polite');
     document.body.appendChild(toastEl);
@@ -2254,5 +2254,13 @@ class OfflineDeltaSyncEngine {
       { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
     devRevealNodes.forEach(el => devObs.observe(el));
+
+    // Asegurar visibilidad total e imágenes cargadas antes de imprimir (Ctrl+P o botón PDF)
+    window.addEventListener('beforeprint', () => {
+      devRevealNodes.forEach(el => el.classList.add('is-visible'));
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        img.loading = 'eager';
+      });
+    });
   }
 });
