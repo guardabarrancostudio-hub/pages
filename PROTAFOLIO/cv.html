@@ -3,49 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV Ejecutivo | Luis Enrique Albares Soriano — Systems Engineer &amp; Data Analyst (DRA)</title>
+  <title>Currículum Vitae | Luis Enrique Albares Soriano — Desarrollo de Software y Análisis de Datos</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     :root {
-      --ink: #0F172A;
-      --slate: #334155;
-      --muted: #64748B;
-      --accent: #1E3A8A;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --bg-page: #F1F5F9;
+      --ink: #0A0A0A;
+      --ink-2: #3F3F46;
+      --muted: #6B7280;
+      --border: #E5E5E5;
+      --border-strong: #171717;
+      --surface: #F7F7F7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-page);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #EFEFEF;
       color: var(--ink);
       line-height: 1.5;
-      padding: 24px 16px 60px;
+      padding: 24px 16px 56px;
     }
 
     .toolbar {
-      max-width: 900px;
-      margin: 0 auto 20px;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      max-width: 920px;
+      margin: 0 auto 18px;
+      background: #FFFFFF;
+      border: 1px solid #D4D4D4;
+      border-radius: 10px;
       padding: 12px 18px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      color: var(--ink);
     }
 
-    .toolbar-group {
+    .t-group {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -57,408 +55,501 @@
       align-items: center;
       gap: 7px;
       padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
-      background-color: #FFFFFF;
-      color: var(--slate);
+      border: 1px solid #D4D4D4;
+      background: #FFFFFF;
+      color: var(--ink);
       font-family: inherit;
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .t-btn:hover {
-      background-color: #F8FAFC;
-      border-color: #94A3B8;
-      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--surface);
     }
 
     .t-btn.primary {
-      background-color: #1E3A8A;
-      border-color: #1E3A8A;
+      background: #0A0A0A;
+      border-color: #0A0A0A;
       color: #FFFFFF;
     }
 
     .t-btn.primary:hover {
-      background-color: #172554;
-      border-color: #172554;
-      color: #FFFFFF;
+      opacity: 0.88;
     }
 
-    .t-btn.call {
-      background-color: #15803D;
-      border-color: #15803D;
-      color: #FFFFFF;
-    }
-
-    .t-btn.call:hover {
-      background-color: #166534;
-      border-color: #166534;
-      color: #FFFFFF;
-    }
-
+    /* Hoja Editorial Blanco & Negro */
     .cv-sheet {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 44px 48px;
-    }
-
-    .cv-header {
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .cv-name {
-      font-family: inherit;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-    }
-
-    .cv-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 4px;
-    }
-
-    .cv-contact-grid {
+      background: #FFFFFF;
+      border: 1px solid #D4D4D4;
+      border-radius: 10px;
+      overflow: hidden;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px 20px;
-      font-size: 0.82rem;
-      color: var(--slate);
-      margin-top: 12px;
+      grid-template-columns: 275px 1fr;
     }
 
-    .cv-contact-item {
+    .cv-sidebar {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      padding: 32px 24px;
       display: flex;
-      align-items: center;
-      gap: 6px;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cv-photo-wrap {
+      width: 124px;
+      height: 124px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 4px;
+    }
+
+    .cv-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .side-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #A1A1AA;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 6px;
+      margin-bottom: 11px;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.78rem;
+    }
+
+    .contact-stack span.lbl {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      color: #A1A1AA;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-stack a,
+    .contact-stack span.val {
+      color: #FFFFFF;
+      text-decoration: none;
       word-break: break-word;
     }
 
-    .cv-contact-item i { color: var(--accent); flex-shrink: 0; }
-    .cv-contact-item a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .side-group {
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: #E4E4E7;
+      line-height: 1.48;
+    }
 
-    .cv-section { margin-bottom: 20px; }
+    .side-group strong {
+      color: #FFFFFF;
+      display: block;
+      margin-bottom: 2px;
+    }
 
-    .cv-section-title {
-      font-family: inherit;
-      font-size: 0.9rem;
+    .side-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: #E4E4E7;
+    }
+
+    .side-list li {
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .side-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #FFFFFF;
+    }
+
+    /* Columna Principal Blanca */
+    .cv-main {
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .cv-name-block {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 16px;
+    }
+
+    .cv-name-block h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cv-name-block p {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .main-section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      border-bottom: 1.5px solid var(--border);
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 5px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
-    .cv-summary {
-      font-size: 0.9rem;
-      color: var(--slate);
+    .main-prose {
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      line-height: 1.62;
     }
 
-    .cv-grid-2 {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 28px;
+    .exp-item {
+      margin-bottom: 14px;
     }
 
-    .exp-block { margin-bottom: 16px; }
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
 
-    .exp-header {
+    .exp-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
-    .exp-role { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
-    .exp-date { font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--accent); font-weight: 600; }
-    .exp-company { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-
-    .cv-ul {
-      padding-left: 18px;
-      font-size: 0.86rem;
-      color: var(--slate);
+    .exp-head h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
     }
 
-    .cv-ul li { margin-bottom: 5px; }
-
-    .proj-item { margin-bottom: 11px; font-size: 0.86rem; color: var(--slate); }
-    .proj-item strong { color: var(--ink); }
-
-    .skill-row { margin-bottom: 9px; font-size: 0.84rem; color: var(--slate); }
-    .skill-row strong { display: block; color: var(--ink); font-size: 0.85rem; }
-
-    .plain-list { list-style: none; font-size: 0.84rem; color: var(--slate); }
-    .plain-list li {
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .ux-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      background-color: #0F172A;
-      color: #FFFFFF;
-      border-radius: 6px;
-      padding: 10px 18px;
-      font-size: 0.85rem;
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 600;
-      z-index: 2000;
-      opacity: 0;
-      pointer-events: none;
-      align-items: center;
-      gap: 8px;
-      transition: opacity 0.2s ease;
+      color: var(--muted);
     }
 
-    .ux-toast.show { opacity: 1; }
-
-    @media (max-width: 768px) {
-      .cv-sheet { padding: 24px 20px; }
-      .cv-contact-grid, .cv-grid-2 { grid-template-columns: 1fr; }
+    .exp-org {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: block;
     }
 
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      line-height: 1.52;
     }
 
-    @page {
-      size: letter;
-      margin: 10mm 12mm;
+    .exp-bullets li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .exp-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .proj-item {
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      line-height: 1.52;
+    }
+
+    .proj-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-item strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 780px) {
+      .cv-sheet {
+        grid-template-columns: 1fr;
+      }
+      .cv-main {
+        padding: 26px 22px;
+      }
     }
 
     @media print {
+      @page {
+        size: letter portrait;
+        margin: 6mm;
+      }
+
       body {
-        background: #FFFFFF;
-        padding: 0;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .toolbar, .ux-toast { display: none !important; }
+
+      .toolbar {
+        display: none !important;
+      }
+
       .cv-sheet {
-        border: none;
-        max-width: 100%;
-        padding: 0;
-        border-radius: 0;
+        max-width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        grid-template-columns: 228px 1fr !important;
       }
-      .cv-grid-2 {
-        grid-template-columns: 1.35fr 0.95fr !important;
+
+      .cv-sidebar {
+        background: #0A0A0A !important;
+        color: #FFFFFF !important;
+        padding: 18px 16px !important;
+        gap: 13px !important;
       }
-      .exp-block, .proj-item, .cv-section {
-        break-inside: avoid;
+
+      .cv-photo-wrap {
+        width: 96px !important;
+        height: 96px !important;
       }
-      a { color: var(--ink); }
+
+      .side-title {
+        margin-bottom: 7px !important;
+        padding-bottom: 4px !important;
+      }
+
+      .contact-stack {
+        gap: 6px !important;
+      }
+
+      .side-group {
+        margin-bottom: 7px !important;
+        line-height: 1.38 !important;
+      }
+
+      .side-list {
+        gap: 5px !important;
+      }
+
+      .cv-main {
+        padding: 18px 22px !important;
+        gap: 12px !important;
+      }
+
+      .cv-name-block {
+        padding-bottom: 10px !important;
+      }
+
+      .cv-name-block h1 {
+        font-size: 16pt !important;
+        margin-bottom: 3px !important;
+      }
+
+      .cv-name-block p {
+        font-size: 9pt !important;
+      }
+
+      .main-section-title {
+        margin-bottom: 7px !important;
+        padding-bottom: 3px !important;
+      }
+
+      .exp-item {
+        margin-bottom: 10px !important;
+      }
+
+      .exp-bullets {
+        gap: 4px !important;
+      }
+
+      .proj-item {
+        margin-bottom: 7px !important;
+      }
+
+      .main-prose,
+      .exp-bullets,
+      .proj-item {
+        font-size: 8pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .contact-stack,
+      .side-group,
+      .side-list {
+        font-size: 7.2pt !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Interactive Toolbar (hidden on print) -->
   <div class="toolbar">
-    <div class="toolbar-group">
-      <a href="index.html" class="t-btn">
-        <i class="bi bi-arrow-left"></i>
-        <span data-es="Volver al Portafolio" data-en="Back to Portfolio">Volver al Portafolio</span>
-      </a>
-      <a href="tel:+50577821952" class="t-btn call">
-        <i class="bi bi-telephone-fill"></i>
-        <span>+505 7782-1952</span>
-      </a>
-      <a href="https://wa.me/50577821952?text=Hola%20Ing.%20Luis%20Enrique%20Albares%2C%20vi%20su%20CV%20ejecutivo%20y%20deseo%20contactarlo." target="_blank" rel="noopener" class="t-btn">
-        <i class="bi bi-whatsapp"></i>
-        <span>WhatsApp</span>
-      </a>
+    <div class="t-group">
+      <a href="index.html" class="t-btn"><i class="bi bi-arrow-left"></i> Volver al Portafolio &amp; Blog</a>
+      <a href="../index.html" class="t-btn"><i class="bi bi-grid-fill"></i> Portal Hub</a>
     </div>
-
-    <div class="toolbar-group">
-      <button type="button" class="t-btn" id="btnToggleLang">
-        <i class="bi bi-translate"></i>
-        <span id="langBadgeText">ES ⇄ EN</span>
-      </button>
-      <button type="button" class="t-btn" id="btnDownloadVcfTop">
-        <i class="bi bi-person-vcard"></i>
-        <span data-es="Guardar .VCF" data-en="Save .VCF">Guardar .VCF</span>
-      </button>
-      <button type="button" class="t-btn primary" onclick="window.print()">
-        <i class="bi bi-printer-fill"></i>
-        <span data-es="Imprimir / Guardar PDF" data-en="Print / Save PDF">Imprimir / Guardar PDF</span>
-      </button>
+    <div class="t-group">
+      <a href="tel:+50577821952" class="t-btn"><i class="bi bi-telephone"></i> +505 7782-1952</a>
+      <button type="button" onclick="window.print()" class="t-btn primary"><i class="bi bi-printer"></i> Imprimir / Guardar PDF</button>
     </div>
   </div>
 
-  <!-- Printable Executive CV Sheet -->
   <article class="cv-sheet">
-    <header class="cv-header">
-      <div style="flex:1;">
-        <h1 class="cv-name">Luis Enrique Albares Soriano</h1>
-        <div class="cv-title" data-es="Ingeniero en Sistemas — Análisis de Datos (DRA) | Asesor de Rendimiento &amp; Liderazgo de Equipos" data-en="Systems Engineer — Data Analysis (DRA) | Performance Advisor &amp; Team Leadership">
-          Ingeniero en Sistemas — Análisis de Datos (DRA) | Asesor de Rendimiento &amp; Liderazgo de Equipos
-        </div>
-
-        <div class="cv-contact-grid">
-          <div class="cv-contact-item"><i class="bi bi-geo-alt-fill"></i> <span data-es="El Viejo, Chinandega, Nicaragua (F. Nac.: 23/06/2004)" data-en="El Viejo, Chinandega, Nicaragua (DOB: 23/06/2004)">El Viejo, Chinandega, Nicaragua (F. Nac.: 23/06/2004)</span></div>
-          <div class="cv-contact-item"><i class="bi bi-telephone-fill"></i> <a href="tel:+50577821952">+505 7782-1952 (Tigo)</a></div>
-          <div class="cv-contact-item"><i class="bi bi-envelope-fill"></i> <a href="mailto:luisenrriquealvaressori@gmail.com">luisenrriquealvaressori@gmail.com</a></div>
-          <div class="cv-contact-item"><i class="bi bi-linkedin"></i> <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener">linkedin.com/in/luis-enrrique-albares-soriano-55396628b</a></div>
-          <div class="cv-contact-item"><i class="bi bi-github"></i> <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener">github.com/luisenrriquealvaressori-cmyk</a></div>
-          <div class="cv-contact-item"><i class="bi bi-facebook"></i> <a href="https://www.facebook.com/luisenrique.albaressoriano" target="_blank" rel="noopener">facebook.com/luisenrique.albaressoriano</a></div>
+    <!-- Columna Lateral Negra -->
+    <aside class="cv-sidebar">
+      <div>
+        <div class="cv-photo-wrap">
+          <img src="assets/luis-albares.jpg" alt="Luis Enrique Albares Soriano" loading="eager">
         </div>
       </div>
-    </header>
 
-    <!-- Summary -->
-    <section class="cv-section">
-      <h2 class="cv-section-title" data-es="Resumen Profesional" data-en="Professional Summary">Resumen Profesional</h2>
-      <p class="cv-summary" data-es="Ingeniero en Sistemas con 1 año de experiencia profesional especializado en Análisis de Datos (DRA), administración de bases de datos relacionales (SQL Server, PostgreSQL, SQLite) y mejora del rendimiento operativo. Certificado como Project Owner y practicante Scrum con habilidades en planificación multifuncional, resolución analítica de problemas y coordinación de equipos. Dominio en Excel Avanzado, sistemas Full Stack (.NET APIs, Kotlin, Flutter), Cloud DevOps / Linux y reportes ejecutivos en Canva." data-en="Systems Engineer with 1 year of professional experience specializing in Data Analysis (DRA), relational database administration (SQL Server, PostgreSQL, SQLite), and operational performance improvement. Certified Project Owner and Scrum practitioner skilled in cross-functional planning, analytical troubleshooting, and team coordination. Proficient in Advanced Excel, Full Stack systems (.NET APIs, Kotlin, Flutter), Cloud DevOps / Linux, and executive reporting in Canva.">
-        Ingeniero en Sistemas con 1 año de experiencia profesional especializado en Análisis de Datos (DRA), administración de bases de datos relacionales (SQL Server, PostgreSQL, SQLite) y mejora del rendimiento operativo. Certificado como Project Owner y practicante Scrum con habilidades en planificación multifuncional, resolución analítica de problemas y coordinación de equipos. Dominio en Excel Avanzado, sistemas Full Stack (.NET APIs, Kotlin, Flutter), Cloud DevOps / Linux y reportes ejecutivos en Canva.
-      </p>
-    </section>
-
-    <div class="cv-grid-2">
-      <!-- Left Column: Experience & Projects & Education -->
       <div>
-        <section class="cv-section">
-          <h2 class="cv-section-title" data-es="Experiencia Profesional" data-en="Professional Experience">Experiencia Profesional</h2>
-
-          <div class="exp-block">
-            <div class="exp-header">
-              <span class="exp-role" data-es="Desarrollador Full Stack y Analista de Datos (Freelance)" data-en="Full Stack Developer &amp; Data Analyst (Freelance)">Desarrollador Full Stack y Analista de Datos (Freelance)</span>
-              <span class="exp-date" data-es="Actualidad (1 Año)" data-en="Present (1 Year)">Actualidad (1 Año)</span>
-            </div>
-            <div class="exp-company" data-es="Independiente y Grupo Coen — División de Agronegocios | Chinandega, Nicaragua" data-en="Self-Employed &amp; Grupo Coen — Agribusiness Division | Chinandega, Nicaragua">Independiente y Grupo Coen — División de Agronegocios | Chinandega, Nicaragua</div>
-            <ul class="cv-ul">
-              <li data-es="Colaboré con el equipo de TI para analizar, formular y planificar una plataforma logística y de datos campo-oficina en tiempo real para la División de Agronegocios, reduciendo las demoras en reportes diarios en más de un 80%." data-en="Collaborated with the IT team to analyze, formulate, and plan a real-time field-to-office logistics and data platform for the Agribusiness Division, cutting daily reporting delays by over 80%.">
-                Colaboré con el equipo de TI para analizar, formular y planificar una plataforma logística y de datos campo-oficina en tiempo real para la División de Agronegocios, reduciendo las demoras en reportes diarios en más de un 80%.
-              </li>
-              <li data-es="Administré y analicé bases de datos relacionales (SQL Server, PostgreSQL, SQLite) para entregar análisis de datos operativos, métricas de rendimiento y reportes ejecutivos visuales en Excel Avanzado y Canva." data-en="Managed and analyzed relational databases (SQL Server, PostgreSQL, SQLite) to deliver operational data analysis, performance metrics, and visual executive reports in Advanced Excel and Canva.">
-                Administré y analicé bases de datos relacionales (SQL Server, PostgreSQL, SQLite) para entregar análisis de datos operativos, métricas de rendimiento y reportes ejecutivos visuales en Excel Avanzado y Canva.
-              </li>
-              <li data-es="Construí y desplegué aplicaciones Full Stack web (.NET REST APIs) y móviles (Kotlin, Flutter) aprovechando flujos de trabajo asistidos por IA, prácticas Cloud DevOps y servidores Linux." data-en="Built and deployed Full Stack web (.NET REST APIs) and mobile (Kotlin, Flutter) applications leveraging AI-assisted workflows, Cloud DevOps practices, and Linux servers.">
-                Construí y desplegué aplicaciones Full Stack web (.NET REST APIs) y móviles (Kotlin, Flutter) aprovechando flujos de trabajo asistidos por IA, prácticas Cloud DevOps y servidores Linux.
-              </li>
-            </ul>
-          </div>
-
-          <div class="exp-block">
-            <div class="exp-header">
-              <span class="exp-role" data-es="Ejecutivo de Ventas (Sales Executive)" data-en="Sales Executive">Ejecutivo de Ventas (Sales Executive)</span>
-              <span class="exp-date" data-es="Período Vacacional (2 Meses)" data-en="Vacation Period (2 Months)">Período Vacacional (2 Meses)</span>
-            </div>
-            <div class="exp-company">Claro | Nicaragua</div>
-            <ul class="cv-ul">
-              <li data-es="Gestioné operaciones de ventas retail y consultas de clientes en un entorno rápido orientado a metas, fortaleciendo la comunicación activa, resolución de cuentas y desempeño en servicio." data-en="Managed retail sales operations and customer inquiries in a fast-paced, target-driven environment, strengthening active communication, account resolution, and service performance.">
-                Gestioné operaciones de ventas retail y consultas de clientes en un entorno rápido orientado a metas, fortaleciendo la comunicación activa, resolución de cuentas y desempeño en servicio.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="cv-section">
-          <h2 class="cv-section-title" data-es="Proyectos Analíticos y Técnicos" data-en="Analytical &amp; Technical Projects">Proyectos Analíticos y Técnicos</h2>
-          <div class="proj-item">
-            <strong data-es="Suite de Operaciones y Métricas en Campo (AgroStats / PorciCore):" data-en="Field Operations &amp; Metrics Suite (AgroStats / PorciCore):">Suite de Operaciones y Métricas en Campo (AgroStats / PorciCore):</strong>
-            <span data-es="Apps offline-first en Kotlin y Flutter (SQLite) integradas con .NET Web API, SQL Server y PostgreSQL para consolidar asistencia, mano de obra e inventario." data-en="Offline-first Kotlin and Flutter (SQLite) apps integrated with .NET Web API, SQL Server, and PostgreSQL to consolidate attendance, labor, and inventory metrics.">
-              Apps offline-first en Kotlin y Flutter (SQLite) integradas con .NET Web API, SQL Server y PostgreSQL para consolidar asistencia, mano de obra e inventario.
-            </span>
-          </div>
-          <div class="proj-item">
-            <strong data-es="Gestor de Inventario Multiplataforma:" data-en="Cross-Platform Inventory Manager:">Gestor de Inventario Multiplataforma:</strong>
-            <span data-es="Suite móvil (Flutter) y web conectada vía APIs para sincronizar inventario en tiempo real y datos logísticos entre múltiples almacenes." data-en="Mobile (Flutter) and web suite connected via APIs to synchronize real-time stock and logistics data across multiple warehouses.">
-              Suite móvil (Flutter) y web conectada vía APIs para sincronizar inventario en tiempo real y datos logísticos entre múltiples almacenes.
-            </span>
-          </div>
-          <div class="proj-item">
-            <strong data-es="Tablero Interno con Inteligencia Artificial:" data-en="AI-Enhanced Internal Dashboard:">Tablero Interno con Inteligencia Artificial:</strong>
-            <span data-es="Sistema centralizado de monitoreo con análisis predictivo con IA sobre registros de salud del sistema para mantenimiento proactivo." data-en="Centralized monitoring system incorporating predictive AI data analysis on system health logs to drive proactive maintenance.">
-              Sistema centralizado de monitoreo con análisis predictivo con IA sobre registros de salud del sistema para mantenimiento proactivo.
-            </span>
-          </div>
-        </section>
-
-        <section class="cv-section">
-          <h2 class="cv-section-title" data-es="Educación" data-en="Education">Educación</h2>
-          <div class="exp-role" data-es="Ingeniería en Sistemas de Información" data-en="Bachelor of Science in Systems Engineering">Ingeniería en Sistemas de Información</div>
-          <div class="exp-company" data-es="Universidad Nacional Autónoma de Nicaragua (UNAN-León)" data-en="National Autonomous University of Nicaragua (UNAN-León)">Universidad Nacional Autónoma de Nicaragua (UNAN-León)</div>
-        </section>
+        <h2 class="side-title">Contacto</h2>
+        <div class="contact-stack">
+          <div><span class="lbl">Ubicación</span><span class="val">El Viejo, Chinandega, Nicaragua</span></div>
+          <div><span class="lbl">Teléfono</span><a href="tel:+50577821952">+505 7782-1952</a></div>
+          <div><span class="lbl">Correo</span><a href="mailto:luisenrriquealvaressori@gmail.com">luisenrriquealvaressori@gmail.com</a></div>
+          <div><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener">linkedin.com/in/luis-enrrique-albares-soriano-55396628b</a></div>
+          <div><span class="lbl">GitHub</span><a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener">github.com/luisenrriquealvaressori-cmyk</a></div>
+        </div>
       </div>
 
-      <!-- Right Column: Skills, Certifications, Achievements -->
       <div>
-        <section class="cv-section">
-          <h2 class="cv-section-title" data-es="Habilidades Principales" data-en="Core Skills">Habilidades Principales</h2>
-
-          <div class="skill-row">
-            <strong data-es="Análisis de Datos y Bases de Datos" data-en="Data Analysis &amp; DBs">Análisis de Datos y Bases de Datos</strong>
-            <span data-es="Análisis de Datos (DRA), SQL Server, PostgreSQL, SQLite, Excel Avanzado, QGIS." data-en="Data Analysis (DRA), SQL Server, PostgreSQL, SQLite, Advanced Excel, QGIS.">Análisis de Datos (DRA), SQL Server, PostgreSQL, SQLite, Excel Avanzado, QGIS.</span>
-          </div>
-          <div class="skill-row">
-            <strong data-es="Liderazgo y Rendimiento" data-en="Leadership &amp; Performance">Liderazgo y Rendimiento</strong>
-            <span data-es="Project Owner, Scrum, Seguimiento de Rendimiento, Coordinación de Equipos, Canva." data-en="Project Owner, Scrum, Performance Tracking, Team Coordination, Canva.">Project Owner, Scrum, Seguimiento de Rendimiento, Coordinación de Equipos, Canva.</span>
-          </div>
-          <div class="skill-row">
-            <strong data-es="Desarrollo Web y Backend" data-en="Web &amp; Backend">Desarrollo Web y Backend</strong>
-            .NET, ASP.NET Core, C#, RESTful APIs.
-          </div>
-          <div class="skill-row">
-            <strong data-es="Desarrollo Móvil" data-en="Mobile Development">Desarrollo Móvil</strong>
-            <span data-es="Kotlin, Flutter (Nativo y Multiplataforma)." data-en="Kotlin, Flutter (Native &amp; Cross-Platform).">Kotlin, Flutter (Nativo y Multiplataforma).</span>
-          </div>
-          <div class="skill-row">
-            <strong data-es="DevOps, Nube e IA" data-en="DevOps &amp; AI">DevOps, Nube e IA</strong>
-            <span data-es="Despliegue Cloud, Servidores Linux, Docker, Git, Flujos Asistidos por IA." data-en="Cloud Deployment, Linux Servers, Docker, Git, AI-Assisted Workflows.">Despliegue Cloud, Servidores Linux, Docker, Git, Flujos Asistidos por IA.</span>
-          </div>
-        </section>
-
-        <section class="cv-section">
-          <h2 class="cv-section-title" data-es="Certificaciones" data-en="Certifications">Certificaciones</h2>
-          <ul class="plain-list">
-            <li><span data-es="Certificación Project Owner" data-en="Project Owner Certification">Certificación Project Owner</span></li>
-            <li><span data-es="Metodología Scrum con Diseño UX" data-en="Scrum Methodology with UX Design">Metodología Scrum con Diseño UX</span></li>
-            <li><span data-es="Git y Control de Versiones" data-en="Git &amp; Version Control">Git y Control de Versiones</span></li>
-            <li><span data-es="Excel Avanzado" data-en="Advanced Excel">Excel Avanzado</span></li>
-            <li><span data-es="Curso de Atención Prehospitalaria" data-en="Pre-Hospital Care Course">Curso de Atención Prehospitalaria</span></li>
-            <li><span data-es="Inglés (Competencia A1–B2)" data-en="English (A1–B2 Proficient)">Inglés (Competencia A1–B2)</span></li>
-          </ul>
-        </section>
-
-        <section class="cv-section">
-          <h2 class="cv-section-title" data-es="Logros" data-en="Achievements">Logros</h2>
-          <ul class="plain-list">
-            <li><span>Rally Nacional 2026</span><strong data-es="Participante" data-en="Participant">Participante</strong></li>
-            <li><span>Hackathon 2026</span><strong data-es="Participante" data-en="Participant">Participante</strong></li>
-          </ul>
-        </section>
+        <h2 class="side-title">Stack Técnico</h2>
+        <div class="side-group"><strong>Móvil</strong>Kotlin (Android nativo), Flutter (multiplataforma).</div>
+        <div class="side-group"><strong>Backend &amp; Web</strong>C#, .NET, ASP.NET Core, APIs RESTful.</div>
+        <div class="side-group"><strong>Datos &amp; Analítica</strong>SQL Server, PostgreSQL, SQLite, Análisis de Datos, Excel Avanzado, QGIS.</div>
+        <div class="side-group"><strong>DevOps, Cloud &amp; IA</strong>Docker, Servidores Linux, Despliegue Cloud, Git, Desarrollo asistido por IA.</div>
+        <div class="side-group"><strong>Producto &amp; Diseño</strong>Scrum, Project Ownership, Diseño UX, Canva.</div>
       </div>
-    </div>
+
+      <div>
+        <h2 class="side-title">Certificaciones</h2>
+        <ul class="side-list">
+          <li>Project Owner Certification</li>
+          <li>Metodología Scrum con Diseño UX</li>
+          <li>Git y Control de Versiones</li>
+          <li>Excel Avanzado</li>
+          <li>Inglés Competente (Niveles A1–B2)</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="side-title">Logros</h2>
+        <ul class="side-list">
+          <li>Participante — Hackathon 2026</li>
+          <li>Participante — Rally Nacional 2026</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Columna Principal Blanca -->
+    <main class="cv-main">
+      <header class="cv-name-block">
+        <h1>Luis Enrique Albares Soriano</h1>
+        <p>Desarrollo de Software y Análisis de Datos</p>
+      </header>
+
+      <section>
+        <h2 class="main-section-title">Perfil Profesional y Visión</h2>
+        <p class="main-prose">
+          Ingeniero en Sistemas con un año de experiencia en el diseño y desarrollo de ecosistemas digitales escalables para plataformas móviles (Kotlin, Flutter) y web (C#, .NET, APIs RESTful). Con la convicción de que los datos constituyen el activo estratégico más valioso de toda organización, concibo arquitecturas orientadas a capturar, estructurar y analizar información clave que respalde decisiones oportunas y precisas. Con una visión enfocada en el futuro de la ingeniería de software, integro flujos asistidos por Inteligencia Artificial, prácticas DevOps y bases de datos relacionales para entregar soluciones resilientes, eficientes y preparadas para evolucionar.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="main-section-title">Experiencia Profesional</h2>
+
+        <div class="exp-item">
+          <div class="exp-head">
+            <h3>Desarrollador de Software Full Stack</h3>
+            <span class="exp-date">Actualidad (1 año)</span>
+          </div>
+          <span class="exp-org">Desarrollador y Consultor Freelance en Desarrollo y Arquitectura de Soluciones Tecnológicas &middot; Chinandega, Nicaragua</span>
+          <ul class="exp-bullets">
+            <li>Diseño, desarrollo y evolución de aplicaciones móviles (Kotlin, Flutter) y plataformas web (.NET, APIs RESTful), optimizando los tiempos de entrega mediante flujos de trabajo asistidos por Inteligencia Artificial.</li>
+            <li>Arquitectura, administración y análisis de bases de datos en SQL Server, PostgreSQL y SQLite, convirtiendo registros operativos en información estructurada, íntegra y accionable para la toma de decisiones.</li>
+            <li>Implementación de prácticas DevOps orientadas al despliegue continuo en la nube, gestión de contenedores con Docker y administración de servidores Linux.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-head">
+            <h3>Ejecutivo de Ventas</h3>
+            <span class="exp-date">Periodo vacacional (2 meses)</span>
+          </div>
+          <span class="exp-org">Claro Nicaragua</span>
+          <ul class="exp-bullets">
+            <li>Gestión integral de operaciones comerciales, atención consultiva al cliente y resolución ágil de incidencias de cuenta, consolidando habilidades de comunicación efectiva y orientación a resultados.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="main-section-title">Proyectos Destacados</h2>
+        <p class="proj-item">
+          <strong>Dashboard Interno con Analítica Predictiva (IA):</strong> Plataforma centralizada diseñada para supervisar el estado operativo de los sistemas en tiempo real. Incorpora una capa analítica predictiva que transforma registros históricos en alertas tempranas orientadas al mantenimiento proactivo.
+        </p>
+        <p class="proj-item">
+          <strong>Gestor de Inventario Multiplataforma:</strong> Solución móvil desarrollada en Flutter e integrada con una interfaz web mediante APIs RESTful, que sincroniza existencias multialmacén en tiempo real y asegura la trazabilidad e integridad de los datos operativos.
+        </p>
+        <p class="proj-item">
+          <strong>Arquitectura Móvil Offline-First de Captura de Datos:</strong> Ecosistema creado para operar en entornos de baja conectividad con Kotlin y Flutter sobre persistencia local (SQLite), sincronizado automáticamente con servicios en la nube (.NET, SQL Server y PostgreSQL) para garantizar cero pérdida de información en campo.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="main-section-title">Educación</h2>
+        <div class="exp-head">
+          <h3>Ingeniería en Sistemas de Información</h3>
+          <span class="exp-date">UNAN-León</span>
+        </div>
+        <span class="exp-org" style="margin-bottom:0;">Universidad Nacional Autónoma de Nicaragua (UNAN-León)</span>
+      </section>
+    </main>
   </article>
 
-  <div class="ux-toast" id="uxToast" style="display:none;"></div>
-  <script src="script.js"></script>
 </body>
 </html>

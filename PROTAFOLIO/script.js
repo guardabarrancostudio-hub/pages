@@ -1,697 +1,532 @@
-/* =========================================================
-   LUIS ENRIQUE ALBARES SORIANO — CORPORATE PORTFOLIO LOGIC
-   ========================================================= */
+/**
+ * LUIS ENRIQUE ALBARES SORIANO — PORTAFOLIO & BLOG PROFESIONAL (BLANCO & NEGRO)
+ * Lector Editorial de Artículos, Filtros, Modo Blanco/Negro, Ctrl+K, .VCF y Contacto
+ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const LANG_STORAGE_KEY = 'luisPortfolioLang';
-  let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'es';
-  const isCvPage = Boolean(document.querySelector('.cv-sheet'));
+  /* ========================================================================
+     1. BASE EDITORIAL DE ARTÍCULOS DEL BLOG
+     ======================================================================== */
+  const BLOG_POSTS = [
+    {
+      id: 'offline-first-sqlite',
+      categoryLabel: 'Arquitectura Móvil',
+      readTime: '6 min lectura',
+      date: '2026',
+      title: 'Arquitectura Móvil Offline-First con Kotlin, Flutter y SQLite: Cero Pérdida de Datos en Campo',
+      body: `
+        <p>En operaciones de campo en Nicaragua y Centroamérica, asumir conectividad constante es uno de los errores más costosos al diseñar aplicaciones móviles. Una app que bloquea la captura cuando cae la señal celular termina siendo reemplazada por cuadernos y hojas sueltas.</p>
+        <h4>1. Persistencia local como primera capa (SQLite)</h4>
+        <p>Tanto en desarrollo nativo con <strong>Kotlin</strong> como en multiplataforma con <strong>Flutter</strong>, el principio rector de una arquitectura <em>offline-first</em> es que toda escritura ocurre primero en <strong>SQLite</strong> local con un identificador único (UUID), marca de tiempo UTC y estado de sincronización (<code>PENDING</code>, <code>SYNCED</code>, <code>CONFLICT</code>).</p>
+        <pre class="reader-code">-- Cola local de sincronización en SQLite
+CREATE TABLE sync_queue (
+  id TEXT PRIMARY KEY,
+  entity TEXT NOT NULL,
+  payload_json TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  status TEXT DEFAULT 'PENDING',
+  retry_count INTEGER DEFAULT 0
+);</pre>
+        <h4>2. Sincronización automática e idempotente contra .NET</h4>
+        <p>Cuando el dispositivo recupera conexión, un trabajador en segundo plano envía los lotes pendientes a una <strong>API RESTful en ASP.NET Core</strong>. Cada operación incluye su <code>idempotency_key</code> para que, si un paquete se reenvía tras un corte de red, <strong>SQL Server</strong> o <strong>PostgreSQL</strong> jamás dupliquen un registro operativo.</p>
+        <blockquote class="reader-quote">“Los datos son el activo estratégico más valioso de una organización; proteger su integridad comienza en el primer segundo en que se capturan en campo.”</blockquote>
+        <h4>3. Beneficios medibles en operación</h4>
+        <ul>
+          <li><strong>Cero pérdida de información</strong> aun en zonas rurales o bodegas sin cobertura.</li>
+          <li><strong>Interfaz instantánea</strong> porque las lecturas y escrituras responden desde disco local.</li>
+          <li><strong>Trazabilidad completa</strong> al consolidar cada registro en la nube para analítica gerencial.</li>
+        </ul>
+      `
+    },
+    {
+      id: 'analitica-predictiva-ia',
+      categoryLabel: 'Datos & IA',
+      readTime: '5 min lectura',
+      date: '2026',
+      title: 'De Registros Operativos a Alertas Tempranas: Analítica Predictiva con IA',
+      body: `
+        <p>Muchas organizaciones acumulan miles de registros diarios en bases de datos o libros de Excel, pero solo los consultan cuando ya ocurrió una falla o una caída de rendimiento. Pasar de reportes reactivos a <strong>mantenimiento proactivo</strong> exige conectar buena ingeniería de datos con una capa analítica predictiva.</p>
+        <h4>1. Modelado relacional limpio antes de cualquier modelo</h4>
+        <p>Ninguna herramienta de Inteligencia Artificial compensa una base de datos desordenada. En <strong>SQL Server</strong> y <strong>PostgreSQL</strong>, el primer paso es normalizar catálogos, asegurar integridad referencial y registrar eventos con marcas de tiempo consistentes y métricas cuantificables.</p>
+        <h4>2. Supervisión en tiempo real y detección de anomalías</h4>
+        <p>Sobre ese histórico estructurado se construye un dashboard centralizado que monitorea el estado operativo de los sistemas en tiempo real. Al comparar ventanas actuales frente a patrones históricos, la capa predictiva identifica desviaciones antes de que se conviertan en paradas críticas.</p>
+        <pre class="reader-code">-- Ejemplo conceptual: ventana móvil de latencia / errores en PostgreSQL
+SELECT servicio,
+       AVG(tiempo_ms) OVER (PARTITION BY servicio ORDER BY registrado_en ROWS BETWEEN 24 PRECEDING AND CURRENT ROW) AS media_24h,
+       tiempo_ms AS lectura_actual
+FROM telemetria_operativa
+ORDER BY registrado_en DESC;</pre>
+        <h4>3. Decisiones oportunas y precisas</h4>
+        <ul>
+          <li>Las alertas tempranas priorizan qué atender hoy en lugar de apagar incendios mañana.</li>
+          <li>Se complementa con análisis en <strong>Excel Avanzado</strong> y análisis territorial con <strong>QGIS</strong> cuando la operación tiene componente geográfico.</li>
+        </ul>
+      `
+    },
+    {
+      id: 'inventario-flutter-dotnet',
+      categoryLabel: 'DevOps & .NET',
+      readTime: '5 min lectura',
+      date: '2026',
+      title: 'Inventario Multialmacén en Tiempo Real: Flutter + ASP.NET Core REST APIs',
+      body: `
+        <p>Controlar existencias en múltiples bodegas exige que la aplicación móvil usada en piso y la consola web de administración hablen exactamente el mismo idioma transaccional. Si el saldo se calcula solo en el cliente, las discrepancias aparecen en cuestión de días.</p>
+        <h4>1. Libro mayor de movimientos (Kardex inmutable)</h4>
+        <p>En lugar de sobrescribir una columna <code>stock_actual</code> sin rastro, cada entrada, salida, traslado o ajuste genera un registro auditable dentro de una transacción SQL. Así, las APIs en <strong>C# / ASP.NET Core</strong> garantizan trazabilidad completa de quién movió qué, cuándo y en qué almacén.</p>
+        <h4>2. Una sola API RESTful para móvil y web</h4>
+        <p>El cliente móvil en <strong>Flutter</strong> (ideal para conteos rápidos, recepción y despacho) y la interfaz web consumen contratos JSON versionados y validados. Esto evita lógica duplicada y mantiene reglas de negocio centralizadas en el backend.</p>
+        <blockquote class="reader-quote">“Un inventario confiable no depende de contar más veces, sino de registrar cada movimiento una sola vez con trazabilidad estricta.”</blockquote>
+        <ul>
+          <li><strong>Sincronización en tiempo real</strong> entre sucursales y bodegas.</li>
+          <li><strong>Control de concurrencia</strong> en base de datos para impedir saldos negativos silenciosos.</li>
+          <li><strong>Reportes instantáneos</strong> listos para compras, auditoría y gerencia.</li>
+        </ul>
+      `
+    },
+    {
+      id: 'devops-docker-linux-ia',
+      categoryLabel: 'DevOps & .NET',
+      readTime: '4 min lectura',
+      date: '2026',
+      title: 'Flujos Asistidos por IA + Docker en Servidores Linux: Velocidad con Disciplina',
+      body: `
+        <p>El desarrollo asistido por Inteligencia Artificial está redefiniendo el ritmo con el que un ingeniero puede diseñar, prototipar y evolucionar software. Sin embargo, producir código más rápido solo genera valor real cuando está respaldado por disciplina de ingeniería, control de versiones y despliegue reproducible.</p>
+        <h4>1. IA como acelerador, criterio de ingeniería como filtro</h4>
+        <p>Utilizo flujos asistidos por IA para acelerar tareas repetitivas, validar casos borde, generar pruebas y documentar APIs, manteniendo siempre la revisión arquitectónica, el modelado de datos y las decisiones de seguridad bajo control humano estricto.</p>
+        <h4>2. Contenedores Docker y despliegue continuo en Linux</h4>
+        <p>Empaquetar servicios <strong>.NET</strong> y bases de datos en contenedores <strong>Docker</strong> sobre <strong>servidores Linux</strong> elimina el clásico problema de "en mi máquina funciona". Combinado con ramas limpias en <strong>Git</strong>, cada versión se despliega de forma predecible y con rollback rápido.</p>
+        <pre class="reader-code"># Flujo mínimo reproducible de despliegue
+git pull origin main
+docker compose build --pull
+docker compose up -d --remove-orphans</pre>
+        <ul>
+          <li>Tiempos de entrega optimizados sin sacrificar mantenibilidad.</li>
+          <li>Entornos consistentes entre desarrollo, pruebas y producción en la nube.</li>
+        </ul>
+      `
+    },
+    {
+      id: 'scrum-product-ux',
+      categoryLabel: 'Producto & UX',
+      readTime: '4 min lectura',
+      date: '2026',
+      title: 'Scrum, Project Ownership y Diseño UX: Del Requerimiento al Valor Medible',
+      body: `
+        <p>Un sistema técnicamente brillante puede fracasar si resuelve el problema equivocado o si su interfaz genera fricción diaria para quien lo opera. Combinar <strong>Project Ownership</strong>, metodología <strong>Scrum</strong> y <strong>Diseño UX</strong> cierra esa brecha desde el día uno.</p>
+        <h4>1. Escuchar el negocio antes de abrir el editor</h4>
+        <p>Mi paso por atención consultiva comercial y consultoría freelance confirmó una regla simple: los usuarios no piden "microservicios" ni "joins"; necesitan cerrar caja sin errores, localizar inventario rápido o recibir alertas antes de perder una venta.</p>
+        <h4>2. Entregas iterativas con feedback real</h4>
+        <ul>
+          <li><strong>Priorización basada en impacto:</strong> atacar primero el cuello de botella que más valor operativo destraba.</li>
+          <li><strong>Diseño UX claro:</strong> menos pasos, jerarquía visual limpia y validación directa con usuarios finales.</li>
+          <li><strong>Mejora continua:</strong> medir uso real, ajustar en el siguiente sprint y mantener deuda técnica controlada.</li>
+        </ul>
+      `
+    }
+  ];
 
-  /* ---------- 1. Toast Notification ---------- */
-  const uxToast = document.getElementById('uxToast');
+  /* ========================================================================
+     2. TOAST DE NOTIFICACIÓN MONOCROMÁTICO
+     ======================================================================== */
+  const toastEl = document.getElementById('monoToast');
+  const toastMsg = document.getElementById('monoToastMsg');
   let toastTimer = null;
 
-  function showToast(msg, duration = 3000) {
-    if (!uxToast) return;
-    uxToast.style.display = 'inline-flex';
-    uxToast.innerHTML = `<i class="bi bi-check-circle-fill" aria-hidden="true"></i> <span>${msg}</span>`;
-    uxToast.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      uxToast.classList.remove('show');
-    }, duration);
+  function showToast(message) {
+    if (!toastEl || !toastMsg) return;
+    toastMsg.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  /* ---------- 2. Full Bilingual Engine (ES <-> EN) ---------- */
-  const btnToggleLang = document.getElementById('btnToggleLang');
-  const langBadgeText = document.getElementById('langBadgeText');
+  /* ========================================================================
+     3. MODO BLANCO ⇄ NEGRO (CLARO / OSCURO MONOCROMÁTICO)
+     ======================================================================== */
+  const btnToggleTheme = document.getElementById('btnToggleTheme');
+  const themeToggleLabel = document.getElementById('themeToggleLabel');
 
-  function applyLanguage(lang) {
-    currentLang = lang === 'en' ? 'en' : 'es';
-    document.documentElement.lang = currentLang;
-
-    if (isCvPage) {
-      document.title =
-        currentLang === 'en'
-          ? 'Executive Resume | Luis Enrique Albares Soriano — Systems Engineer & Data Analyst (DRA)'
-          : 'CV Ejecutivo | Luis Enrique Albares Soriano — Ingeniería en Sistemas y Análisis de Datos (DRA)';
-    } else {
-      document.title =
-        currentLang === 'en'
-          ? 'Luis Enrique Albares Soriano | Systems Engineer, Data Analysis (DRA) & Consulting'
-          : 'Luis Enrique Albares Soriano | Ingeniero en Sistemas, Análisis de Datos (DRA) & Consultoría';
-    }
-
-    document.querySelectorAll('[data-es][data-en]').forEach((el) => {
-      const value = el.getAttribute(`data-${currentLang}`);
-      if (value === null) return;
-      if (el.tagName === 'OPTION') {
-        el.textContent = value;
-      } else {
-        el.innerHTML = value;
-      }
-    });
-
-    document
-      .querySelectorAll('[data-placeholder-es][data-placeholder-en]')
-      .forEach((el) => {
-        const val = el.getAttribute(`data-placeholder-${currentLang}`);
-        if (val !== null) el.placeholder = val;
-      });
-
-    document.querySelectorAll('[data-aria-es][data-aria-en]').forEach((el) => {
-      const val = el.getAttribute(`data-aria-${currentLang}`);
-      if (val !== null) el.setAttribute('aria-label', val);
-    });
-
-    document
-      .querySelectorAll('[data-title-es][data-title-en]')
-      .forEach((el) => {
-        const val = el.getAttribute(`data-title-${currentLang}`);
-        if (val !== null) el.setAttribute('title', val);
-      });
-
-    if (langBadgeText) {
-      langBadgeText.textContent = currentLang === 'es' ? 'ES ⇄ EN' : 'EN ⇄ ES';
-    }
-
-    localStorage.setItem(LANG_STORAGE_KEY, currentLang);
-
-    const cmdBackdropEl = document.getElementById('cmdBackdrop');
-    if (cmdBackdropEl && cmdBackdropEl.classList.contains('open')) {
-      const cmdIn = document.getElementById('cmdInput');
-      renderCmdList(cmdIn ? cmdIn.value : '');
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('luisBlogTheme', isDark ? 'dark' : 'light');
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = isDark ? 'Modo Blanco' : 'Modo Negro';
     }
   }
 
-  applyLanguage(currentLang);
+  const savedTheme = localStorage.getItem('luisBlogTheme') || 'light';
+  applyTheme(savedTheme);
 
-  if (btnToggleLang) {
-    btnToggleLang.addEventListener('click', () => {
-      const next = currentLang === 'es' ? 'en' : 'es';
-      applyLanguage(next);
-      showToast(
-        next === 'en'
-          ? 'Language switched to English'
-          : 'Idioma cambiado a Español'
-      );
+  if (btnToggleTheme) {
+    btnToggleTheme.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'dark' ? 'Estilo Negro Tinta activado' : 'Estilo Blanco Editorial activado');
     });
   }
 
-  /* ---------- 3. Desktop Click Handler for tel: Links ---------- */
-  const isDesktopNoDialer =
-    window.matchMedia('(pointer: fine) and (min-width: 992px)').matches &&
-    !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-
-  document.querySelectorAll('a[href^="tel:"]').forEach((telLink) => {
-    telLink.addEventListener('click', async (e) => {
-      if (!isDesktopNoDialer) return;
-      e.preventDefault();
-      const rawPhone = '+505 7782-1952';
-      try {
-        await navigator.clipboard.writeText('+50577821952');
-      } catch {
-        /* Fallback silently to Toast notice */
-      }
-      showToast(
-        currentLang === 'en'
-          ? `Phone copied: ${rawPhone} (Tigo) — Dial from your phone or use Direct WhatsApp`
-          : `Número copiado: ${rawPhone} (Tigo) — Marca desde tu móvil o usa WhatsApp Directo`,
-        4200
-      );
+  /* Toggle B&N / Color en el retrato del Hero */
+  const portraitFrame = document.getElementById('portraitFrame');
+  const btnTogglePhotoTone = document.getElementById('btnTogglePhotoTone');
+  const photoToneLabel = document.getElementById('photoToneLabel');
+  if (portraitFrame && btnTogglePhotoTone) {
+    btnTogglePhotoTone.addEventListener('click', () => {
+      const isColor = portraitFrame.classList.toggle('show-color');
+      if (photoToneLabel) photoToneLabel.textContent = isColor ? 'B&N' : 'Color';
     });
-  });
-
-  /* ---------- 4. vCard (.vcf) Generator ---------- */
-  function downloadVCard() {
-    const vcardLines = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      'N:Albares Soriano;Luis Enrique;;;',
-      'FN:Luis Enrique Albares Soriano',
-      'TITLE:Systems Engineer - Data Analysis (DRA) | Performance Advisor & Team Leadership',
-      'TEL;TYPE=CELL,VOICE:+50577821952',
-      'EMAIL;TYPE=INTERNET:luisenrriquealvaressori@gmail.com',
-      'ADR;TYPE=WORK:;;El Viejo;Chinandega;;Nicaragua',
-      'BDAY:2004-06-23',
-      'URL:https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b',
-      'NOTE:GitHub: https://github.com/luisenrriquealvaressori-cmyk | UNAN-Leon | .NET, Kotlin, Flutter, SQL Server, PostgreSQL, Scrum Project Owner',
-      'END:VCARD'
-    ].join('\r\n');
-
-    const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Luis_Enrique_Albares_Soriano.vcf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    showToast(
-      currentLang === 'en'
-        ? 'Contact card (.vcf) downloaded'
-        : 'Tarjeta de contacto (.vcf) descargada'
-    );
   }
 
-  ['btnDownloadVcfTop', 'btnHeroSaveVcf', 'btnContactSaveVcf'].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener('click', downloadVCard);
-  });
-
-  /* ---------- 5. Clipboard Copy ---------- */
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const value = btn.getAttribute('data-copy');
-      if (!value) return;
-      try {
-        await navigator.clipboard.writeText(value);
-        showToast(
-          currentLang === 'en'
-            ? `Copied: ${value}`
-            : `Copiado al portapapeles: ${value}`
-        );
-      } catch {
-        showToast(value);
-      }
-    });
-  });
-
-  /* ---------- 6. Scroll Progress, Navbar & Smart Floating Dock ---------- */
-  const progressBar = document.getElementById('scrollProgressBar');
+  /* ========================================================================
+     4. NAVBAR, MENÚ MÓVIL, PROGRESO DE LECTURA Y BACK TO TOP
+     ======================================================================== */
   const navbar = document.getElementById('navbar');
-  const btnBackTop = document.getElementById('btnBackTop');
-  const floatingDock = document.getElementById('floatingDock');
-  const contactSection = document.getElementById('contacto');
-  let isContactInView = false;
-
-  function updateScrollState() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    if (progressBar && docHeight > 0) {
-      progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
-    }
-    if (navbar) {
-      navbar.classList.toggle('scrolled', scrollTop > 24);
-    }
-    if (btnBackTop) {
-      btnBackTop.classList.toggle('visible', scrollTop > 380);
-    }
-    if (floatingDock) {
-      const showDock = scrollTop > 380 && !isContactInView;
-      floatingDock.classList.toggle('dock-visible', showDock);
-    }
-  }
-
-  if (contactSection && 'IntersectionObserver' in window) {
-    const contactObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isContactInView = entry.isIntersecting;
-          updateScrollState();
-        });
-      },
-      { threshold: 0.12 }
-    );
-    contactObserver.observe(contactSection);
-  }
-
-  window.addEventListener('scroll', updateScrollState, { passive: true });
-  updateScrollState();
-
-  if (btnBackTop) {
-    btnBackTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  /* ---------- 7. Accessible Mobile Navigation Drawer ---------- */
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
-
-  function setMenuOpen(open) {
-    if (!navMenu || !menuToggle) return;
-    navMenu.classList.toggle('open', open);
-    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    const icon = menuToggle.querySelector('i');
-    if (icon) {
-      icon.className = open ? 'bi bi-x-lg' : 'bi bi-list';
-    }
-  }
+  const scrollBar = document.getElementById('scrollProgressBar');
+  const backTopBtn = document.getElementById('backTopBtn');
+  const navLinks = Array.from(document.querySelectorAll('.nav-menu .nav-link'));
+  const trackedSections = ['perfil', 'blog', 'proyectos', 'experiencia', 'stack', 'contacto']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
 
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = navMenu.classList.contains('open');
-      setMenuOpen(!isOpen);
+      const open = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
     });
 
-    navMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuOpen(false));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (
-        navMenu.classList.contains('open') &&
-        navbar &&
-        !navbar.contains(e.target)
-      ) {
-        setMenuOpen(false);
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
-        setMenuOpen(false);
-        menuToggle.focus();
-      }
-    });
-  }
-
-  /* ---------- 8. Navbar ScrollSpy ---------- */
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-menu .nav-link');
-
-  if (sections.length > 0 && navLinks.length > 0 && 'IntersectionObserver' in window) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            const matches = link.getAttribute('href') === `#${id}`;
-            link.classList.toggle('active', matches);
-            if (matches) {
-              link.setAttribute('aria-current', 'location');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
-        });
-      },
-      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
-    );
-    sections.forEach((sec) => spyObserver.observe(sec));
-  }
-
-  /* ---------- 9. Intersection Observer (Calm Reveal) ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealEls.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('visible'));
-  }
-
-  /* ---------- 10. Core Skills Category Filter (with aria-pressed) ---------- */
-  const skillBtns = document.querySelectorAll('[data-skill-filter]');
-  const skillCards = document.querySelectorAll('[data-skill-cat]');
-
-  skillBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-skill-filter');
-      skillBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-
-      skillCards.forEach((card) => {
-        const cat = card.getAttribute('data-skill-cat');
-        if (filter === 'all' || cat === filter) {
-          card.classList.remove('hidden-skill');
-          card.classList.add('visible');
-        } else {
-          card.classList.add('hidden-skill');
-        }
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="bi bi-list"></i>';
       });
     });
-  });
+  }
 
-  /* ---------- 11. Expandable Architecture Drawers (with aria-expanded) ---------- */
-  document.querySelectorAll('[data-toggle-drawer]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-toggle-drawer');
-      const drawer = document.getElementById(targetId);
-      if (!drawer) return;
-      const isOpen = drawer.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      const icon = btn.querySelector('i');
-      if (icon) {
-        icon.className = isOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down';
-      }
-    });
-  });
+  function onScrollUpdate() {
+    const y = window.scrollY || 0;
+    if (navbar) navbar.classList.toggle('scrolled', y > 20);
+    if (backTopBtn) backTopBtn.classList.toggle('visible', y > 420);
 
-  /* ---------- 12. Preload Consulting Topic from Service Cards ---------- */
-  const consultTopic = document.getElementById('consultTopic');
-
-  document.querySelectorAll('.select-service-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const svcEs = btn.getAttribute('data-service') || '';
-      const svcEn = btn.getAttribute('data-service-en') || svcEs;
-      if (consultTopic && svcEs) {
-        consultTopic.value = svcEs;
-      }
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      const nameInput = document.getElementById('clientName');
-      if (nameInput) {
-        setTimeout(() => nameInput.focus(), 450);
-      }
-      showToast(
-        currentLang === 'en'
-          ? `Selected: ${svcEn}`
-          : `Servicio pre-seleccionado: ${svcEs}`
-      );
-    });
-  });
-
-  /* ---------- 13. Visual Validation & Bilingual Form Dispatcher ---------- */
-  const consultForm = document.getElementById('consultForm');
-  const formFeedback = document.getElementById('formFeedback');
-  const btnSendEmailForm = document.getElementById('btnSendEmailForm');
-  const requiredFields = ['clientName', 'clientPhone', 'consultBrief']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  requiredFields.forEach((field) => {
-    field.addEventListener('input', () => {
-      if (field.value.trim()) {
-        field.classList.remove('input-error');
-        field.removeAttribute('aria-invalid');
-      }
-    });
-  });
-
-  function buildInquiryPayload() {
-    let firstInvalid = null;
-    requiredFields.forEach((field) => {
-      const empty = !field.value.trim();
-      field.classList.toggle('input-error', empty);
-      if (empty) {
-        field.setAttribute('aria-invalid', 'true');
-        if (!firstInvalid) firstInvalid = field;
-      } else {
-        field.removeAttribute('aria-invalid');
-      }
-    });
-
-    if (firstInvalid) {
-      if (formFeedback) {
-        formFeedback.classList.remove('ok');
-        formFeedback.textContent =
-          currentLang === 'en'
-            ? 'Please complete the highlighted required fields.'
-            : 'Por favor completa los campos obligatorios resaltados.';
-      }
-      firstInvalid.focus();
-      return null;
+    if (scrollBar) {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+      scrollBar.style.width = `${pct}%`;
     }
 
-    const name = document.getElementById('clientName').value.trim();
-    const phone = document.getElementById('clientPhone').value.trim();
-    const brief = document.getElementById('consultBrief').value.trim();
-    const selectedOpt = consultTopic?.options[consultTopic.selectedIndex];
-    const topicLabel = selectedOpt
-      ? selectedOpt.textContent.trim()
-      : consultTopic?.value || '';
-
-    const checkedRadio = document.querySelector(
-      'input[name="respChannel"]:checked'
-    );
-    const channel = checkedRadio
-      ? checkedRadio.getAttribute(`data-val-${currentLang}`) ||
-        checkedRadio.value
-      : currentLang === 'en'
-      ? 'Phone call back'
-      : 'Llamada telefónica';
-
-    const bodyText =
-      currentLang === 'en'
-        ? [
-            `Hello Eng. Luis Enrique Albares Soriano,`,
-            ``,
-            `*Project / Consulting Inquiry*`,
-            `- Client / Company: ${name}`,
-            `- Phone / WhatsApp: ${phone}`,
-            `- Topic: ${topicLabel}`,
-            `- Preferred response: ${channel}`,
-            `- Details: ${brief}`
-          ].join('\n')
-        : [
-            `Hola Ing. Luis Enrique Albares Soriano,`,
-            ``,
-            `*Solicitud de Proyecto / Consulta Profesional*`,
-            `- Cliente / Empresa: ${name}`,
-            `- Teléfono / WhatsApp: ${phone}`,
-            `- Área de interés: ${topicLabel}`,
-            `- Canal preferido de respuesta: ${channel}`,
-            `- Detalle: ${brief}`
-          ].join('\n');
-
-    return { name, topic: topicLabel, bodyText };
+    let currentId = trackedSections[0] ? trackedSections[0].id : 'perfil';
+    trackedSections.forEach(sec => {
+      if (sec.offsetTop - 140 <= y) currentId = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+    });
   }
 
-  if (consultForm) {
-    consultForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const payload = buildInquiryPayload();
-      if (!payload) return;
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  onScrollUpdate();
 
-      if (formFeedback) {
-        formFeedback.classList.add('ok');
-        formFeedback.textContent =
-          currentLang === 'en'
-            ? 'Opening WhatsApp (+505 7782-1952) with your brief...'
-            : 'Abriendo WhatsApp (+505 7782-1952) con tu consulta armada...';
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ========================================================================
+     5. BLOG: FILTROS, BUSCADOR Y LECTOR EDITORIAL DE ARTÍCULOS
+     ======================================================================== */
+  let activeBlogCat = 'all';
+  const blogFilterBtns = Array.from(document.querySelectorAll('#blogFilterPills .filter-pill'));
+  const blogSearchInput = document.getElementById('blogSearchInput');
+  const blogArticles = Array.from(document.querySelectorAll('[data-post-id]'));
+  const blogEmptyState = document.getElementById('blogEmptyState');
+  const btnResetBlog = document.getElementById('btnResetBlog');
+
+  function applyBlogFilters() {
+    const q = (blogSearchInput ? blogSearchInput.value : '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    blogArticles.forEach(el => {
+      const cat = el.getAttribute('data-blog-cat') || '';
+      const txt = (el.textContent || '').toLowerCase();
+      const match = (activeBlogCat === 'all' || cat === activeBlogCat) && (!q || txt.includes(q));
+      el.classList.toggle('is-hidden', !match);
+      if (match) visibleCount++;
+    });
+
+    if (blogEmptyState) {
+      blogEmptyState.classList.toggle('visible', visibleCount === 0);
+    }
+  }
+
+  blogFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeBlogCat = btn.getAttribute('data-blog-cat') || 'all';
+      blogFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      applyBlogFilters();
+    });
+  });
+
+  if (blogSearchInput) {
+    blogSearchInput.addEventListener('input', applyBlogFilters);
+  }
+
+  if (btnResetBlog) {
+    btnResetBlog.addEventListener('click', () => {
+      activeBlogCat = 'all';
+      if (blogSearchInput) blogSearchInput.value = '';
+      blogFilterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-blog-cat') === 'all'));
+      applyBlogFilters();
+    });
+  }
+
+  // Lector Editorial Modal
+  const readerBackdrop = document.getElementById('readerBackdrop');
+  const readerMetaTop = document.getElementById('readerMetaTop');
+  const readerCategory = document.getElementById('readerCategory');
+  const readerTitle = document.getElementById('readerTitle');
+  const readerBylineSub = document.getElementById('readerBylineSub');
+  const readerContent = document.getElementById('readerContent');
+  const btnCloseReader = document.getElementById('btnCloseReader');
+  const btnCopyPostLink = document.getElementById('btnCopyPostLink');
+  const btnNextPost = document.getElementById('btnNextPost');
+  const btnReaderContact = document.getElementById('btnReaderContact');
+  let activePostIdx = 0;
+
+  function openPost(postId) {
+    const idx = BLOG_POSTS.findIndex(p => p.id === postId);
+    if (idx === -1 || !readerBackdrop) return;
+    activePostIdx = idx;
+    const post = BLOG_POSTS[idx];
+
+    if (readerMetaTop) readerMetaTop.textContent = `ENSAYO 0${idx + 1} // ${post.readTime.toUpperCase()}`;
+    if (readerCategory) readerCategory.textContent = post.categoryLabel;
+    if (readerTitle) readerTitle.textContent = post.title;
+    if (readerBylineSub) readerBylineSub.textContent = `Ingeniería en Sistemas · UNAN-León · ${post.date} · ${post.readTime}`;
+    if (readerContent) readerContent.innerHTML = post.body;
+
+    readerBackdrop.classList.add('open');
+    readerBackdrop.setAttribute('aria-hidden', 'false');
+    readerBackdrop.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeReader() {
+    if (!readerBackdrop) return;
+    readerBackdrop.classList.remove('open');
+    readerBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  blogArticles.forEach(article => {
+    const id = article.getAttribute('data-post-id');
+    article.addEventListener('click', () => openPost(id));
+    article.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPost(id);
       }
+    });
+  });
 
-      const waUrl = `https://wa.me/50577821952?text=${encodeURIComponent(
-        payload.bodyText
-      )}`;
-      window.open(waUrl, '_blank', 'noopener');
+  document.querySelectorAll('[data-open-post]').forEach(btn => {
+    btn.addEventListener('click', () => openPost(btn.getAttribute('data-open-post')));
+  });
+
+  if (btnCloseReader) btnCloseReader.addEventListener('click', closeReader);
+  if (btnReaderContact) btnReaderContact.addEventListener('click', closeReader);
+  if (readerBackdrop) {
+    readerBackdrop.addEventListener('click', (e) => {
+      if (e.target === readerBackdrop) closeReader();
+    });
+  }
+
+  if (btnNextPost) {
+    btnNextPost.addEventListener('click', () => {
+      const next = (activePostIdx + 1) % BLOG_POSTS.length;
+      openPost(BLOG_POSTS[next].id);
+    });
+  }
+
+  if (btnCopyPostLink) {
+    btnCopyPostLink.addEventListener('click', async () => {
+      const post = BLOG_POSTS[activePostIdx];
+      const url = `${window.location.origin}${window.location.pathname}#post=${post.id}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Enlace del artículo copiado');
+      } catch (err) {
+        showToast('Enlace listo en barra de direcciones');
+      }
+    });
+  }
+
+  // Abrir artículo si viene por hash #post=...
+  if (window.location.hash.startsWith('#post=')) {
+    const targetPost = window.location.hash.replace('#post=', '').trim();
+    if (targetPost) openPost(targetPost);
+  }
+
+  /* ========================================================================
+     6. COPIAR AL PORTAPAPELES & DESCARGAR .VCF
+     ======================================================================== */
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const val = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast(`Copiado: ${val}`);
+      } catch (err) {
+        showToast(val);
+      }
+    });
+  });
+
+  function downloadVCard() {
+    const vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Albares Soriano;Luis Enrique;;;Ing.',
+      'FN:Luis Enrique Albares Soriano',
+      'TITLE:Ingeniero en Sistemas — Desarrollo de Software y Análisis de Datos',
+      'TEL;TYPE=CELL,VOICE:+50577821952',
+      'EMAIL;TYPE=INTERNET:luisenrriquealvaressori@gmail.com',
+      'ADR;TYPE=WORK:;;El Viejo;Chinandega;;;Nicaragua',
+      'URL:https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b',
+      'NOTE:Full Stack (Kotlin, Flutter, C#/.NET, APIs RESTful), SQL Server, PostgreSQL, SQLite, Docker, Linux, IA.',
+      'END:VCARD'
+    ].join('\r\n');
+
+    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Luis_Enrique_Albares_Soriano.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Contacto .VCF descargado');
+  }
+
+  ['btnDownloadVcfTop', 'btnHeroSaveVcf', 'btnFooterSaveVcf'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', downloadVCard);
+  });
+
+  /* ========================================================================
+     7. FORMULARIO DE CONTACTO DIRECTO (WHATSAPP & CORREO)
+     ======================================================================== */
+  const contactForm = document.getElementById('contactDirectForm');
+  const btnSendEmailForm = document.getElementById('btnSendEmailForm');
+
+  function getContactPayload() {
+    const name = (document.getElementById('cfName')?.value || '').trim();
+    const topic = (document.getElementById('cfTopic')?.value || '').trim();
+    const msg = (document.getElementById('cfMessage')?.value || '').trim();
+    return { name, topic, msg };
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { name, topic, msg } = getContactPayload();
+      const text = `Hola Luis Enrique, soy ${name}.\nTema: ${topic}\n\n${msg}`;
+      window.open(`https://wa.me/50577821952?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      showToast('Abriendo WhatsApp con tu mensaje');
     });
   }
 
   if (btnSendEmailForm) {
     btnSendEmailForm.addEventListener('click', () => {
-      const payload = buildInquiryPayload();
-      if (!payload) return;
-
-      if (formFeedback) {
-        formFeedback.classList.add('ok');
-        formFeedback.textContent =
-          currentLang === 'en'
-            ? 'Opening email client to luisenrriquealvaressori@gmail.com...'
-            : 'Abriendo tu cliente de correo hacia luisenrriquealvaressori@gmail.com...';
+      const { name, topic, msg } = getContactPayload();
+      if (!name || !msg) {
+        showToast('Completa tu nombre y mensaje antes de enviar');
+        return;
       }
-
-      const subject =
-        currentLang === 'en'
-          ? `Consulting Inquiry: ${payload.topic} — ${payload.name}`
-          : `Consulta Profesional: ${payload.topic} — ${payload.name}`;
-      window.location.href = `mailto:luisenrriquealvaressori@gmail.com?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(payload.bodyText)}`;
+      const subject = `[Portafolio] ${topic} — ${name}`;
+      const body = `Hola Luis Enrique,\n\nSoy ${name}.\nTema: ${topic}\n\n${msg}`;
+      window.location.href = `mailto:luisenrriquealvaressori@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 
-  /* ---------- 14. Command Palette (Ctrl+K or /) with Full Keyboard & Focus Trap ---------- */
+  /* ========================================================================
+     8. COMMAND PALETTE (CTRL+K)
+     ======================================================================== */
   const cmdBackdrop = document.getElementById('cmdBackdrop');
-  const cmdModal = cmdBackdrop ? cmdBackdrop.querySelector('.cmd-modal') : null;
   const cmdInput = document.getElementById('cmdInput');
-  const cmdResults = document.getElementById('cmdResults');
+  const cmdList = document.getElementById('cmdList');
   const btnOpenCmd = document.getElementById('btnOpenCmd');
   const btnCloseCmd = document.getElementById('btnCloseCmd');
 
-  let filteredCmdItems = [];
-  let activeCmdIndex = 0;
-  let lastFocusedElement = null;
-
-  const cmdItems = [
-    {
-      icon: 'bi-telephone-fill',
-      labelEs: 'Llamar ahora a Luis Enrique (+505 7782-1952)',
-      labelEn: 'Call Luis Enrique Now (+505 7782-1952)',
-      tag: 'TEL',
-      action: () => {
-        const heroTel = document.querySelector('.hero-cta-group a[href^="tel:"]');
-        if (heroTel) heroTel.click();
-        else window.location.href = 'tel:+50577821952';
-      }
-    },
-    {
-      icon: 'bi-whatsapp',
-      labelEs: 'Abrir chat directo por WhatsApp',
-      labelEn: 'Open Direct WhatsApp Chat',
-      tag: 'WHATSAPP',
-      action: () => {
-        window.open(
-          'https://wa.me/50577821952?text=Hola%20Ing.%20Luis%20Enrique%20Albares%2C%20vi%20su%20portafolio%20y%20deseo%20consultar%20por%20un%20proyecto.',
-          '_blank',
-          'noopener'
-        );
-      }
-    },
-    {
-      icon: 'bi-person-vcard',
-      labelEs: 'Descargar tarjeta de contacto (.vcf)',
-      labelEn: 'Download Phone Contact (.vcf)',
-      tag: 'VCARD',
-      action: downloadVCard
-    },
-    {
-      icon: 'bi-file-earmark-pdf',
-      labelEs: 'Ver / Imprimir CV Ejecutivo PDF',
-      labelEn: 'View / Print Executive PDF Resume',
-      tag: 'CV PDF',
-      action: () => {
-        window.location.href = 'cv.html';
-      }
-    },
-    {
-      icon: 'bi-briefcase-fill',
-      labelEs: 'Servicios de Consultoría: Análisis DRA, .NET, Flutter, Scrum',
-      labelEn: 'Consulting Services: DRA, .NET, Flutter, Scrum',
-      tag: '#servicios',
-      action: () => {
-        document.getElementById('servicios')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    {
-      icon: 'bi-cpu-fill',
-      labelEs: 'Habilidades: SQL Server, PostgreSQL, Kotlin, Docker, Linux',
-      labelEn: 'Core Skills: SQL Server, PostgreSQL, Kotlin, Docker, Linux',
-      tag: '#habilidades',
-      action: () => {
-        document.getElementById('habilidades')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    {
-      icon: 'bi-building-check',
-      labelEs: 'Experiencia: Grupo Coen Agronegocios (>80% mejora) y Claro',
-      labelEn: 'Experience: Grupo Coen Agribusiness (>80% faster) & Claro',
-      tag: '#experiencia',
-      action: () => {
-        document.getElementById('experiencia')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    {
-      icon: 'bi-layers-fill',
-      labelEs: 'Proyectos: AgroStats / PorciCore, Inventario, Tablero IA',
-      labelEn: 'Projects: AgroStats / PorciCore, Inventory Manager, AI Dashboard',
-      tag: '#proyectos',
-      action: () => {
-        document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    {
-      icon: 'bi-award-fill',
-      labelEs: 'UNAN-León, 6 Certificaciones, Rally Nacional y Hackathon 2026',
-      labelEn: 'UNAN-León, 6 Certifications, Rally Nacional & Hackathon 2026',
-      tag: '#credenciales',
-      action: () => {
-        document.getElementById('credenciales')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    },
-    {
-      icon: 'bi-grid-fill',
-      labelEs: 'Volver al Portal Digital Maestro',
-      labelEn: 'Back to Master Digital Portal',
-      tag: 'HUB',
-      action: () => {
-        window.location.href = '../index.html';
-      }
-    }
+  const CMD_ITEMS = [
+    { title: 'Perfil Profesional y Visión', sub: 'Luis Enrique Albares Soriano · Software y Datos', tag: 'Sección', action: () => { window.location.hash = '#perfil'; } },
+    { title: 'Blog Profesional y Artículos Técnicos', sub: '5 ensayos sobre Kotlin, Flutter, .NET, IA y DevOps', tag: 'Blog', action: () => { window.location.hash = '#blog'; } },
+    { title: 'Proyectos Destacados', sub: 'Dashboard IA, Inventario Multiplataforma y App Offline-First', tag: 'Proyectos', action: () => { window.location.hash = '#proyectos'; } },
+    { title: 'Experiencia, Educación y Logros 2026', sub: 'Full Stack Freelance, Claro, UNAN-León, Hackathon & Rally', tag: 'Carrera', action: () => { window.location.hash = '#experiencia'; } },
+    { title: 'Stack Técnico Completo', sub: 'Kotlin, Flutter, C#/.NET, SQL Server, PostgreSQL, Docker, Linux', tag: 'Stack', action: () => { window.location.hash = '#stack'; } },
+    { title: 'Hoja de Vida / CV Imprimible en PDF', sub: 'Versión ejecutiva lista para imprimir o guardar en PDF', tag: 'CV PDF', action: () => { window.location.href = 'cv.html'; } },
+    { title: 'Descargar Tarjeta de Contacto (.VCF)', sub: '+505 7782-1952 · luisenrriquealvaressori@gmail.com', tag: 'Contacto', action: downloadVCard },
+    ...BLOG_POSTS.map(p => ({
+      title: p.title,
+      sub: `${p.categoryLabel} · ${p.readTime}`,
+      tag: 'Artículo',
+      action: () => openPost(p.id)
+    }))
   ];
 
-  function updateActiveCmdOption() {
-    if (!cmdResults) return;
-    const buttons = cmdResults.querySelectorAll('.cmd-item');
-    buttons.forEach((b, idx) => {
-      const isAct = idx === activeCmdIndex;
-      b.classList.toggle('active', isAct);
-      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
-      if (isAct) b.scrollIntoView({ block: 'nearest' });
-    });
-  }
+  let cmdFiltered = CMD_ITEMS.slice();
+  let cmdActiveIdx = 0;
 
-  function renderCmdList(query = '') {
-    if (!cmdResults) return;
+  function renderCmd(query = '') {
+    if (!cmdList) return;
     const q = query.trim().toLowerCase();
-    filteredCmdItems = cmdItems.filter((item) => {
-      const txt = `${item.labelEs} ${item.labelEn} ${item.tag}`.toLowerCase();
-      return !q || txt.includes(q);
-    });
-    activeCmdIndex = 0;
-    cmdResults.innerHTML = '';
+    cmdFiltered = q
+      ? CMD_ITEMS.filter(item => `${item.title} ${item.sub} ${item.tag}`.toLowerCase().includes(q))
+      : CMD_ITEMS.slice();
+    cmdActiveIdx = 0;
 
-    if (filteredCmdItems.length === 0) {
-      const emptyEl = document.createElement('div');
-      emptyEl.className = 'cmd-empty';
-      emptyEl.textContent =
-        currentLang === 'en'
-          ? 'No matches found — Call directly at +505 7782-1952'
-          : 'Sin coincidencias — Llama directo al +505 7782-1952';
-      cmdResults.appendChild(emptyEl);
+    if (!cmdFiltered.length) {
+      cmdList.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.86rem;">Sin coincidencias.</div>';
       return;
     }
 
-    filteredCmdItems.forEach((item, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = idx === 0 ? 'cmd-item active' : 'cmd-item';
-      btn.setAttribute('role', 'option');
-      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-      const label = currentLang === 'en' ? item.labelEn : item.labelEs;
-      btn.innerHTML = `
-        <span class="cmd-item-left">
-          <i class="bi ${item.icon}" aria-hidden="true"></i>
-          <span>${label}</span>
+    cmdList.innerHTML = cmdFiltered.map((it, idx) => `
+      <button type="button" class="cmd-item ${idx === 0 ? 'active' : ''}" data-cmd-idx="${idx}">
+        <span>
+          <span class="cmd-item-title">${it.title}</span>
+          <span class="cmd-item-sub">${it.sub}</span>
         </span>
-        <span class="cmd-item-tag">${item.tag}</span>
-      `;
+        <span class="cmd-tag">${it.tag}</span>
+      </button>
+    `).join('');
+
+    cmdList.querySelectorAll('.cmd-item').forEach(btn => {
       btn.addEventListener('click', () => {
+        const i = Number(btn.getAttribute('data-cmd-idx'));
         closeCmd();
-        item.action();
+        if (cmdFiltered[i]) cmdFiltered[i].action();
       });
-      cmdResults.appendChild(btn);
     });
   }
 
   function openCmd() {
     if (!cmdBackdrop) return;
-    lastFocusedElement = document.activeElement;
     cmdBackdrop.classList.add('open');
-    renderCmdList('');
+    cmdBackdrop.setAttribute('aria-hidden', 'false');
+    renderCmd('');
     if (cmdInput) {
       cmdInput.value = '';
-      setTimeout(() => cmdInput.focus(), 40);
+      setTimeout(() => cmdInput.focus(), 30);
     }
   }
 
   function closeCmd() {
     if (!cmdBackdrop) return;
     cmdBackdrop.classList.remove('open');
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-      lastFocusedElement.focus();
-      lastFocusedElement = null;
-    }
+    cmdBackdrop.setAttribute('aria-hidden', 'true');
   }
 
   if (btnOpenCmd) btnOpenCmd.addEventListener('click', openCmd);
@@ -701,60 +536,61 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === cmdBackdrop) closeCmd();
     });
   }
+
   if (cmdInput) {
-    cmdInput.addEventListener('input', (e) => renderCmdList(e.target.value));
+    cmdInput.addEventListener('input', () => renderCmd(cmdInput.value));
     cmdInput.addEventListener('keydown', (e) => {
-      if (filteredCmdItems.length === 0) return;
+      const nodes = Array.from(cmdList.querySelectorAll('.cmd-item'));
+      if (!nodes.length) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        activeCmdIndex = (activeCmdIndex + 1) % filteredCmdItems.length;
-        updateActiveCmdOption();
+        cmdActiveIdx = (cmdActiveIdx + 1) % nodes.length;
+        nodes.forEach((n, i) => n.classList.toggle('active', i === cmdActiveIdx));
+        nodes[cmdActiveIdx].scrollIntoView({ block: 'nearest' });
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        activeCmdIndex =
-          (activeCmdIndex - 1 + filteredCmdItems.length) %
-          filteredCmdItems.length;
-        updateActiveCmdOption();
+        cmdActiveIdx = (cmdActiveIdx - 1 + nodes.length) % nodes.length;
+        nodes.forEach((n, i) => n.classList.toggle('active', i === cmdActiveIdx));
+        nodes[cmdActiveIdx].scrollIntoView({ block: 'nearest' });
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        const chosen = filteredCmdItems[activeCmdIndex];
-        if (chosen) {
-          closeCmd();
-          chosen.action();
-        }
+        const chosen = cmdFiltered[cmdActiveIdx];
+        closeCmd();
+        if (chosen) chosen.action();
       }
     });
   }
 
   document.addEventListener('keydown', (e) => {
-    const tag = document.activeElement?.tagName;
-    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-    const isOpen = cmdBackdrop?.classList.contains('open');
-
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (isOpen) closeCmd();
+      if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd();
       else openCmd();
-    } else if (!typing && !isOpen && e.key === '/') {
-      e.preventDefault();
-      openCmd();
-    } else if (isOpen && e.key === 'Escape') {
-      e.preventDefault();
-      closeCmd();
-    } else if (isOpen && e.key === 'Tab' && cmdModal) {
-      const focusable = Array.from(
-        cmdModal.querySelectorAll('button, input, [href]')
-      ).filter((el) => !el.disabled);
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+    } else if (e.key === 'Escape') {
+      if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd();
+      if (readerBackdrop && readerBackdrop.classList.contains('open')) closeReader();
     }
   });
+
+  /* ========================================================================
+     9. SCROLL REVEAL CALMO + PROTECCIÓN DE IMPRESIÓN
+     ======================================================================== */
+  const revealNodes = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && revealNodes.length) {
+    const obs = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealNodes.forEach(el => obs.observe(el));
+
+    window.addEventListener('beforeprint', () => {
+      revealNodes.forEach(el => el.classList.add('is-visible'));
+    });
+  } else {
+    revealNodes.forEach(el => el.classList.add('is-visible'));
+  }
 });
