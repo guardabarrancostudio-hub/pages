@@ -1,24 +1,31 @@
 /* ==========================================================================
    LUIS ENRIQUE ALBARES SORIANO — PORTAFOLIO & BLOG PROFESIONAL
-   Estética Editorial Monocromática: Blanco Puro (#FFFFFF) & Negro Tinta (#0A0A0A)
+   Paleta Editorial: Blanco Puro (#FFFFFF) · Negro Tinta (#0A0D10) · Azul Petróleo (#0F4C5C)
+   Con iconografía oficial a color real para tecnologías, stack y roles
    ========================================================================== */
 
 :root {
   --bg: #FFFFFF;
-  --bg-subtle: #F7F7F7;
+  --bg-subtle: #F5F8F9;
   --bg-elevated: #FFFFFF;
-  --bg-invert: #0A0A0A;
-  --bg-invert-soft: #161616;
+  --bg-invert: #0A0D10;
+  --bg-invert-soft: #12181E;
 
-  --ink: #0A0A0A;
-  --ink-secondary: #3F3F46;
-  --ink-muted: #6B7280;
+  --petrol: #0F4C5C;
+  --petrol-hover: #156175;
+  --petrol-bright: #1E7A91;
+  --petrol-soft: rgba(15, 76, 92, 0.08);
+  --petrol-border: rgba(15, 76, 92, 0.28);
+
+  --ink: #0A0D10;
+  --ink-secondary: #374151;
+  --ink-muted: #64748B;
   --ink-invert: #FFFFFF;
-  --ink-invert-muted: #A1A1AA;
+  --ink-invert-muted: #94A3B8;
 
-  --border: #E5E5E5;
-  --border-strong: #171717;
-  --border-invert: rgba(255, 255, 255, 0.16);
+  --border: #E2E8EE;
+  --border-strong: #0F4C5C;
+  --border-invert: rgba(255, 255, 255, 0.14);
 
   --radius-xs: 6px;
   --radius-sm: 10px;
@@ -26,9 +33,9 @@
   --radius-lg: 20px;
   --radius-full: 9999px;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+  --shadow-sm: 0 2px 10px rgba(10, 13, 16, 0.05);
+  --shadow-md: 0 12px 32px rgba(10, 13, 16, 0.09);
+  --shadow-lg: 0 24px 56px rgba(10, 13, 16, 0.16);
 
   --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -39,27 +46,33 @@
   --container: 1160px;
 }
 
-/* Modo Tinta Oscura (Monocromático Negro con Blanco) */
+/* Modo Tinta Oscura (Negro + Blanco + Azul Petróleo Luminoso) */
 [data-theme="dark"] {
-  --bg: #0A0A0A;
-  --bg-subtle: #121212;
-  --bg-elevated: #141414;
-  --bg-invert: #FFFFFF;
-  --bg-invert-soft: #F4F4F5;
+  --bg: #0A0D10;
+  --bg-subtle: #11171D;
+  --bg-elevated: #141B22;
+  --bg-invert: #06080A;
+  --bg-invert-soft: #10161C;
 
-  --ink: #FAFAFA;
-  --ink-secondary: #D4D4D8;
-  --ink-muted: #A1A1AA;
-  --ink-invert: #0A0A0A;
-  --ink-invert-muted: #52525B;
+  --petrol: #228BA6;
+  --petrol-hover: #2CA4C2;
+  --petrol-bright: #38BDF8;
+  --petrol-soft: rgba(34, 139, 166, 0.14);
+  --petrol-border: rgba(34, 139, 166, 0.38);
 
-  --border: #262626;
-  --border-strong: #FAFAFA;
-  --border-invert: rgba(10, 10, 10, 0.15);
+  --ink: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --ink-invert: #F8FAFC;
+  --ink-invert-muted: #94A3B8;
 
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --border: #202A34;
+  --border-strong: #228BA6;
+  --border-invert: rgba(255, 255, 255, 0.14);
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.68);
 }
 
 *,
@@ -98,6 +111,7 @@ a {
 
 button,
 input,
+select,
 textarea {
   font-family: inherit;
 }
@@ -118,8 +132,8 @@ textarea {
   left: -9999px;
   top: 0;
   z-index: 9999;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--petrol);
+  color: #FFFFFF;
   padding: 10px 18px;
   font-weight: 700;
 }
@@ -129,26 +143,26 @@ textarea {
   top: 16px;
 }
 
-/* Barra de progreso de lectura */
+/* Barra de progreso de lectura en Azul Petróleo */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   height: 3px;
   width: 0%;
-  background: var(--ink);
+  background: linear-gradient(90deg, #0A0D10, #0F4C5C, #228BA6);
   z-index: 1200;
   transition: width 0.08s linear;
 }
 
 /* ==========================================================================
-   1. ULTRA-SLIM TOP UTILITY BAR
+   1. ULTRA-SLIM TOP UTILITY BAR (NEGRO + ACENTO PETRÓLEO)
    ========================================================================== */
 .utility-bar {
-  background: var(--bg-invert);
-  color: var(--ink-invert);
+  background: #0A0D10;
+  color: #FFFFFF;
   font-size: 0.78rem;
-  border-bottom: 1px solid var(--border-invert);
+  border-bottom: 2px solid #0F4C5C;
 }
 
 .utility-inner {
@@ -167,29 +181,26 @@ textarea {
   flex-wrap: wrap;
 }
 
-.hub-link {
+.brand-edition-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--border-invert);
-  transition: opacity var(--tr);
-}
-
-.hub-link:hover {
-  opacity: 0.78;
+  background: rgba(15, 76, 92, 0.35);
+  border: 1px solid rgba(34, 139, 166, 0.55);
+  color: #E0F2FE;
 }
 
 .status-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--ink-invert-muted);
+  color: #CBD5E1;
   font-size: 0.76rem;
 }
 
@@ -197,7 +208,8 @@ textarea {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--ink-invert);
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
   display: inline-block;
 }
 
@@ -210,9 +222,9 @@ textarea {
 
 .util-btn {
   appearance: none;
-  background: transparent;
-  color: var(--ink-invert);
-  border: 1px solid var(--border-invert);
+  background: rgba(255, 255, 255, 0.04);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-xs);
   padding: 4px 10px;
   font-size: 0.74rem;
@@ -221,18 +233,19 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: background-color var(--tr), color var(--tr);
+  transition: background-color var(--tr), border-color var(--tr), color var(--tr);
 }
 
 .util-btn:hover {
-  background: var(--ink-invert);
-  color: var(--bg-invert);
+  background: #0F4C5C;
+  border-color: #228BA6;
+  color: #FFFFFF;
 }
 
 .util-btn kbd {
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  opacity: 0.75;
+  opacity: 0.8;
   border: 1px solid currentColor;
   padding: 0 4px;
   border-radius: 3px;
@@ -245,7 +258,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 900;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -276,7 +289,6 @@ textarea {
   height: 38px;
   border-radius: 9px;
   flex-shrink: 0;
-  border: 1px solid var(--border);
 }
 
 .nav-brand-text {
@@ -295,7 +307,8 @@ textarea {
 .nav-brand-sub {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--ink-muted);
+  color: var(--petrol);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -318,8 +331,8 @@ textarea {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--ink);
-  background: var(--bg-subtle);
+  color: var(--petrol);
+  background: var(--petrol-soft);
   font-weight: 600;
 }
 
@@ -344,7 +357,7 @@ textarea {
   cursor: pointer;
 }
 
-/* Botones Monocromáticos */
+/* Botones Blanco · Negro · Azul Petróleo */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -365,14 +378,37 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: #0A0D10;
+  color: #FFFFFF;
+  border-color: #0A0D10;
 }
 
 .btn-primary:hover {
-  box-shadow: var(--shadow-md);
-  opacity: 0.92;
+  background: #0F4C5C;
+  border-color: #0F4C5C;
+  box-shadow: 0 10px 24px rgba(15, 76, 92, 0.25);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--petrol);
+  border-color: var(--petrol);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--petrol-hover);
+}
+
+.btn-petrol {
+  background: #0F4C5C;
+  color: #FFFFFF;
+  border-color: #0F4C5C;
+}
+
+.btn-petrol:hover {
+  background: #156175;
+  border-color: #156175;
+  box-shadow: 0 10px 24px rgba(15, 76, 92, 0.28);
 }
 
 .btn-outline {
@@ -382,8 +418,9 @@ textarea {
 }
 
 .btn-outline:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--petrol);
+  border-color: var(--petrol);
+  color: #FFFFFF;
 }
 
 .btn-ghost {
@@ -393,7 +430,8 @@ textarea {
 }
 
 .btn-ghost:hover {
-  border-color: var(--ink);
+  border-color: var(--petrol);
+  color: var(--petrol);
 }
 
 .btn-sm {
@@ -402,38 +440,43 @@ textarea {
 }
 
 .btn-invert {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--bg);
+  background: #FFFFFF;
+  color: #0A0D10;
+  border-color: #FFFFFF;
 }
 
 .btn-invert:hover {
-  opacity: 0.9;
+  background: #E0F2FE;
+  border-color: #E0F2FE;
 }
 
 .btn-invert-outline {
   background: transparent;
-  color: var(--ink-invert);
-  border-color: var(--border-invert);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .btn-invert-outline:hover {
-  background: var(--ink-invert);
-  color: var(--bg-invert);
+  background: #0F4C5C;
+  border-color: #228BA6;
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
-   3. EDITORIAL HERO (BLANCO & NEGRO + RETRATO REAL)
+   3. EDITORIAL HERO (BLANCO · NEGRO · AZUL PETRÓLEO + FOTO A COLOR + ROLES)
    ========================================================================== */
 .hero {
-  padding: 76px 0 84px;
+  padding: 72px 0 80px;
   border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 92% 10%, rgba(15, 76, 92, 0.08) 0%, transparent 44%),
+    var(--bg);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(305px, 0.85fr);
+  gap: 52px;
   align-items: center;
 }
 
@@ -446,48 +489,98 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--ink);
-  padding: 5px 12px;
-  border: 1px solid var(--border-strong);
+  color: var(--petrol);
+  background: var(--petrol-soft);
+  padding: 6px 13px;
+  border: 1px solid var(--petrol-border);
   border-radius: var(--radius-full);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  font-size: clamp(2.45rem, 4.8vw, 3.95rem);
   font-weight: 700;
-  line-height: 1.03;
+  line-height: 1.04;
   letter-spacing: -0.035em;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+}
+
+.hero-title .accent-petrol {
+  color: var(--petrol);
 }
 
 .hero-subtitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.2rem, 2.1vw, 1.52rem);
   font-style: italic;
   color: var(--ink-secondary);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   line-height: 1.35;
 }
 
 .hero-lead {
-  font-size: 1.02rem;
+  font-size: 1rem;
   color: var(--ink-secondary);
-  max-width: 62ch;
-  margin-bottom: 26px;
+  max-width: 63ch;
+  margin-bottom: 22px;
   line-height: 1.72;
 }
+
+/* Badges de Roles Personalizados a Color Sobrio */
+.role-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.role-pill .role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.role-mobile { border-color: rgba(127, 82, 255, 0.32); }
+.role-mobile i { color: #7F52FF; }
+
+.role-backend { border-color: rgba(81, 43, 212, 0.32); }
+.role-backend i { color: #512BD4; }
+
+.role-data { border-color: rgba(15, 76, 92, 0.38); }
+.role-data i { color: #0F4C5C; }
+[data-theme="dark"] .role-data i { color: #38BDF8; }
+
+.role-devops { border-color: rgba(36, 150, 237, 0.34); }
+.role-devops i { color: #2496ED; }
+
+.role-product { border-color: rgba(16, 185, 129, 0.34); }
+.role-product i { color: #059669; }
 
 .hero-meta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 20px;
-  padding: 14px 0;
+  padding: 13px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
-  font-size: 0.86rem;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
   color: var(--ink-secondary);
 }
 
@@ -498,14 +591,14 @@ textarea {
 }
 
 .hero-meta-item i {
-  color: var(--ink);
+  color: var(--petrol);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .hero-quick-links {
@@ -534,14 +627,15 @@ textarea {
 
 .hero-quick-links a:hover,
 .hero-quick-links button:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--petrol);
+  border-bottom-color: var(--petrol);
 }
 
-/* Tarjeta Editorial de Retrato */
+/* Tarjeta Editorial de Retrato (A COLOR natural por defecto) */
 .portrait-card {
   background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
+  border-top: 4px solid #0F4C5C;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-md);
@@ -550,7 +644,7 @@ textarea {
 .portrait-frame {
   position: relative;
   aspect-ratio: 1 / 1.02;
-  background: var(--bg-subtle);
+  background: #0A0D10;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
@@ -560,13 +654,15 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  filter: grayscale(100%) contrast(1.06);
-  transition: filter 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: contrast(1.03) saturate(1.04);
+  transition: filter 0.4s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.portrait-card:hover .portrait-frame img,
-.portrait-frame.show-color img {
-  filter: grayscale(0%) contrast(1.03);
+.portrait-frame.is-bw img {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.portrait-card:hover .portrait-frame img {
   transform: scale(1.025);
 }
 
@@ -574,11 +670,12 @@ textarea {
   position: absolute;
   top: 14px;
   left: 14px;
-  background: rgba(10, 10, 10, 0.86);
+  background: rgba(10, 13, 16, 0.88);
   color: #FFFFFF;
+  border: 1px solid rgba(34, 139, 166, 0.65);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 10px;
@@ -591,9 +688,9 @@ textarea {
   bottom: 12px;
   right: 12px;
   appearance: none;
-  background: rgba(255, 255, 255, 0.9);
-  color: #0A0A0A;
-  border: 1px solid rgba(10, 10, 10, 0.25);
+  background: rgba(10, 13, 16, 0.82);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-full);
   padding: 4px 10px;
   font-family: var(--font-mono);
@@ -603,12 +700,12 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: background-color var(--tr), color var(--tr);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--tr);
 }
 
 .portrait-tone-btn:hover {
-  background: #0A0A0A;
-  color: #FFFFFF;
+  background: #0F4C5C;
 }
 
 .portrait-body {
@@ -632,7 +729,8 @@ textarea {
 .portrait-caption-head span {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--ink-muted);
+  color: var(--petrol);
+  font-weight: 700;
 }
 
 .portrait-facts {
@@ -677,20 +775,95 @@ textarea {
   font-weight: 600;
   color: var(--ink);
   background: var(--bg-subtle);
-  transition: background-color var(--tr), color var(--tr), border-color var(--tr);
+  transition: background-color var(--tr), color var(--tr), border-color var(--tr), transform var(--tr);
 }
 
 .social-square:hover {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  transform: translateY(-1px);
+  border-color: var(--petrol);
 }
+
+.social-li i { color: #0A66C2; }
+.social-gh i { color: var(--ink); }
+.social-mail i { color: #0F4C5C; }
+[data-theme="dark"] .social-mail i { color: #38BDF8; }
+.social-wa i { color: #16A34A; }
+
+/* ==========================================================================
+   TECH CHIPS A COLOR REAL (PERSONALIZADOS CON DEVICON & COLORES OFICIALES)
+   ========================================================================== */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+}
+
+.tech-chip:hover {
+  border-color: var(--petrol);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.tech-chip i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.tech-chip-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+}
+
+.tech-chip-dark:hover {
+  border-color: #38BDF8;
+}
+
+/* Colores de iconos cuando Bootstrap Icons complementa Devicon */
+.ic-kotlin { color: #7F52FF; }
+.ic-flutter { color: #027DFD; }
+.ic-csharp { color: #68217A; }
+.ic-dotnet { color: #512BD4; }
+.ic-api { color: #0F4C5C; }
+[data-theme="dark"] .ic-api, .tech-chip-dark .ic-api { color: #38BDF8; }
+.ic-sqlserver { color: #CC2927; }
+.ic-postgres { color: #336791; }
+.ic-sqlite { color: #0F80CC; }
+.ic-data { color: #0F4C5C; }
+[data-theme="dark"] .ic-data { color: #2DD4BF; }
+.ic-excel { color: #217346; }
+.ic-qgis { color: #589632; }
+.ic-docker { color: #2496ED; }
+.ic-linux { color: #E95420; }
+.ic-cloud { color: #0284C7; }
+.ic-git { color: #F05032; }
+.ic-ai { color: #7C3AED; }
+.ic-scrum { color: #009FDA; }
+.ic-po { color: #0F4C5C; }
+[data-theme="dark"] .ic-po { color: #38BDF8; }
+.ic-ux { color: #F24E1E; }
+.ic-canva { color: #00C4CC; }
 
 /* ==========================================================================
    SECCIONES COMUNES
    ========================================================================== */
 .section {
-  padding: 88px 0;
+  padding: 84px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -704,7 +877,7 @@ textarea {
   align-items: flex-end;
   gap: 24px;
   flex-wrap: wrap;
-  margin-bottom: 42px;
+  margin-bottom: 40px;
 }
 
 .section-index {
@@ -713,28 +886,28 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--ink-muted);
+  color: var(--petrol);
   display: block;
   margin-bottom: 8px;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
 
 .section-desc {
-  max-width: 56ch;
+  max-width: 58ch;
   color: var(--ink-secondary);
   font-size: 0.96rem;
   margin-top: 8px;
 }
 
 /* ==========================================================================
-   4. BLOG PROFESIONAL (FILTROS, FEATURED ESSAY & GRID EDITORIAL)
+   4. BLOG PROFESIONAL (NEGRO + AZUL PETRÓLEO + BLANCO)
    ========================================================================== */
 .blog-controls {
   display: flex;
@@ -742,7 +915,7 @@ textarea {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
 }
 
 .filter-pills {
@@ -765,14 +938,14 @@ textarea {
 }
 
 .filter-pill:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--petrol);
+  color: var(--petrol);
 }
 
 .filter-pill.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: #0F4C5C;
+  color: #FFFFFF;
+  border-color: #0F4C5C;
 }
 
 .blog-search-wrap {
@@ -803,27 +976,29 @@ textarea {
 }
 
 .blog-search-input:focus {
-  border-color: var(--ink);
+  border-color: var(--petrol);
 }
 
-/* Artículo Destacado (Estilo Monocle / Vercel Blog) */
+/* Artículo Destacado (Negro Tinta + Destello Azul Petróleo) */
 .blog-featured {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
   gap: 32px;
-  background: var(--bg-invert);
-  color: var(--ink-invert);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(34, 139, 166, 0.28) 0%, transparent 50%),
+    linear-gradient(135deg, #0A0D10 0%, #0D1E26 100%);
+  color: #FFFFFF;
   border-radius: var(--radius-lg);
   padding: 36px 40px;
-  margin-bottom: 28px;
-  border: 1px solid var(--border-strong);
+  margin-bottom: 26px;
+  border: 1px solid rgba(34, 139, 166, 0.45);
   cursor: pointer;
   transition: transform var(--tr), box-shadow var(--tr);
 }
 
 .blog-featured:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 24px 54px rgba(15, 76, 92, 0.24);
 }
 
 .blog-featured.is-hidden {
@@ -838,23 +1013,24 @@ textarea {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border: 1px solid var(--border-invert);
+  padding: 4px 11px;
+  background: rgba(15, 76, 92, 0.42);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius-full);
   margin-bottom: 16px;
-  color: var(--ink-invert);
+  color: #E0F2FE;
 }
 
 .blog-featured h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-size: clamp(1.45rem, 2.5vw, 2.02rem);
   line-height: 1.18;
   letter-spacing: -0.02em;
   margin-bottom: 14px;
 }
 
 .blog-featured p {
-  color: var(--ink-invert-muted);
+  color: #CBD5E1;
   font-size: 0.96rem;
   line-height: 1.65;
   margin-bottom: 22px;
@@ -862,7 +1038,7 @@ textarea {
 }
 
 .blog-featured-aside {
-  border-left: 1px solid var(--border-invert);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
   padding-left: 28px;
   display: flex;
   flex-direction: column;
@@ -876,7 +1052,7 @@ textarea {
   flex-direction: column;
   gap: 10px;
   font-size: 0.84rem;
-  color: var(--ink-invert-muted);
+  color: #CBD5E1;
 }
 
 .featured-outline-list li {
@@ -887,7 +1063,7 @@ textarea {
 
 .featured-outline-list span {
   font-family: var(--font-mono);
-  color: var(--ink-invert);
+  color: #38BDF8;
   font-weight: 700;
 }
 
@@ -912,7 +1088,7 @@ textarea {
 }
 
 .blog-card:hover {
-  border-color: var(--ink);
+  border-color: var(--petrol);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -934,11 +1110,12 @@ textarea {
 
 .blog-cat-tag {
   font-weight: 700;
-  color: var(--ink);
+  color: var(--petrol);
+  background: var(--petrol-soft);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border: 1px solid var(--border);
-  padding: 2px 9px;
+  border: 1px solid var(--petrol-border);
+  padding: 2px 10px;
   border-radius: var(--radius-full);
 }
 
@@ -953,13 +1130,15 @@ textarea {
 .blog-card p {
   font-size: 0.91rem;
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .blog-card-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   padding-top: 14px;
   border-top: 1px solid var(--border);
   font-size: 0.82rem;
@@ -970,6 +1149,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  color: var(--petrol);
 }
 
 .blog-card:hover .blog-read-cue i {
@@ -984,7 +1164,7 @@ textarea {
   display: none;
   text-align: center;
   padding: 44px 20px;
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--petrol-border);
   border-radius: var(--radius-md);
   margin-top: 16px;
 }
@@ -1005,8 +1185,9 @@ textarea {
 .project-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+  border-top: 3px solid #0A0D10;
   border-radius: var(--radius-md);
-  padding: 30px 26px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1015,7 +1196,8 @@ textarea {
 }
 
 .project-card:hover {
-  border-color: var(--ink);
+  border-top-color: var(--petrol);
+  border-color: var(--petrol);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -1024,33 +1206,34 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .project-num {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--petrol);
+  letter-spacing: 0.06em;
 }
 
 .project-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   background: var(--bg-subtle);
 }
 
 .project-card h3 {
   font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.22rem;
   line-height: 1.26;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
 .project-card p {
@@ -1059,43 +1242,26 @@ textarea {
   line-height: 1.62;
 }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.chip {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--ink);
-}
-
 /* ==========================================================================
    6. EXPERIENCIA, EDUCACIÓN, CERTIFICACIONES Y LOGROS
    ========================================================================== */
 .career-grid {
   display: grid;
   grid-template-columns: 1.28fr 0.72fr;
-  gap: 44px;
+  gap: 40px;
   align-items: start;
 }
 
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 .timeline-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--ink);
+  border-left: 4px solid #0F4C5C;
   border-radius: var(--radius-md);
   padding: 26px 28px;
 }
@@ -1106,7 +1272,7 @@ textarea {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .timeline-head h3 {
@@ -1119,9 +1285,11 @@ textarea {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-strong);
+  background: var(--petrol-soft);
+  color: var(--petrol);
+  border: 1px solid var(--petrol-border);
 }
 
 .timeline-org {
@@ -1144,14 +1312,14 @@ textarea {
   padding-left: 18px;
   font-size: 0.92rem;
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .timeline-list li::before {
-  content: '—';
+  content: '▸';
   position: absolute;
   left: 0;
-  color: var(--ink);
+  color: var(--petrol);
   font-weight: 700;
 }
 
@@ -1169,9 +1337,9 @@ textarea {
 }
 
 .cred-box-dark {
-  background: var(--bg-invert);
-  color: var(--ink-invert);
-  border-color: var(--border-strong);
+  background: linear-gradient(145deg, #0A0D10 0%, #0F3440 100%);
+  color: #FFFFFF;
+  border-color: rgba(34, 139, 166, 0.45);
 }
 
 .cred-box h4 {
@@ -1180,10 +1348,15 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  color: var(--petrol);
   margin-bottom: 16px;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.cred-box-dark h4 {
+  color: #7DD3FC;
 }
 
 .cert-list {
@@ -1208,16 +1381,16 @@ textarea {
 }
 
 .cred-box-dark .cert-list li {
-  border-bottom-color: var(--border-invert);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 /* ==========================================================================
-   7. STACK TÉCNICO (5 ÁREAS EXACTAS DEL CV)
+   7. STACK TÉCNICO PERSONALIZADO A COLOR (5 ÁREAS EXACTAS DEL CV)
    ========================================================================== */
 .stack-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
 }
 
 .stack-card {
@@ -1225,22 +1398,33 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 24px;
-  transition: border-color var(--tr);
+  transition: border-color var(--tr), box-shadow var(--tr);
 }
 
 .stack-card:hover {
-  border-color: var(--ink);
+  border-color: var(--petrol);
+  box-shadow: var(--shadow-sm);
 }
 
 .stack-card-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
-.stack-card-head i {
-  font-size: 1.15rem;
+.stack-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  background: var(--petrol-soft);
+  color: var(--petrol);
 }
 
 .stack-card-head h3 {
@@ -1249,13 +1433,22 @@ textarea {
   font-weight: 700;
 }
 
+.stack-card-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
 /* ==========================================================================
-   8. SECCIÓN DE CONTACTO DIRECTO (CONTRASTE NEGRO TINTA)
+   8. SECCIÓN DE CONTACTO DIRECTO (NEGRO TINTA + AZUL PETRÓLEO)
    ========================================================================== */
 .contact-section {
-  background: var(--bg-invert);
-  color: var(--ink-invert);
-  padding: 88px 0 64px;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(15, 76, 92, 0.32) 0%, transparent 48%),
+    #0A0D10;
+  color: #FFFFFF;
+  padding: 86px 0 64px;
 }
 
 .contact-grid {
@@ -1268,8 +1461,8 @@ textarea {
 .contact-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 26px 0 28px;
+  gap: 13px;
+  margin: 24px 0 26px;
 }
 
 .contact-row {
@@ -1277,8 +1470,8 @@ textarea {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
-  border: 1px solid var(--border-invert);
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.03);
 }
@@ -1293,38 +1486,37 @@ textarea {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-invert-muted);
+  color: #7DD3FC;
 }
 
 .contact-row-val {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 600;
-  color: var(--ink-invert);
+  color: #FFFFFF;
   word-break: break-word;
 }
 
 .copy-btn {
   appearance: none;
-  background: transparent;
-  color: var(--ink-invert);
-  border: 1px solid var(--border-invert);
+  background: rgba(15, 76, 92, 0.35);
+  color: #FFFFFF;
+  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius-xs);
   padding: 6px 11px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--tr), color var(--tr);
+  transition: background-color var(--tr);
 }
 
 .copy-btn:hover {
-  background: var(--ink-invert);
-  color: var(--bg-invert);
+  background: #0F4C5C;
 }
 
 .contact-form-card {
-  background: var(--bg-invert-soft);
-  border: 1px solid var(--border-invert);
+  background: #12181E;
+  border: 1px solid rgba(34, 139, 166, 0.35);
   border-radius: var(--radius-lg);
   padding: 32px;
 }
@@ -1337,7 +1529,7 @@ textarea {
 
 .contact-form-card > p {
   font-size: 0.88rem;
-  color: var(--ink-invert-muted);
+  color: #94A3B8;
   margin-bottom: 20px;
 }
 
@@ -1351,7 +1543,7 @@ textarea {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-invert-muted);
+  color: #94A3B8;
   margin-bottom: 6px;
 }
 
@@ -1359,9 +1551,9 @@ textarea {
 .form-field select,
 .form-field textarea {
   width: 100%;
-  background: transparent;
-  color: var(--ink-invert);
-  border: 1px solid var(--border-invert);
+  background: rgba(255, 255, 255, 0.03);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-xs);
   padding: 10px 12px;
   font-size: 0.9rem;
@@ -1370,14 +1562,14 @@ textarea {
 }
 
 .form-field select option {
-  background: #141414;
+  background: #12181E;
   color: #FFFFFF;
 }
 
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: var(--ink-invert);
+  border-color: #228BA6;
 }
 
 .form-actions {
@@ -1389,9 +1581,9 @@ textarea {
 
 /* Footer */
 .site-footer {
-  background: var(--bg-invert);
-  color: var(--ink-invert-muted);
-  border-top: 1px solid var(--border-invert);
+  background: #070A0C;
+  color: #94A3B8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 26px 0;
   font-size: 0.82rem;
 }
@@ -1404,6 +1596,10 @@ textarea {
   gap: 14px;
 }
 
+.site-footer a:hover {
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    MODAL LECTOR EDITORIAL DE BLOG
    ========================================================================== */
@@ -1411,7 +1607,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 1500;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(10, 13, 16, 0.74);
   backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
@@ -1432,7 +1628,8 @@ textarea {
   width: min(780px, 100%);
   background: var(--bg);
   color: var(--ink);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--petrol-border);
+  border-top: 4px solid #0F4C5C;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
@@ -1456,13 +1653,13 @@ textarea {
 }
 
 .reader-body {
-  padding: 36px 42px 40px;
+  padding: 34px 40px 38px;
 }
 
 .reader-body h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  line-height: 1.15;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.16;
   letter-spacing: -0.025em;
   margin: 12px 0 14px;
 }
@@ -1474,18 +1671,17 @@ textarea {
   padding: 14px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   font-size: 0.84rem;
 }
 
 .reader-byline img {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
-  filter: grayscale(100%);
-  border: 1px solid var(--border-strong);
+  border: 2px solid var(--petrol);
 }
 
 .reader-prose {
@@ -1496,7 +1692,7 @@ textarea {
 
 .reader-prose h4 {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   color: var(--ink);
   margin: 24px 0 10px;
 }
@@ -1514,8 +1710,9 @@ textarea {
 }
 
 .reader-code {
-  background: var(--bg-invert);
-  color: var(--ink-invert);
+  background: #0A0D10;
+  color: #E2E8F0;
+  border-left: 3px solid #228BA6;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.55;
@@ -1526,14 +1723,15 @@ textarea {
 }
 
 .reader-quote {
-  border-left: 3px solid var(--ink);
-  padding: 10px 18px;
+  border-left: 3px solid var(--petrol);
+  padding: 12px 18px;
   margin: 20px 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.08rem;
   color: var(--ink);
-  background: var(--bg-subtle);
+  background: var(--petrol-soft);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
 }
 
 .reader-footer {
@@ -1554,7 +1752,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 1600;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(10, 13, 16, 0.68);
   backdrop-filter: blur(6px);
   display: flex;
   justify-content: center;
@@ -1574,7 +1772,7 @@ textarea {
   width: min(580px, 100%);
   background: var(--bg);
   color: var(--ink);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--petrol-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -1621,7 +1819,7 @@ textarea {
 
 .cmd-item:hover,
 .cmd-item.active {
-  background: var(--bg-subtle);
+  background: var(--petrol-soft);
 }
 
 .cmd-item-title {
@@ -1640,7 +1838,8 @@ textarea {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   padding: 2px 8px;
-  border: 1px solid var(--border);
+  color: var(--petrol);
+  border: 1px solid var(--petrol-border);
   border-radius: var(--radius-full);
   white-space: nowrap;
 }
@@ -1661,9 +1860,9 @@ textarea {
   right: 22px;
   bottom: 22px;
   z-index: 1700;
-  background: var(--bg-invert);
-  color: var(--ink-invert);
-  border: 1px solid var(--border-invert);
+  background: #0A0D10;
+  color: #FFFFFF;
+  border: 1px solid #228BA6;
   padding: 11px 18px;
   border-radius: var(--radius-full);
   font-size: 0.84rem;
@@ -1691,9 +1890,9 @@ textarea {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--petrol-border);
   background: var(--bg);
-  color: var(--ink);
+  color: var(--petrol);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1712,11 +1911,10 @@ textarea {
 }
 
 .back-top-btn:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: #0F4C5C;
+  color: #FFFFFF;
 }
 
-/* Animaciones calmas de entrada */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -1742,7 +1940,7 @@ textarea {
 
   .blog-featured-aside {
     border-left: none;
-    border-top: 1px solid var(--border-invert);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
     padding-left: 0;
     padding-top: 20px;
   }
@@ -1782,7 +1980,7 @@ textarea {
   }
 
   .hero {
-    padding: 48px 0 56px;
+    padding: 46px 0 54px;
   }
 
   .section {
@@ -1843,6 +2041,6 @@ textarea {
 
   body {
     background: #FFFFFF !important;
-    color: #0A0A0A !important;
+    color: #0A0D10 !important;
   }
 }

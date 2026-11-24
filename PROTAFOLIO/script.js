@@ -151,7 +151,7 @@ docker compose up -d --remove-orphans</pre>
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     localStorage.setItem('luisBlogTheme', isDark ? 'dark' : 'light');
     if (themeToggleLabel) {
-      themeToggleLabel.textContent = isDark ? 'Modo Blanco' : 'Modo Negro';
+      themeToggleLabel.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
     }
   }
 
@@ -163,18 +163,18 @@ docker compose up -d --remove-orphans</pre>
       const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(next === 'dark' ? 'Estilo Negro Tinta activado' : 'Estilo Blanco Editorial activado');
+      showToast(next === 'dark' ? 'Modo Oscuro · Petróleo activado' : 'Modo Claro · Blanco & Petróleo activado');
     });
   }
 
-  /* Toggle B&N / Color en el retrato del Hero */
+  /* Toggle Color (default) / B&N en el retrato del Hero */
   const portraitFrame = document.getElementById('portraitFrame');
   const btnTogglePhotoTone = document.getElementById('btnTogglePhotoTone');
   const photoToneLabel = document.getElementById('photoToneLabel');
   if (portraitFrame && btnTogglePhotoTone) {
     btnTogglePhotoTone.addEventListener('click', () => {
-      const isColor = portraitFrame.classList.toggle('show-color');
-      if (photoToneLabel) photoToneLabel.textContent = isColor ? 'B&N' : 'Color';
+      const isBw = portraitFrame.classList.toggle('is-bw');
+      if (photoToneLabel) photoToneLabel.textContent = isBw ? 'Color' : 'B&N';
     });
   }
 

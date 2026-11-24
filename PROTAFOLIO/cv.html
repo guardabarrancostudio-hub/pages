@@ -11,19 +11,20 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     :root {
-      --ink: #0A0A0A;
-      --ink-2: #3F3F46;
-      --muted: #6B7280;
-      --border: #E5E5E5;
-      --border-strong: #171717;
-      --surface: #F7F7F7;
+      --ink: #0A0D10;
+      --ink-2: #374151;
+      --muted: #64748B;
+      --petrol: #0F4C5C;
+      --petrol-bright: #38BDF8;
+      --border: #E2E8EE;
+      --surface: #F5F8F9;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #EFEFEF;
+      background: #E9EEF1;
       color: var(--ink);
       line-height: 1.5;
       padding: 24px 16px 56px;
@@ -33,7 +34,7 @@
       max-width: 920px;
       margin: 0 auto 18px;
       background: #FFFFFF;
-      border: 1px solid #D4D4D4;
+      border: 1px solid #CBD5E1;
       border-radius: 10px;
       padding: 12px 18px;
       display: flex;
@@ -60,7 +61,7 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid #D4D4D4;
+      border: 1px solid #CBD5E1;
       background: #FFFFFF;
       color: var(--ink);
       font-family: inherit;
@@ -68,26 +69,29 @@
     }
 
     .t-btn:hover {
-      border-color: var(--ink);
+      border-color: var(--petrol);
+      color: var(--petrol);
       background: var(--surface);
     }
 
     .t-btn.primary {
-      background: #0A0A0A;
-      border-color: #0A0A0A;
+      background: var(--petrol);
+      border-color: var(--petrol);
       color: #FFFFFF;
     }
 
     .t-btn.primary:hover {
-      opacity: 0.88;
+      background: #0A0D10;
+      border-color: #0A0D10;
+      color: #FFFFFF;
     }
 
-    /* Hoja Editorial Blanco & Negro */
+    /* Hoja Editorial Blanco · Negro · Azul Petróleo */
     .cv-sheet {
       max-width: 920px;
       margin: 0 auto;
       background: #FFFFFF;
-      border: 1px solid #D4D4D4;
+      border: 1px solid #CBD5E1;
       border-radius: 10px;
       overflow: hidden;
       display: grid;
@@ -95,20 +99,21 @@
     }
 
     .cv-sidebar {
-      background: #0A0A0A;
+      background: linear-gradient(180deg, #0A0D10 0%, #0D232B 100%);
       color: #FFFFFF;
       padding: 32px 24px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
+      border-right: 3px solid var(--petrol);
     }
 
     .cv-photo-wrap {
-      width: 124px;
-      height: 124px;
+      width: 120px;
+      height: 120px;
       border-radius: 14px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.28);
+      border: 2px solid #228BA6;
       margin-bottom: 4px;
     }
 
@@ -126,16 +131,16 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #A1A1AA;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      color: #7DD3FC;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.25);
       padding-bottom: 6px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .contact-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       font-size: 0.78rem;
     }
 
@@ -143,7 +148,7 @@
       display: block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.63rem;
-      color: #A1A1AA;
+      color: #94A3B8;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -156,14 +161,14 @@
     }
 
     .side-group {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-size: 0.78rem;
-      color: #E4E4E7;
-      line-height: 1.48;
+      color: #E2E8F0;
+      line-height: 1.46;
     }
 
     .side-group strong {
-      color: #FFFFFF;
+      color: #7DD3FC;
       display: block;
       margin-bottom: 2px;
     }
@@ -172,9 +177,9 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       font-size: 0.78rem;
-      color: #E4E4E7;
+      color: #E2E8F0;
     }
 
     .side-list li {
@@ -183,38 +188,39 @@
     }
 
     .side-list li::before {
-      content: '•';
+      content: '▸';
       position: absolute;
       left: 0;
-      color: #FFFFFF;
+      color: #38BDF8;
     }
 
     /* Columna Principal Blanca */
     .cv-main {
-      padding: 36px 38px;
+      padding: 34px 36px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .cv-name-block {
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 16px;
+      border-bottom: 2.5px solid var(--petrol);
+      padding-bottom: 14px;
     }
 
     .cv-name-block h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
+      font-size: 1.98rem;
       line-height: 1.06;
       letter-spacing: -0.025em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      color: var(--ink);
     }
 
     .cv-name-block p {
       font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--ink-2);
+      font-weight: 700;
+      color: var(--petrol);
     }
 
     .main-section-title {
@@ -223,20 +229,20 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--ink);
+      color: var(--petrol);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 5px;
-      margin-bottom: 11px;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
     }
 
     .main-prose {
       font-size: 0.87rem;
       color: var(--ink-2);
-      line-height: 1.62;
+      line-height: 1.6;
     }
 
     .exp-item {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .exp-item:last-child {
@@ -255,20 +261,21 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1rem;
       font-weight: 700;
+      color: var(--ink);
     }
 
     .exp-date {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--petrol);
     }
 
     .exp-org {
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       display: block;
     }
 
@@ -279,7 +286,7 @@
       gap: 6px;
       font-size: 0.84rem;
       color: var(--ink-2);
-      line-height: 1.52;
+      line-height: 1.5;
     }
 
     .exp-bullets li {
@@ -288,18 +295,18 @@
     }
 
     .exp-bullets li::before {
-      content: '–';
+      content: '▸';
       position: absolute;
       left: 0;
-      color: var(--ink);
+      color: var(--petrol);
       font-weight: 700;
     }
 
     .proj-item {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-size: 0.84rem;
       color: var(--ink-2);
-      line-height: 1.52;
+      line-height: 1.5;
     }
 
     .proj-item:last-child {
@@ -344,7 +351,7 @@
       }
 
       .cv-sidebar {
-        background: #0A0A0A !important;
+        background: linear-gradient(180deg, #0A0D10 0%, #0D232B 100%) !important;
         color: #FFFFFF !important;
         padding: 18px 16px !important;
         gap: 13px !important;
@@ -428,16 +435,15 @@
   <div class="toolbar">
     <div class="t-group">
       <a href="index.html" class="t-btn"><i class="bi bi-arrow-left"></i> Volver al Portafolio &amp; Blog</a>
-      <a href="../index.html" class="t-btn"><i class="bi bi-grid-fill"></i> Portal Hub</a>
     </div>
     <div class="t-group">
-      <a href="tel:+50577821952" class="t-btn"><i class="bi bi-telephone"></i> +505 7782-1952</a>
-      <button type="button" onclick="window.print()" class="t-btn primary"><i class="bi bi-printer"></i> Imprimir / Guardar PDF</button>
+      <a href="tel:+50577821952" class="t-btn"><i class="bi bi-telephone-fill" style="color:#0F4C5C;"></i> +505 7782-1952</a>
+      <button type="button" onclick="window.print()" class="t-btn primary"><i class="bi bi-printer-fill"></i> Imprimir / Guardar PDF</button>
     </div>
   </div>
 
   <article class="cv-sheet">
-    <!-- Columna Lateral Negra -->
+    <!-- Columna Lateral Negro + Azul Petróleo -->
     <aside class="cv-sidebar">
       <div>
         <div class="cv-photo-wrap">
@@ -495,7 +501,7 @@
       <section>
         <h2 class="main-section-title">Perfil Profesional y Visión</h2>
         <p class="main-prose">
-          Ingeniero en Sistemas con un año de experiencia en el diseño y desarrollo de ecosistemas digitales escalables para plataformas móviles (Kotlin, Flutter) y web (C#, .NET, APIs RESTful). Con la convicción de que los datos constituyen el activo estratégico más valioso de toda organización, concibo arquitecturas orientadas a capturar, estructurar y analizar información clave que respalde decisiones oportunas y precisas. Con una visión enfocada en el futuro de la ingeniería de software, integro flujos asistidos por Inteligencia Artificial, prácticas DevOps y bases de datos relacionales para entregar soluciones resilientes, eficientes y preparadas para evolucionar.
+          Ingeniero en Sistemas con un año de experiencia diseñando y desarrollando ecosistemas digitales escalables para plataformas móviles (Kotlin, Flutter) y web (C#, .NET, APIs RESTful). Convencido de que los datos constituyen el activo estratégico más valioso de toda organización, concibo arquitecturas orientadas a capturar, estructurar y analizar información clave que respalde decisiones oportunas y precisas. Con una visión orientada al futuro de la ingeniería de software, integro flujos asistidos por Inteligencia Artificial, prácticas DevOps y bases de datos relacionales para entregar soluciones resilientes, eficientes y preparadas para evolucionar.
         </p>
       </section>
 
@@ -509,8 +515,8 @@
           </div>
           <span class="exp-org">Desarrollador y Consultor Freelance en Desarrollo y Arquitectura de Soluciones Tecnológicas &middot; Chinandega, Nicaragua</span>
           <ul class="exp-bullets">
-            <li>Diseño, desarrollo y evolución de aplicaciones móviles (Kotlin, Flutter) y plataformas web (.NET, APIs RESTful), optimizando los tiempos de entrega mediante flujos de trabajo asistidos por Inteligencia Artificial.</li>
-            <li>Arquitectura, administración y análisis de bases de datos en SQL Server, PostgreSQL y SQLite, convirtiendo registros operativos en información estructurada, íntegra y accionable para la toma de decisiones.</li>
+            <li>Diseño, desarrollo y evolución de aplicaciones móviles (Kotlin, Flutter) y plataformas web (.NET, APIs RESTful), optimizando tiempos de entrega mediante flujos de ingeniería asistidos por Inteligencia Artificial.</li>
+            <li>Arquitectura, administración y análisis de bases de datos en SQL Server, PostgreSQL y SQLite, transformando registros operativos en información estructurada, íntegra y accionable para la toma de decisiones.</li>
             <li>Implementación de prácticas DevOps orientadas al despliegue continuo en la nube, gestión de contenedores con Docker y administración de servidores Linux.</li>
           </ul>
         </div>
@@ -530,13 +536,13 @@
       <section>
         <h2 class="main-section-title">Proyectos Destacados</h2>
         <p class="proj-item">
-          <strong>Dashboard Interno con Analítica Predictiva (IA):</strong> Plataforma centralizada diseñada para supervisar el estado operativo de los sistemas en tiempo real. Incorpora una capa analítica predictiva que transforma registros históricos en alertas tempranas orientadas al mantenimiento proactivo.
+          <strong>Dashboard Interno con Analítica Predictiva (IA):</strong> Plataforma centralizada para supervisar el estado operativo de los sistemas en tiempo real. Incorpora una capa analítica predictiva que transforma registros históricos en alertas tempranas orientadas al mantenimiento proactivo.
         </p>
         <p class="proj-item">
-          <strong>Gestor de Inventario Multiplataforma:</strong> Solución móvil desarrollada en Flutter e integrada con una interfaz web mediante APIs RESTful, que sincroniza existencias multialmacén en tiempo real y asegura la trazabilidad e integridad de los datos operativos.
+          <strong>Gestor de Inventario Multiplataforma:</strong> Solución móvil en Flutter integrada con una interfaz web mediante APIs RESTful, que sincroniza existencias multialmacén en tiempo real y asegura trazabilidad e integridad de los datos operativos.
         </p>
         <p class="proj-item">
-          <strong>Arquitectura Móvil Offline-First de Captura de Datos:</strong> Ecosistema creado para operar en entornos de baja conectividad con Kotlin y Flutter sobre persistencia local (SQLite), sincronizado automáticamente con servicios en la nube (.NET, SQL Server y PostgreSQL) para garantizar cero pérdida de información en campo.
+          <strong>Arquitectura Móvil Offline-First de Captura de Datos:</strong> Ecosistema diseñado para operar en entornos de baja conectividad con Kotlin y Flutter sobre persistencia local (SQLite), sincronizado automáticamente con servicios en la nube (.NET, SQL Server y PostgreSQL) para garantizar cero pérdida de información en campo.
         </p>
       </section>
 
