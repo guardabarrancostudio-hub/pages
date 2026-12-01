@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
@@ -29,9 +29,9 @@
           <i class="bi bi-grid-fill"></i>
           <span>PORTAL HUB</span>
         </a>
-        <span class="telemetry-sep">&bull;</span>
-        <span class="live-indicator-dot"></span>
-        <span>VERTICALES INDUSTRIALES &bull; 8 SECTORES ECONÓMICOS</span>
+        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
+        <span class="live-indicator-dot telemetry-hide-mobile"></span>
+        <span class="telemetry-hide-mobile">VERTICALES INDUSTRIALES &bull; 8 SECTORES ECONÓMICOS</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
@@ -50,14 +50,13 @@
         <li><a href="industrias.html" class="nav-link active">Industrias</a></li>
         <li><a href="impacto-roi.html" class="nav-link">Impacto &amp; ROI</a></li>
         <li><a href="blueprints.html" class="nav-link">Blueprints</a></li>
-        <li><a href="index.html#estimador" class="nav-link">Calculadora</a></li>
-        <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="index.html#estimador" class="nav-link">Cotizar</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="index.html#estimador" class="btn btn-silver">
-          <i class="bi bi-cpu"></i>
-          <span>Cotizar Proyecto</span>
+          <i class="bi bi-calculator"></i>
+          <span>Calcular Inversión</span>
         </a>
       </div>
 
@@ -140,6 +139,9 @@
             </div>
           </div>
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/app-mobile.jpg" alt="App Agroindustrial Offline-First AgroStats" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">MÓDULOS AGROINDUSTRIALES</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Del Surco al Estado Financiero</h4>
             <div class="sw-module-pills mb-3">
@@ -191,6 +193,9 @@
             </div>
           </div>
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/erp-core.jpg" alt="Control Financiero y Presupuestos APU para Constructoras" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">MÓDULOS PARA CONSTRUCTORAS</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Control Físico vs. Financiero</h4>
             <div class="sw-module-pills mb-3">
@@ -201,7 +206,7 @@
               <span class="sw-module-pill">Planilla por Destajo / Día</span>
               <span class="sw-module-pill">Control de Flota Amarilla</span>
             </div>
-            <a href="../CONSTRUCTORA%20RS/index.html" target="_blank" class="btn btn-secondary w-100 mb-2">
+            <a href="../CONSTRUCTORA%20RS/index.html" target="_blank" rel="noopener" class="btn btn-secondary w-100 mb-2">
               <i class="bi bi-box-arrow-up-right me-1"></i> Ver Caso Real: Construcciones R&amp;S
             </a>
             <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20controlar%20costos%20y%20obras%20en%20mi%20Constructora" target="_blank" rel="noopener" class="btn btn-silver w-100">
@@ -242,6 +247,9 @@
             </div>
           </div>
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/web-transaccional.jpg" alt="Preventa, Inventario Multi-Bodega y Rutas Mayoristas" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">MÓDULOS PARA DISTRIBUIDORAS</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Velocidad Comercial &amp; Caja</h4>
             <div class="sw-module-pills mb-3">
@@ -290,6 +298,9 @@
             </div>
           </div>
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/iot-industrial.jpg" alt="Control Digital de Talleres Automotrices y Bodega de Repuestos" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">MÓDULOS AUTOMOTRICES</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Control Total por Placa y Bahía</h4>
             <div class="sw-module-pills mb-3">
@@ -300,7 +311,7 @@
               <span class="sw-module-pill">Historial Clínico por Placa/VIN</span>
               <span class="sw-module-pill">Recordatorios Automáticos WhatsApp</span>
             </div>
-            <a href="../TALLER%20DON%20CHUNGO/index.html" target="_blank" class="btn btn-secondary w-100 mb-2">
+            <a href="../TALLER%20DON%20CHUNGO/index.html" target="_blank" rel="noopener" class="btn btn-secondary w-100 mb-2">
               <i class="bi bi-box-arrow-up-right me-1"></i> Ver Caso Real: Taller Don Chungo
             </a>
             <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20digitalizar%20mi%20Taller%20y%20bodega%20de%20repuestos" target="_blank" rel="noopener" class="btn btn-silver w-100">
@@ -341,6 +352,9 @@
             </div>
           </div>
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/saas-platform.jpg" alt="Expediente Clínico y Agenda Digital para Clínicas y Veterinarias" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">MÓDULOS CLÍNICOS &amp; VETERINARIOS</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Atención Médica &amp; Control de Farmacia</h4>
             <div class="sw-module-pills mb-3">
@@ -351,7 +365,7 @@
               <span class="sw-module-pill">Hospitalización y Peluquería/Estética</span>
               <span class="sw-module-pill">Caja y Honorarios Médicos</span>
             </div>
-            <a href="../VETERINARIA%20LA%20VIRGEN/index.html" target="_blank" class="btn btn-secondary w-100 mb-2">
+            <a href="../VETERINARIA%20LA%20VIRGEN/index.html" target="_blank" rel="noopener" class="btn btn-secondary w-100 mb-2">
               <i class="bi bi-box-arrow-up-right me-1"></i> Ver Caso Real: Veterinaria La Virgen
             </a>
             <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20ordenar%20mi%20Cl%C3%ADnica%20/%20Veterinaria%20y%20farmacia" target="_blank" rel="noopener" class="btn btn-silver w-100">
@@ -523,10 +537,14 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 Dev Studio Engineering. Todos los derechos reservados.</div>
-        <div><a href="#" style="color: var(--silver-mid);"><i class="bi bi-arrow-up-circle me-1"></i>Volver arriba</a></div>
+        <div><a href="#top" style="color: var(--silver-mid);"><i class="bi bi-arrow-up-circle me-1"></i>Volver arriba</a></div>
       </div>
     </div>
   </footer>
+
+  <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio%2C%20estoy%20viendo%20las%20Soluciones%20por%20Industria%20y%20quiero%20blindar%20la%20operaci%C3%B3n%20de%20mi%20empresa." target="_blank" rel="noopener" class="tech-fab-wsp no-print" aria-label="Consultar por WhatsApp con un Arquitecto">
+    <i class="bi bi-whatsapp"></i>
+  </a>
 
   <script src="script.js"></script>
 </body>

@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
@@ -29,9 +29,9 @@
           <i class="bi bi-grid-fill"></i>
           <span>PORTAL HUB</span>
         </a>
-        <span class="telemetry-sep">&bull;</span>
-        <span class="live-indicator-dot"></span>
-        <span>GUÍA EJECUTIVA &bull; IMPACTO OPERATIVO, TCO &amp; RETORNO DE INVERSIÓN</span>
+        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
+        <span class="live-indicator-dot telemetry-hide-mobile"></span>
+        <span class="telemetry-hide-mobile">GUÍA EJECUTIVA &bull; IMPACTO OPERATIVO, TCO &amp; RETORNO DE INVERSIÓN</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
@@ -50,14 +50,13 @@
         <li><a href="industrias.html" class="nav-link">Industrias</a></li>
         <li><a href="impacto-roi.html" class="nav-link active">Impacto &amp; ROI</a></li>
         <li><a href="blueprints.html" class="nav-link">Blueprints</a></li>
-        <li><a href="index.html#estimador" class="nav-link">Calculadora</a></li>
-        <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="index.html#estimador" class="nav-link">Cotizar</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="index.html#estimador" class="btn btn-silver">
-          <i class="bi bi-cpu"></i>
-          <span>Cotizar Proyecto</span>
+          <i class="bi bi-calculator"></i>
+          <span>Calcular Inversión</span>
         </a>
       </div>
 
@@ -79,7 +78,7 @@
       <div style="max-width: 880px;">
         <div class="badge-system mb-3">
           <span class="live-indicator-dot"></span>
-          <span>EXECUTIVE GUIDE FOR CEOS, CFOS &amp; OPERATIONS DIRECTORS</span>
+          <span>GUÍA EJECUTIVA PARA DIRECCIÓN, FINANZAS Y OPERACIONES</span>
         </div>
         <h1 style="font-size: clamp(2.1rem, 4vw, 3.3rem); color: #FFFFFF; margin-bottom: 16px;">
           ¿Cómo Ayuda Realmente el Software a Medida a que tu Empresa <span class="text-chrome">Gane Más y Pierda Menos</span>?
@@ -104,7 +103,7 @@
       <!-- 1. LAS 6 PALANCAS DE RENTABILIDAD -->
       <section id="siete-pilares" style="margin-bottom: 64px;">
         <div class="section-header">
-          <span class="badge-system">OPERATIONAL LEVERAGE</span>
+          <span class="badge-system">PALANCAS DE RENTABILIDAD</span>
           <h2>6 Formas Concretas en que el Software Protege tu Dinero</h2>
           <p>Cada línea de código que escribimos tiene un propósito financiero u operativo medible dentro de tu organización.</p>
         </div>
@@ -163,7 +162,7 @@
       <!-- 2. COMPARATIVA TCO A 3 AÑOS -->
       <section id="comparativa-tco" style="margin-bottom: 64px;">
         <div class="section-header">
-          <span class="badge-system"><i class="bi bi-bar-chart-steps text-cyan me-1"></i> 3-YEAR TOTAL COST OF OWNERSHIP (TCO)</span>
+          <span class="badge-system"><i class="bi bi-bar-chart-steps text-cyan me-1"></i> COSTO TOTAL DE PROPIEDAD A 3 AÑOS (TCO)</span>
           <h2>Comparativa Financiera a 3 Años: ¿Qué es Más Rentable?</h2>
           <p>Escenario real para una empresa mediana (15 usuarios entre administración, bodega y ventas).</p>
         </div>
@@ -219,7 +218,7 @@
       <!-- 3. CHECKLIST DIAGNÓSTICO DE ALERTAS OPERATIVAS -->
       <section id="diagnostico-excel" class="ba-matrix-box" style="margin-bottom: 64px;">
         <div class="section-header" style="margin-bottom: 28px;">
-          <span class="badge-system"><i class="bi bi-clipboard2-pulse text-cyan me-1"></i> DIAGNOSTIC CHECKLIST</span>
+          <span class="badge-system"><i class="bi bi-clipboard2-pulse text-cyan me-1"></i> DIAGNÓSTICO OPERATIVO</span>
           <h2>Test Rápido: 6 Síntomas Críticos de que tu Empresa ya Superó el Excel</h2>
           <p>Haz clic en las situaciones que ocurren actualmente en tu negocio para evaluar tu nivel de prioridad tecnológica:</p>
         </div>
@@ -293,7 +292,7 @@
               Si tu empresa presenta 2 o más de estos síntomas, un software a medida se paga solo en pocos meses.
             </h4>
           </div>
-          <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20hice%20el%20diagn%C3%B3stico%20operativo%20y%20quiero%20automatizar%20mi%20empresa" target="_blank" rel="noopener" class="btn btn-silver">
+          <a id="symptomWaCta" href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20hice%20el%20diagn%C3%B3stico%20operativo%20y%20quiero%20automatizar%20mi%20empresa" target="_blank" rel="noopener" class="btn btn-silver">
             <i class="bi bi-whatsapp me-1"></i> Solicitar Diagnóstico Sin Costo
           </a>
         </div>
@@ -303,7 +302,7 @@
       <section id="simulador-roi" class="roi-simulator-box">
         <div class="roi-sim-grid">
           <div>
-            <span class="badge-system mb-2"><i class="bi bi-calculator-fill text-cyan me-1"></i> INTERACTIVE ROI &amp; EFFICIENCY SIMULATOR</span>
+            <span class="badge-system mb-2"><i class="bi bi-calculator-fill text-cyan me-1"></i> SIMULADOR INTERACTIVO DE AHORRO Y ROI</span>
             <h3 style="color: #FFFFFF; font-size: 1.55rem; margin-bottom: 10px;">Simulador de Ahorro Operativo Anual</h3>
             <p style="color: var(--silver-mid); font-size: 0.9rem; margin-bottom: 24px;">
               Desliza los parámetros de tu empresa para proyectar las horas-hombre recuperadas y el ahorro anual al eliminar retrabajo manual:
@@ -423,10 +422,14 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 Dev Studio Engineering. Todos los derechos reservados.</div>
-        <div><a href="#" style="color: var(--silver-mid);"><i class="bi bi-arrow-up-circle me-1"></i>Volver arriba</a></div>
+        <div><a href="#top" style="color: var(--silver-mid);"><i class="bi bi-arrow-up-circle me-1"></i>Volver arriba</a></div>
       </div>
     </div>
   </footer>
+
+  <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio%2C%20estoy%20analizando%20el%20ROI%20y%20quiero%20evaluar%20el%20ahorro%20de%20automatizar%20mi%20empresa." target="_blank" rel="noopener" class="tech-fab-wsp no-print" aria-label="Consultar por WhatsApp con un Arquitecto">
+    <i class="bi bi-whatsapp"></i>
+  </a>
 
   <script src="script.js"></script>
   <script>
@@ -435,11 +438,13 @@
       const checks = document.querySelectorAll('.symptom-check');
       const badge = document.getElementById('symptomScoreBadge');
       const text = document.getElementById('symptomDiagnosisText');
+      const waCta = document.getElementById('symptomWaCta');
       if (!checks.length || !badge || !text) return;
 
       checks.forEach(ch => {
         ch.addEventListener('change', () => {
-          const count = Array.from(checks).filter(c => c.checked).length;
+          const selected = Array.from(checks).filter(c => c.checked);
+          const count = selected.length;
           if (count === 0) {
             badge.textContent = 'DIAGNÓSTICO INTERACTIVO: 0 SÍNTOMAS SELECCIONADOS';
             text.textContent = 'Selecciona las casillas arriba para evaluar la prioridad de automatización de tu empresa.';
@@ -449,6 +454,12 @@
           } else {
             badge.textContent = `ALERTA OPERATIVA: ${count} DE 6 SÍNTOMAS DETECTADOS (PRIORIDAD ALTA)`;
             text.textContent = 'Tu operación está perdiendo dinero y horas clave cada semana. Un sistema centralizado tendrá retorno de inversión inmediato.';
+          }
+          if (waCta) {
+            const msg = count > 0
+              ? `Hola Dev Studio, hice el test operativo y detecté ${count} de 6 síntomas críticos en mi empresa. Deseo agendar un diagnóstico sin costo.`
+              : 'Hola Dev Studio, hice el diagnóstico operativo y quiero automatizar mi empresa.';
+            waCta.href = `https://wa.me/50585574484?text=${encodeURIComponent(msg)}`;
           }
         });
       });

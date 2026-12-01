@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
@@ -29,9 +29,9 @@
           <i class="bi bi-grid-fill"></i>
           <span>PORTAL HUB</span>
         </a>
-        <span class="telemetry-sep">&bull;</span>
-        <span class="live-indicator-dot"></span>
-        <span>ENCICLOPEDIA TÉCNICA &bull; 8 FAMILIAS DE SOFTWARE EMPRESARIAL</span>
+        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
+        <span class="live-indicator-dot telemetry-hide-mobile"></span>
+        <span class="telemetry-hide-mobile">ENCICLOPEDIA TÉCNICA &bull; 8 FAMILIAS DE SOFTWARE EMPRESARIAL</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
@@ -50,14 +50,13 @@
         <li><a href="industrias.html" class="nav-link">Industrias</a></li>
         <li><a href="impacto-roi.html" class="nav-link">Impacto &amp; ROI</a></li>
         <li><a href="blueprints.html" class="nav-link">Blueprints</a></li>
-        <li><a href="index.html#estimador" class="nav-link">Calculadora</a></li>
-        <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="index.html#estimador" class="nav-link">Cotizar</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="index.html#estimador" class="btn btn-silver">
-          <i class="bi bi-cpu"></i>
-          <span>Cotizar Proyecto</span>
+          <i class="bi bi-calculator"></i>
+          <span>Calcular Inversión</span>
         </a>
       </div>
 
@@ -142,7 +141,10 @@
           </div>
 
           <div class="industry-arch-panel">
-            <span class="font-mono text-cyan" style="font-size: 0.75rem;">ESPECIFICACIÓN TÉCNICA ERP</span>
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/erp-core.jpg" alt="Arquitectura ERP Cloud Core y Facturación DGI" loading="lazy">
+            </div>
+            <span class="font-mono text-cyan" style="font-size: 0.75rem;">ESPECIFICACIÓN TÉCNICA ERP &bull; REF.</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Cero Doble Digitación Entre Áreas</h4>
             <div class="sw-module-pills mb-3">
               <span class="sw-module-pill">Catálogo Maestro de Artículos</span>
@@ -196,6 +198,9 @@
           </div>
 
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/saas-platform.jpg" alt="Motor Comercial CRM y Preventa Móvil" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">ESPECIFICACIÓN TÉCNICA CRM / SFA</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Motor Comercial &amp; Rutas</h4>
             <div class="sw-module-pills mb-3">
@@ -249,6 +254,9 @@
           </div>
 
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/app-mobile.jpg" alt="App Móvil Offline-First AgroStats" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">CASO PROBADO: ARQUITECTURA AGROSTATS</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Motor Delta Sync Bidireccional</h4>
             <div class="sw-module-pills mb-3">
@@ -302,6 +310,9 @@
           </div>
 
           <div class="industry-arch-panel">
+            <div class="subpage-arch-thumb">
+              <img src="assets/blueprints/iot-industrial.jpg" alt="Control de Bodegas WMS y Telemetría de Flotas" loading="lazy">
+            </div>
             <span class="font-mono text-cyan" style="font-size: 0.75rem;">ESPECIFICACIÓN TÉCNICA WMS / TMS</span>
             <h4 style="color: #FFFFFF; font-size: 1.15rem; margin: 8px 0 14px;">Trazabilidad Bodega a Destino</h4>
             <div class="sw-module-pills mb-3">
@@ -514,10 +525,14 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 Dev Studio Engineering. Todos los derechos reservados.</div>
-        <div><a href="#" style="color: var(--silver-mid);"><i class="bi bi-arrow-up-circle me-1"></i>Volver arriba</a></div>
+        <div><a href="#top" style="color: var(--silver-mid);"><i class="bi bi-arrow-up-circle me-1"></i>Volver arriba</a></div>
       </div>
     </div>
   </footer>
+
+  <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio%2C%20estoy%20revisando%20la%20Gu%C3%ADa%20de%20Soluciones%20de%20Software%20y%20quiero%20asesor%C3%ADa%20para%20mi%20empresa." target="_blank" rel="noopener" class="tech-fab-wsp no-print" aria-label="Consultar por WhatsApp con un Arquitecto">
+    <i class="bi bi-whatsapp"></i>
+  </a>
 
   <script src="script.js"></script>
 </body>

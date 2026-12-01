@@ -69,15 +69,15 @@
           <i class="bi bi-grid-fill"></i>
           <span>PORTAL HUB</span>
         </a>
-        <span class="telemetry-sep">&bull;</span>
-        <span class="live-indicator-dot"></span>
-        <span>Sprints cada 14 días &bull; $0 licencias por usuario &bull; 100% propiedad del código</span>
+        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
+        <span class="live-indicator-dot telemetry-hide-mobile"></span>
+        <span class="telemetry-hide-mobile">Sprints cada 14 días &bull; $0 licencias por usuario &bull; 100% propiedad del código</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
   </div>
 
-  <!-- Header & Navbar Principal (Jerarquía Única sin Sub-Barras Redundantes) -->
+  <!-- Header & Navbar Principal Unificada (6 enlaces en las 5 páginas) -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="index.html" class="nav-brand" aria-label="Dev Studio Inicio">
@@ -88,25 +88,25 @@
         <li><a href="index.html" class="nav-link active">Inicio</a></li>
         <li><a href="soluciones-software.html" class="nav-link">Soluciones</a></li>
         <li><a href="industrias.html" class="nav-link">Industrias</a></li>
+        <li><a href="impacto-roi.html" class="nav-link">Impacto &amp; ROI</a></li>
         <li><a href="blueprints.html" class="nav-link">Blueprints</a></li>
-        <li><a href="#estimador" class="nav-link">Calculadora</a></li>
-        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="#estimador" class="nav-link">Cotizar</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="#estimador" class="btn btn-silver" id="navBtnEstimador">
           <i class="bi bi-cpu"></i>
-          <span>Calcular Mi Sistema</span>
+          <span>Calcular Inversión</span>
         </a>
       </div>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir navegación">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir navegación">
         <i class="bi bi-list"></i>
       </button>
     </div>
   </header>
 
-  <!-- 1. HERO EJECUTIVO -->
+  <!-- 1. HERO EJECUTIVO CON SHOWCASE VISUAL DE 4 PESTAÑAS -->
   <section class="hero" id="inicio">
     <div class="container">
       <div class="hero-grid">
@@ -127,11 +127,11 @@
           <div class="hero-cta-group">
             <a href="#estimador" class="btn btn-silver" id="heroBtnEstimate">
               <i class="bi bi-calculator"></i>
-              <span>Cotizar Mi Sistema en 1 Minuto</span>
+              <span>Cotizar Mi Sistema (1 min)</span>
             </a>
-            <a href="#tipos-software" class="btn btn-outline-silver" id="heroBtnStack">
-              <i class="bi bi-compass"></i>
-              <span>Explorar Soluciones</span>
+            <a href="#contacto" class="btn btn-outline-silver" id="heroBtnStack">
+              <i class="bi bi-shield-check"></i>
+              <span>Agendar Diagnóstico NDA</span>
             </a>
           </div>
 
@@ -145,7 +145,7 @@
               <div class="metric-label">Propuesta y Presupuesto</div>
             </div>
             <div class="metric-item">
-              <div class="metric-val">$0 / mes</div>
+              <div class="metric-val">$0/mes</div>
               <div class="metric-label">Licencias por Usuario</div>
             </div>
             <div class="metric-item">
@@ -155,63 +155,108 @@
           </div>
         </div>
 
-        <!-- Terminal Interactivo en Vivo -->
+        <!-- Showcase Visual Ejecutivo (3 Vistas Reales para Gerencia + Pestaña 4 Consola CTO) -->
         <div class="hero-terminal-wrap">
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="t-dot t-dot-red"></span>
-                <span class="t-dot t-dot-yellow"></span>
-                <span class="t-dot t-dot-green"></span>
+          <div class="hero-showcase-card">
+            <div class="hero-showcase-tabs" role="group" aria-label="Vistas de arquitectura Dev Studio">
+              <button type="button" class="hero-showcase-tab active" data-hero-tab="offline" aria-pressed="true">
+                <i class="bi bi-wifi-off"></i><span>Campo Offline</span>
+              </button>
+              <button type="button" class="hero-showcase-tab" data-hero-tab="agro" aria-pressed="false">
+                <i class="bi bi-broadcast-pin"></i><span>Planta &amp; Agro</span>
+              </button>
+              <button type="button" class="hero-showcase-tab" data-hero-tab="cloud" aria-pressed="false">
+                <i class="bi bi-diagram-3"></i><span>Cloud &amp; APIs</span>
+              </button>
+              <button type="button" class="hero-showcase-tab" data-hero-tab="cli" aria-pressed="false">
+                <i class="bi bi-terminal"></i><span>Consola CTO</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Campo Sin Señal -->
+            <div class="hero-showcase-panel active" data-hero-panel="offline">
+              <div class="hero-showcase-media">
+                <img src="assets/blueprints/app-mobile.jpg" alt="App móvil offline-first con impresión Bluetooth en campo" loading="eager">
+                <span class="hero-showcase-badge"><i class="bi bi-check-circle-fill"></i> AgroStats &bull; SQLite Offline + Impresión Bluetooth</span>
               </div>
-              <div class="terminal-title">devstudio@enterprise-node:~#</div>
-              <div style="font-size: 0.75rem; color: var(--silver-dark);">CLI v5.2</div>
+              <div class="hero-showcase-caption">
+                <div>
+                  <strong>Apps de Campo y Preventa 100% sin Internet</strong>
+                  <span>Captura en fincas, obras y rutas; sincronización automática al detectar señal sin duplicados.</span>
+                </div>
+                <a href="blueprints.html" class="hero-showcase-link">Ver Blueprints &rarr;</a>
+              </div>
             </div>
-            <div class="terminal-body" id="terminalOutput">
-              <div class="terminal-line t-silver">// Dev Studio Architecture Console Ready</div>
-              <div class="terminal-line"><span class="t-prompt">$</span> <span class="t-cmd">devstudio verify --architecture enterprise</span></div>
-              <div class="terminal-line t-success">[OK] Clean Architecture &amp; Domain-Driven Design (DDD).</div>
-              <div class="terminal-line t-info">[INFO] Offline-First SQLite Engine + .NET 9 Cloud Sync.</div>
-              <div class="terminal-line t-success">[OK] 100% Source Code &amp; IP Ownership Guaranteed.</div>
-              <div class="terminal-line t-silver">[TIP] Usa los atajos inferiores o escribe <span style="color:#FFF; font-weight:700;">help</span>.</div>
+
+            <!-- Panel 2: Planta & Agro -->
+            <div class="hero-showcase-panel" data-hero-panel="agro" hidden>
+              <div class="hero-showcase-media">
+                <img src="assets/blueprints/iot-industrial.jpg" alt="Sala de control y telemetría agroindustrial en Nicaragua" loading="lazy">
+                <span class="hero-showcase-badge"><i class="bi bi-broadcast"></i> Telemetría en Vivo &bull; Básculas, Flotas y Plantas</span>
+              </div>
+              <div class="hero-showcase-caption">
+                <div>
+                  <strong>Supervisión Industrial y Agro en Tiempo Real</strong>
+                  <span>Integración con básculas camioneras, trazabilidad por lote y alertas gerenciales por WhatsApp.</span>
+                </div>
+                <a href="industrias.html" class="hero-showcase-link">Ver Industrias &rarr;</a>
+              </div>
             </div>
-            <div class="terminal-input-row" style="padding: 10px 16px; background: #0A0D13; border-top: 1px solid rgba(255,255,255,0.06);">
-              <span class="t-prompt" style="color: #38BDF8;">devstudio&gt;</span>
-              <input type="text" id="terminalInput" class="terminal-input" placeholder="Escribe un comando (help, types, stack, quote)..." autocomplete="off" spellcheck="false">
+
+            <!-- Panel 3: Cloud & APIs -->
+            <div class="hero-showcase-panel" data-hero-panel="cloud" hidden>
+              <div class="hero-showcase-media">
+                <img src="assets/blueprints/saas-platform.jpg" alt="Topología cloud multi-sucursal y ERP bimoneda" loading="lazy">
+                <span class="hero-showcase-badge"><i class="bi bi-shield-lock-fill"></i> DGI Nicaragua &bull; Multi-Sucursal &bull; 100% Código Tuyo</span>
+              </div>
+              <div class="hero-showcase-caption">
+                <div>
+                  <strong>ERP Bimoneda, SaaS y APIs de Alta Disponibilidad</strong>
+                  <span>Facturación DGI (IR/IVA), kardex multi-bodega y despliegues propios en AWS, GCP o servidor local.</span>
+                </div>
+                <a href="soluciones-software.html" class="hero-showcase-link">Ver Soluciones &rarr;</a>
+              </div>
             </div>
-            <div class="terminal-suggestions">
-              <span style="font-size:0.75rem;color:var(--silver-dark);line-height:24px;">Atajos:</span>
-              <button type="button" class="term-chip" data-cmd="help">help</button>
-              <button type="button" class="term-chip" data-cmd="types">soluciones</button>
-              <button type="button" class="term-chip" data-cmd="industries">industrias</button>
-              <button type="button" class="term-chip" data-cmd="stack">stack</button>
-              <button type="button" class="term-chip" data-cmd="cases">agrostats</button>
-              <button type="button" class="term-chip" data-cmd="quote">cotizar</button>
-              <button type="button" class="term-chip" data-cmd="clear">limpiar</button>
+
+            <!-- Panel 4: Terminal CLI Interactiva (para CTOs / Evaluadores Técnicos) -->
+            <div class="hero-showcase-panel" data-hero-panel="cli" hidden>
+              <div class="terminal-window terminal-window-embedded">
+                <div class="terminal-header">
+                  <div class="terminal-dots">
+                    <span class="t-dot t-dot-red"></span>
+                    <span class="t-dot t-dot-yellow"></span>
+                    <span class="t-dot t-dot-green"></span>
+                  </div>
+                  <div class="terminal-title">devstudio@enterprise-node:~#</div>
+                  <div class="terminal-ver">CLI v5.2</div>
+                </div>
+                <div class="terminal-body" id="terminalOutput">
+                  <div class="terminal-line t-silver">// Dev Studio Architecture Console Ready</div>
+                  <div class="terminal-line"><span class="t-prompt">$</span> <span class="t-cmd">devstudio verify --architecture enterprise</span></div>
+                  <div class="terminal-line t-success">[OK] Clean Architecture &amp; Domain-Driven Design (DDD).</div>
+                  <div class="terminal-line t-info">[INFO] Offline-First SQLite Engine + .NET 9 Cloud Sync.</div>
+                  <div class="terminal-line t-success">[OK] 100% Source Code &amp; IP Ownership Guaranteed.</div>
+                  <div class="terminal-line t-silver">[TIP] Usa los atajos inferiores o escribe <strong style="color:#FFF;">help</strong>.</div>
+                </div>
+                <div class="terminal-input-row">
+                  <span class="t-prompt">&gt;</span>
+                  <input type="text" id="terminalInput" class="terminal-input" placeholder="Comando (help, types, roi, stack, quote)..." autocomplete="off" spellcheck="false">
+                </div>
+                <div class="terminal-suggestions">
+                  <button type="button" class="term-chip" data-cmd="help">help</button>
+                  <button type="button" class="term-chip" data-cmd="types">soluciones</button>
+                  <button type="button" class="term-chip" data-cmd="roi">roi</button>
+                  <button type="button" class="term-chip" data-cmd="stack">stack</button>
+                  <button type="button" class="term-chip" data-cmd="quote">cotizar</button>
+                  <button type="button" class="term-chip" data-cmd="clear">limpiar</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Cinta Única de Estándares de Ingeniería -->
-  <div class="standards-ribbon" aria-label="Estándares de Ingeniería">
-    <div class="container standards-ribbon-inner">
-      <div class="standards-label">
-        <i class="bi bi-cpu-fill text-cyan"></i>
-        <span>ESTÁNDARES:</span>
-      </div>
-      <div class="standards-pills">
-        <span class="standard-pill"><i class="bi bi-wifi-off"></i> Operación 100% sin Internet</span>
-        <span class="standard-pill"><i class="bi bi-file-earmark-check-fill"></i> Listo para Normativa DGI (IR/IVA)</span>
-        <span class="standard-pill"><i class="bi bi-shield-lock-fill"></i> Blindaje Anti-Fraude por Cargo</span>
-        <span class="standard-pill"><i class="bi bi-currency-exchange"></i> Contabilidad Bimoneda (NIO/USD)</span>
-        <span class="standard-pill"><i class="bi bi-code-square"></i> 100% Código Propiedad Tuya</span>
-        <span class="standard-pill"><i class="bi bi-key-fill"></i> $0 Licencias Mensuales por Usuario</span>
-      </div>
-    </div>
-  </div>
 
   <!-- 2. INGENIERÍA EN TIEMPO REAL (BENTO SHOWCASE) -->
   <section class="section" id="bento-interactivo">
@@ -620,31 +665,14 @@
         </p>
       </div>
 
-      <!-- Oferta Quick-Start: Sprint 0 Sin Riesgo -->
-      <div class="sprint-zero-banner">
-        <div class="sprint-zero-info">
-          <span class="badge-system mb-2"><i class="bi bi-shield-check text-green me-1"></i> OFERTA DE ENTRADA SIN RIESGO &bull; SPRINT 0</span>
-          <h3>Prototipo Navegable + Arquitectura + Presupuesto Cerrado en 7 Días — $190 USD</h3>
-          <p>
-            ¿Dudas antes de invertir en un desarrollo completo? Levantamos tus procesos bajo contrato NDA, diseñamos pantallas reales de tu sistema, definimos la base de datos y te entregamos costo cerrado. <strong>El 100% ($190) se acredita como abono</strong> si decides construir con nosotros.
-          </p>
-        </div>
-        <div class="sprint-zero-cta">
-          <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio%2C%20quiero%20reservar%20el%20Sprint%200%20(%24190%20USD%20acreditables)%20para%20ver%20el%20prototipo%20y%20presupuesto%20de%20mi%20sistema." target="_blank" rel="noopener" class="btn btn-silver">
-            <i class="bi bi-rocket-takeoff-fill"></i>
-            <span>Reservar Sprint 0 ($190 Acreditables)</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Filtros Interactivos de Blueprints -->
-      <div class="dev-catalog-tabs" role="tablist" aria-label="Categorías de arquitecturas de software">
-        <button type="button" class="dev-catalog-tab-btn active" data-dev-cat="all">Todos (6)</button>
-        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="enterprise">ERP &amp; Industria</button>
-        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="saas">Plataformas SaaS</button>
-        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="mobile">Apps Offline-First</button>
-        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="apis">Conexión / APIs</button>
-        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="web">Tiendas &amp; Web</button>
+      <!-- Filtros Interactivos de Blueprints (clase corregida: .dev-catalog-filters) -->
+      <div class="dev-catalog-filters" role="group" aria-label="Categorías de arquitecturas de software">
+        <button type="button" class="dev-catalog-tab-btn active" data-dev-cat="all" aria-pressed="true">Todos (6)</button>
+        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="enterprise" aria-pressed="false">ERP &amp; Industria</button>
+        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="saas" aria-pressed="false">Plataformas SaaS</button>
+        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="mobile" aria-pressed="false">Apps Offline-First</button>
+        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="apis" aria-pressed="false">Conexión / APIs</button>
+        <button type="button" class="dev-catalog-tab-btn" data-dev-cat="web" aria-pressed="false">Tiendas &amp; Web</button>
       </div>
 
       <!-- Grid de Blueprints (Tarjetas Compactas y Comparativas) -->
@@ -653,8 +681,8 @@
         <!-- Blueprint 1: ERP Cloud Core -->
         <div class="dev-catalog-card" data-dev-item="enterprise">
           <div class="dev-blueprint-thumb">
-            <img src="assets/blueprints/erp-core.jpg" alt="ERP Cloud Core & Facturación DGI" loading="lazy">
-            <span class="thumb-tag"><i class="bi bi-hdd-stack text-cyan me-1"></i> DGI + Kardex</span>
+            <img src="assets/blueprints/erp-core.jpg" alt="ERP Cloud Core & Facturación DGI (Arquitectura de referencia)" loading="lazy">
+            <span class="thumb-tag"><i class="bi bi-hdd-stack text-cyan me-1"></i> DGI + Kardex &bull; Ref.</span>
           </div>
           <div class="dev-blueprint-meta-row">
             <div class="dev-blueprint-badge badge-cyan"><i class="bi bi-building-gear me-1"></i> Core Empresarial</div>
@@ -983,130 +1011,65 @@
           </div>
         </div>
       </div>
-
-      <!-- Puente de Sinergia Comercial Cruzada con Guardabarranco Studio -->
-      <div class="section-bridge-bar" style="margin-top: 28px;">
-        <div class="section-bridge-text">
-          <strong>¿Necesitas un Sitio Web Corporativo ligero desde $490 USD, Branding o campañas de Meta/Google Ads y Dron 4K?</strong>
-          <span>Nuestra división creativa <strong>Guardabarranco Studio</strong> posiciona tu marca y llena de clientes la plataforma que construimos juntos.</span>
-        </div>
-        <div class="section-bridge-actions">
-          <a href="../GUARDABARRANCO%20STUDIO/index.html" class="btn btn-sm btn-silver">
-            <i class="bi bi-gem"></i> Conocer Guardabarranco Studio &rarr;
-          </a>
-        </div>
-      </div>
     </div>
   </section>
   <section class="section" id="stack">
     <div class="container">
       <div class="section-header">
-        <span class="badge-system">TECH MATRIX &amp; LIFECYCLE</span>
-        <h2>Stack Tecnológico y Metodología de Entrega</h2>
+        <span class="badge-system">METODOLOGÍA &amp; STACK DE PRODUCCIÓN</span>
+        <h2>Entregas Auditables Cada 14 Días y Tecnología Estándar</h2>
         <p>
-          Trabajamos con tecnologías de respaldo corporativo y un proceso transparente en 5 etapas para entregar a tiempo y sin deuda técnica.
+          Proceso transparente en 5 etapas bajo contrato NDA, con 100% de propiedad del código fuente y tecnologías empresariales sin dependencia de proveedor.
         </p>
       </div>
 
-      <!-- Pestañas de Filtro Tecnológico -->
-      <div class="stack-tabs">
-        <button class="stack-tab-btn active" data-stack="all">Todos</button>
-        <button class="stack-tab-btn" data-stack="backend">Backend &amp; APIs</button>
-        <button class="stack-tab-btn" data-stack="frontend">Frontend Web</button>
-        <button class="stack-tab-btn" data-stack="mobile">Móvil Offline</button>
-        <button class="stack-tab-btn" data-stack="data">Bases de Datos &amp; Cloud</button>
-      </div>
-
-      <div class="stack-grid" id="stackGrid">
-        <div class="stack-item-card" data-cat="backend">
-          <div class="stack-icon-box"><i class="bi bi-microsoft"></i></div>
-          <h4>.NET 9 / C#</h4>
-          <p>APIs empresariales de alto rendimiento, tipado estricto y Clean Architecture.</p>
-          <span class="stack-tag-badge">Backend Core</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="backend">
-          <div class="stack-icon-box"><i class="bi bi-terminal"></i></div>
-          <h4>Node.js, NestJS &amp; Go</h4>
-          <p>Microservicios asíncronos, WebSockets en tiempo real y workers de baja latencia.</p>
-          <span class="stack-tag-badge">Concurrencia</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="frontend">
-          <div class="stack-icon-box"><i class="bi bi-window-fullscreen"></i></div>
-          <h4>React 19 &amp; Next.js</h4>
-          <p>Paneles administrativos rápidos, SSR y portales web B2B con TypeScript.</p>
-          <span class="stack-tag-badge">Frontend Web</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="mobile">
-          <div class="stack-icon-box"><i class="bi bi-phone-flip"></i></div>
-          <h4>Flutter (iOS &amp; Android)</h4>
-          <p>Apps nativas compiladas en ARM64 con motor local SQLite/Drift para operar sin señal.</p>
-          <span class="stack-tag-badge">Móvil Offline-First</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="data">
-          <div class="stack-icon-box"><i class="bi bi-database-check"></i></div>
-          <h4>PostgreSQL &amp; SQL Server</h4>
-          <p>Motores relacionales ACID con integridad transaccional, particionamiento y réplicas.</p>
-          <span class="stack-tag-badge">Persistencia ACID</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="data">
-          <div class="stack-icon-box"><i class="bi bi-boxes"></i></div>
-          <h4>Docker, Linux &amp; Cloud</h4>
-          <p>Despliegues reproducibles en AWS, DigitalOcean, GCP o servidores locales en planta.</p>
-          <span class="stack-tag-badge">DevOps &amp; Infra</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="data">
-          <div class="stack-icon-box"><i class="bi bi-lightning-charge"></i></div>
-          <h4>Redis &amp; TimescaleDB</h4>
-          <p>Caché en memoria sub-milisegundo y series temporales para telemetría IoT.</p>
-          <span class="stack-tag-badge">Real-Time Data</span>
-        </div>
-
-        <div class="stack-item-card" data-cat="backend data">
-          <div class="stack-icon-box"><i class="bi bi-robot"></i></div>
-          <h4>Python, FastAPI &amp; IA</h4>
-          <p>Pipelines analíticos, automatización y copilotos empresariales con RAG privado.</p>
-          <span class="stack-tag-badge">Data &amp; AI</span>
-        </div>
-      </div>
-
-      <!-- Metodología en 5 Pasos (Integrada Limpiamente) -->
-      <div id="metodologia" style="margin-top: 64px;">
+      <!-- Metodología en 5 Pasos (Primero para Gerencia/Dirección) -->
+      <div id="metodologia">
         <div class="blueprint-steps-grid">
           <div class="blueprint-card">
             <div class="blueprint-num">01</div>
             <h4>Discovery &amp; Alcance</h4>
-            <p>Levantamiento de procesos, modelo de base de datos y definición exacta de entregables bajo NDA.</p>
+            <p>Levantamiento de procesos, modelo de base de datos y entregables cerrados bajo NDA.</p>
           </div>
 
           <div class="blueprint-card">
             <div class="blueprint-num">02</div>
             <h4>Prototipo UI/UX</h4>
-            <p>Diseño de pantallas intuitivas validadas con tu equipo antes de escribir código de producción.</p>
+            <p>Pantallas navegables validadas con tu equipo antes de escribir código de producción.</p>
           </div>
 
           <div class="blueprint-card">
             <div class="blueprint-num">03</div>
-            <h4>Sprints de 2 Semanas</h4>
-            <p>Avances funcionales auditables cada 14 días en un servidor de pruebas real (Staging).</p>
+            <h4>Sprints de 14 Días</h4>
+            <p>Avances funcionales auditables cada 2 semanas en servidor de pruebas real (Staging).</p>
           </div>
 
           <div class="blueprint-card">
             <div class="blueprint-num">04</div>
             <h4>QA &amp; Seguridad</h4>
-            <p>Pruebas de carga, validación de cálculos contables/DGI y blindaje de permisos por rol.</p>
+            <p>Pruebas de carga, cuadres fiscales DGI y blindaje de permisos por cargo.</p>
           </div>
 
           <div class="blueprint-card">
             <div class="blueprint-num">05</div>
             <h4>Puesta en Marcha</h4>
-            <p>Despliegue en producción, capacitación a tus usuarios y entrega del 100% del código fuente.</p>
+            <p>Despliegue en producción, capacitación y entrega del 100% del código fuente.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Stack Tecnológico Compacto (Sin muro pesado antes de la calculadora) -->
+      <div class="dev-stack-compact-strip">
+        <span class="dev-stack-strip-label"><i class="bi bi-layers-fill"></i> STACK DE PRODUCCIÓN:</span>
+        <div class="dev-stack-strip-pills">
+          <span>.NET 9 &amp; C#</span>
+          <span>Flutter Offline-First</span>
+          <span>SQLite / Drift</span>
+          <span>React &amp; Next.js</span>
+          <span>PostgreSQL &amp; SQL Server</span>
+          <span>Node.js &amp; Go</span>
+          <span>Docker &amp; Linux Cloud</span>
+          <span>Python &amp; IA (RAG)</span>
         </div>
       </div>
     </div>
@@ -1338,6 +1301,23 @@
               <span><i class="bi bi-check-circle-fill text-green"></i> 100% Código Tuyo desde el Sprint 1</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Alternativa de Baja Fricción (Sprint 0 $190 Acreditables) justo tras la Calculadora -->
+      <div class="sprint-zero-banner sprint-zero-after-calc">
+        <div class="sprint-zero-info">
+          <span class="badge-system mb-2"><i class="bi bi-shield-check text-green me-1"></i> VALIDACIÓN SIN RIESGO &bull; SPRINT 0</span>
+          <h3>¿Prefieres validar antes de desarrollar? Prototipo + Presupuesto Cerrado en 7 Días &mdash; $190 USD</h3>
+          <p>
+            Levantamos tus procesos bajo contrato NDA, diseñamos pantallas reales de tu sistema y te entregamos costo cerrado. <strong>El 100% ($190) se acredita como abono</strong> si decides construir con nosotros.
+          </p>
+        </div>
+        <div class="sprint-zero-cta">
+          <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio%2C%20quiero%20reservar%20el%20Sprint%200%20(%24190%20USD%20acreditables)%20para%20ver%20el%20prototipo%20y%20presupuesto%20de%20mi%20sistema." target="_blank" rel="noopener" class="btn btn-silver">
+            <i class="bi bi-rocket-takeoff-fill"></i>
+            <span>Reservar Sprint 0 ($190 Acreditables)</span>
+          </a>
         </div>
       </div>
     </div>

@@ -12,63 +12,53 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!navMenu.querySelector('.nav-mobile-cta-item')) {
       const mobileCtaLi = document.createElement('li');
       mobileCtaLi.className = 'nav-mobile-cta-item';
-      mobileCtaLi.innerHTML = `<a href="#diagnostico" class="btn btn-primary"><i class="bi bi-stars me-1"></i> Diagnóstico Gratis</a>`;
+      mobileCtaLi.innerHTML = `<a href="#cotizador" class="btn btn-primary"><i class="bi bi-calculator me-1"></i> Cotizar Proyecto</a>`;
       navMenu.appendChild(mobileCtaLi);
     }
 
-    menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('show');
+    const closeNav = () => {
+      navMenu.classList.remove('show');
+      menuToggle.setAttribute('aria-expanded', 'false');
       const icon = menuToggle.querySelector('i');
-      if (navMenu.classList.contains('show')) {
-        icon.classList.remove('bi-list');
-        icon.classList.add('bi-x-lg');
-      } else {
+      if (icon) {
         icon.classList.remove('bi-x-lg');
         icon.classList.add('bi-list');
       }
+    };
+
+    menuToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('show');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const icon = menuToggle.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('bi-list', !open);
+        icon.classList.toggle('bi-x-lg', open);
+      }
     });
 
-    // Close menu when clicking links
-    navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('show');
-        const icon = menuToggle.querySelector('i');
-        if (icon) {
-          icon.classList.remove('bi-x-lg');
-          icon.classList.add('bi-list');
-        }
-      });
+    navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNav();
     });
   }
 
-  // 2. Navbar Scroll Behavior
+  // 2. Navbar Scroll-Spy con IntersectionObserver (sin layout thrashing)
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-
-    // Active Navigation Item Detection
-    const sections = document.querySelectorAll('section[id]');
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
-      const sectionId = current.getAttribute('id');
-      const navItem = document.querySelector(`.nav-menu a[href*="${sectionId}"]`);
-
-      if (navItem) {
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          navItem.classList.add('active');
-        } else {
-          navItem.classList.remove('active');
+  const navLinks = Array.from(document.querySelectorAll('.nav-menu .nav-link'));
+  const navSections = Array.from(document.querySelectorAll('section[id]'));
+  if ('IntersectionObserver' in window && navSections.length) {
+    const navSpy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
         }
-      }
-    });
-  });
+      });
+    }, { rootMargin: '-32% 0px -56% 0px', threshold: 0 });
+    navSections.forEach(sec => navSpy.observe(sec));
+  }
 
   // 3. Cobertura Tabs (Local, Nacional, Centroamérica)
   const coverageTabs = document.querySelectorAll('.coverage-tab-btn');
@@ -1073,62 +1063,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 13. SPOTLIGHT RADIAL HOVER, TILT 3D, PROGRESO DE LECTURA & CONVERSOR MONEDA
+  // 13. CONVERSOR MONEDA (USD ⇄ NIO), TABS COTIZADOR/QUIZ Y UX LIMPIA
   // ==========================================================================
-  const spotlightCards = document.querySelectorAll(
-    '.service-card, .catalog-card, .commit-card, .process-card, .pricing-card'
-  );
-  spotlightCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-
-      const cx = rect.width / 2;
-      const cy = rect.height / 2;
-      const rx = (((y - cy) / cy) * -3).toFixed(2);
-      const ry = (((x - cx) / cx) * 3).toFixed(2);
-      card.style.setProperty('--rx', `${rx}deg`);
-      card.style.setProperty('--ry', `${ry}deg`);
-      card.classList.add('gb-tilt-active');
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.classList.remove('gb-tilt-active');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-  });
-
-  // Barra superior de progreso de lectura
-  const gbProgress = document.createElement('div');
-  gbProgress.className = 'gb-scroll-progress no-print';
-  document.body.appendChild(gbProgress);
-
-  // Botón flotante Volver Arriba
-  const gbBackTop = document.createElement('button');
-  gbBackTop.type = 'button';
-  gbBackTop.className = 'gb-back-top-btn no-print';
-  gbBackTop.setAttribute('aria-label', 'Volver al inicio');
-  gbBackTop.title = 'Volver arriba';
-  gbBackTop.innerHTML = '<i class="bi bi-arrow-up"></i>';
-  document.body.appendChild(gbBackTop);
-
-  gbBackTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-    gbProgress.style.width = `${pct}%`;
-    gbBackTop.classList.toggle('visible', scrollTop > 450);
-  }, { passive: true });
-
-  // Toast de confirmación UX
   const gbToast = document.createElement('div');
   gbToast.className = 'gb-ux-toast no-print';
   document.body.appendChild(gbToast);
@@ -1137,13 +1073,39 @@ document.addEventListener('DOMContentLoaded', () => {
     gbToast.innerHTML = `<i class="bi bi-check-circle-fill text-warning"></i> <span>${msg}</span>`;
     gbToast.classList.add('show');
     if (gbToastTimer) clearTimeout(gbToastTimer);
-    gbToastTimer = setTimeout(() => gbToast.classList.remove('show'), 3000);
+    gbToastTimer = setTimeout(() => gbToast.classList.remove('show'), 2800);
   }
 
-  // Selector Global de Moneda (USD ⇄ NIO) en la barra superior + Barra Móvil Cotizador + Tel Desktop
-  const topbarFlex = document.querySelector('.topbar-content .topbar-items:last-child') || document.querySelector('.topbar-flex');
+  // Selector de Modo en #cotizador: Armar Cotización vs Diagnóstico 60s
+  const quoteModeBtns = Array.from(document.querySelectorAll('.quote-mode-btn'));
+  const quotePanelCalc = document.getElementById('quotePanelCalc');
+  const quizCardPanel = document.getElementById('quizCard');
+
+  function setQuoteMode(mode) {
+    const showQuiz = mode === 'quiz';
+    quoteModeBtns.forEach(btn => {
+      const active = btn.getAttribute('data-quote-mode') === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (quotePanelCalc) quotePanelCalc.hidden = showQuiz;
+    if (quizCardPanel) quizCardPanel.hidden = !showQuiz;
+  }
+
+  quoteModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => setQuoteMode(btn.getAttribute('data-quote-mode') || 'calc'));
+  });
+
+  // Cuando alguien hace clic en "Simular" desde cualquier paquete, asegurar modo Cotizador activo
+  document.querySelectorAll('[data-preload-quote]').forEach(btn => {
+    btn.addEventListener('click', () => setQuoteMode('calc'));
+  });
+
+  // Selector Global de Moneda (USD ⇄ NIO) basado en data-price-usd (cero fragilidad posicional)
+  const topbarFlex = document.querySelector('.topbar-right-slot') || document.querySelector('.topbar-content .topbar-items:last-child');
   if (topbarFlex) {
-    const savedGbCurr = localStorage.getItem('gbStudioCurrency') || 'USD';
+    const RATE_NIO_GB = 36.62;
+    const savedGbCurr = localStorage.getItem('gbStudioCurrency') || localStorage.getItem('gbDossierCurrency') || 'USD';
     const currSwitch = document.createElement('div');
     currSwitch.className = 'gb-currency-switch';
     currSwitch.id = 'gbCurrencySwitch';
@@ -1154,45 +1116,36 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     topbarFlex.appendChild(currSwitch);
 
-    const gbPackagesPrices = [
-      { usd: '$220', nio: 'C$ 8,056', unit: 'USD / mes', unitNio: 'NIO / mes', subNio: 'Aprox. C$ 8,056 NIO / mes (Tasa 36.62)', subUsd: 'Equivalente: $220 USD / mes' },
-      { usd: '$580', nio: 'C$ 21,239', unit: 'USD / mes', unitNio: 'NIO / mes', subNio: 'Aprox. C$ 21,239 NIO / mes (Tasa 36.62)', subUsd: 'Equivalente: $580 USD / mes' },
-      { usd: '$1,250', nio: 'C$ 45,775', unit: 'USD / mes', unitNio: 'NIO / mes', subNio: 'Aprox. C$ 45,775 NIO / mes (Tasa 36.62)', subUsd: 'Equivalente: $1,250 USD / mes' },
-      { usd: '$350', nio: 'C$ 12,817', unit: 'USD / proyecto', unitNio: 'NIO / proyecto', subNio: 'Aprox. C$ 12,817 NIO / proyecto', subUsd: 'Equivalente: $350 USD / proyecto' },
-      { usd: '$450', nio: 'C$ 16,479', unit: 'USD / proyecto', unitNio: 'NIO / proyecto', subNio: 'Aprox. C$ 16,479 NIO / proyecto', subUsd: 'Equivalente: $450 USD / proyecto' },
-      { usd: '$490', nio: 'C$ 17,943', unit: 'USD / proyecto', unitNio: 'NIO / proyecto', subNio: 'Aprox. C$ 17,943 NIO / proyecto', subUsd: 'Equivalente: $490 USD / proyecto' }
-    ];
-
     function applyGbCurrency(curr) {
       localStorage.setItem('gbStudioCurrency', curr);
+      localStorage.setItem('gbDossierCurrency', curr);
       currSwitch.querySelectorAll('.gb-curr-opt').forEach(opt => {
         opt.classList.toggle('active', opt.getAttribute('data-gb-curr') === curr);
       });
-      const cards = document.querySelectorAll('#catalogGrid .catalog-card');
-      cards.forEach((card, idx) => {
-        const p = gbPackagesPrices[idx];
-        if (!p) return;
+
+      const sprintMain = document.getElementById('gbSprintPriceMain');
+      if (sprintMain) {
+        sprintMain.textContent = curr === 'NIO'
+          ? `C$ ${Math.round(145 * RATE_NIO_GB).toLocaleString('en-US')} NIO`
+          : '$145 USD';
+      }
+
+      document.querySelectorAll('#catalogGrid .catalog-card').forEach(card => {
+        const usd = Number(card.getAttribute('data-price-usd'));
+        const billing = card.getAttribute('data-billing') || 'proyecto';
+        if (!usd) return;
+        const nio = Math.round(usd * RATE_NIO_GB);
+        const usdFmt = `$${usd.toLocaleString('en-US')}`;
+        const nioFmt = `C$ ${nio.toLocaleString('en-US')}`;
         const mainEl = card.querySelector('.catalog-price-main');
         const subEl = card.querySelector('.catalog-price-sub');
         if (mainEl && subEl) {
           if (curr === 'NIO') {
-            mainEl.innerHTML = `${p.nio} <span class="catalog-price-period">${p.unitNio}</span>`;
-            subEl.textContent = p.subUsd;
+            mainEl.innerHTML = `${nioFmt} <span class="catalog-price-period">NIO / ${billing}</span>`;
+            subEl.textContent = `Equivalente: ${usdFmt} USD / ${billing}`;
           } else {
-            mainEl.innerHTML = `${p.usd} <span class="catalog-price-period">${p.unit}</span>`;
-            subEl.textContent = p.subNio;
-          }
-          return;
-        }
-        const usdRow = card.querySelector('.price-usd-row');
-        const nioRow = card.querySelector('.price-nio-row');
-        if (usdRow && nioRow) {
-          if (curr === 'NIO') {
-            usdRow.innerHTML = `<span class="price-amount">${p.nio}</span><span class="price-unit">${p.unitNio}</span>`;
-            nioRow.innerHTML = `<i class="bi bi-currency-exchange"></i> ${p.subUsd}`;
-          } else {
-            usdRow.innerHTML = `<span class="price-amount">${p.usd}</span><span class="price-unit">${p.unit}</span>`;
-            nioRow.innerHTML = `<i class="bi bi-currency-exchange"></i> ${p.subNio}`;
+            mainEl.innerHTML = `${usdFmt} <span class="catalog-price-period">USD / ${billing}</span>`;
+            subEl.textContent = `Aprox. ${nioFmt} NIO / ${billing}`;
           }
         }
       });
@@ -1204,7 +1157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = localStorage.getItem('gbStudioCurrency') || 'USD';
       const next = opt ? opt.getAttribute('data-gb-curr') : (current === 'USD' ? 'NIO' : 'USD');
       applyGbCurrency(next);
-      showGbToast(next === 'NIO' ? 'Precios principales en Córdobas (C$ NIO)' : 'Precios principales en Dólares ($ USD)');
+      showGbToast(next === 'NIO' ? 'Precios en Córdobas (C$ NIO)' : 'Precios en Dólares ($ USD)');
     });
 
     if (savedGbCurr === 'NIO') {
@@ -1212,7 +1165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Barra móvil contextual dentro de #cotizador (oculta cuando .calc-summary-panel está visible)
+  // Barra móvil contextual en #cotizador (con desplazamiento limpio del FAB para cero colisiones)
   const cotizadorSec = document.getElementById('cotizador');
   const calcSummaryBox = cotizadorSec ? cotizadorSec.querySelector('.calc-summary-panel') : null;
   if (cotizadorSec && calcSummaryBox && 'IntersectionObserver' in window) {
@@ -1242,7 +1195,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let cotizadorVisible = false;
     let summaryVisible = false;
     const syncGbBar = () => {
-      mobileBar.classList.toggle('is-visible', cotizadorVisible && !summaryVisible);
+      const isCalcActive = !quotePanelCalc || !quotePanelCalc.hidden;
+      const show = isCalcActive && cotizadorVisible && !summaryVisible;
+      mobileBar.classList.toggle('is-visible', show);
+      document.body.classList.toggle('gb-calc-bar-open', show);
     };
 
     const cotizadorObserver = new IntersectionObserver(
@@ -1259,7 +1215,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cotizadorObserver.observe(calcSummaryBox);
   }
 
-  // Copiar teléfono en escritorio al hacer clic en enlaces tel: (sin romper marcador móvil)
+  // Copiar teléfono en escritorio al hacer clic en tel:
   document.querySelectorAll('a[href^="tel:"]').forEach(link => {
     link.addEventListener('click', (e) => {
       const isDesktopFine = window.innerWidth >= 992 && window.matchMedia('(pointer: fine)').matches;
@@ -1267,7 +1223,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const rawPhone = link.getAttribute('href').replace('tel:', '').trim();
         navigator.clipboard.writeText(rawPhone).then(() => {
-          showGbToast(`Teléfono copiado (${rawPhone}). Disponible por llamada o WhatsApp.`);
+          showGbToast(`Teléfono copiado (${rawPhone}).`);
         }).catch(() => {
           window.location.href = link.getAttribute('href');
         });
@@ -1275,13 +1231,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Scroll Reveal calmado y único
   const revealItems = document.querySelectorAll(
-    '.section-header, .quiz-card, .service-card, .catalog-card, .pricing-card, .process-card, .commit-card, .portfolio-card, .about-card, .gb-governance-bar, .faq-item, .contact-card'
+    '.section-header, .service-card, .catalog-card, .process-card, .portfolio-card, .gb-governance-bar, .faq-item'
   );
   if ('IntersectionObserver' in window && revealItems.length > 0) {
     revealItems.forEach((el, idx) => {
       el.classList.add('reveal-on-scroll');
-      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+      el.style.transitionDelay = `${(idx % 3) * 45}ms`;
     });
 
     const revealObserver = new IntersectionObserver(
@@ -1293,13 +1250,13 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
     );
 
     revealItems.forEach(el => revealObserver.observe(el));
   }
 
-  // ---- Sistema Ejecutivo: Progreso de Lectura, Back-to-Top, Chapter Rail, Spotlight y Ctrl+K ----
+  // Única barra de progreso + único botón Volver Arriba (sin duplicados ni chapter rail intrusivo)
   const scrollProg = document.getElementById('gbScrollProgress');
   const backTopBtn = document.createElement('button');
   backTopBtn.type = 'button';
@@ -1310,184 +1267,33 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(backTopBtn);
   backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // Rail lateral de capítulos ejecutivos
-  const chapterDefs = [
-    { id: 'inicio', label: '01 Inicio' },
-    { id: 'diagnostico', label: '02 Diagnóstico' },
-    { id: 'servicios', label: '03 Servicios' },
-    { id: 'catalogo', label: '04 Paquetes' },
-    { id: 'portafolio', label: '05 Portafolio' },
-    { id: 'cotizador', label: '06 Cotizador' },
-    { id: 'nosotros', label: '07 Firma' },
-    { id: 'contacto', label: '08 Contacto' },
-  ].filter(c => document.getElementById(c.id));
-
-  let railDots = [];
-  if (chapterDefs.length >= 4) {
-    const rail = document.createElement('nav');
-    rail.className = 'gb-chapter-rail no-print';
-    rail.id = 'gbChapterRail';
-    rail.setAttribute('aria-label', 'Navegación rápida por secciones');
-    rail.innerHTML = chapterDefs
-      .map((c, i) => `<button type="button" class="gb-rail-dot ${i === 0 ? 'active' : ''}" data-jump="${c.id}" data-label="${c.label}" aria-label="${c.label}"></button>`)
-      .join('');
-    document.body.appendChild(rail);
-    railDots = Array.from(rail.querySelectorAll('.gb-rail-dot'));
-    railDots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        const target = document.getElementById(dot.dataset.jump);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  }
-
-  const updateScrollUX = () => {
+  let scrollRaf = false;
+  const updateScrollChrome = () => {
+    const y = window.scrollY || 0;
+    if (navbar) navbar.classList.toggle('scrolled', y > 32);
     const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+    const pct = Math.min(100, Math.max(0, (y / docH) * 100));
     if (scrollProg) scrollProg.style.width = `${pct.toFixed(1)}%`;
-    backTopBtn.classList.toggle('is-visible', window.scrollY > 420);
-
-    if (railDots.length > 0) {
-      let currentId = chapterDefs[0].id;
-      const y = window.scrollY + 180;
-      chapterDefs.forEach(c => {
-        const el = document.getElementById(c.id);
-        if (el && el.offsetTop <= y) currentId = c.id;
-      });
-      railDots.forEach(d => d.classList.toggle('active', d.dataset.jump === currentId));
-    }
+    backTopBtn.classList.toggle('is-visible', y > 480);
+    scrollRaf = false;
   };
-  window.addEventListener('scroll', updateScrollUX, { passive: true });
-  updateScrollUX();
+  window.addEventListener('scroll', () => {
+    if (!scrollRaf) {
+      scrollRaf = true;
+      window.requestAnimationFrame(updateScrollChrome);
+    }
+  }, { passive: true });
+  updateScrollChrome();
 
-  // Spotlight sutil en tarjetas (solo escritorio con puntero fino)
+  // Spotlight sutil solo en escritorio con puntero fino (sin 3D tilt mareante)
   if (window.matchMedia('(pointer: fine)').matches) {
-    document
-      .querySelectorAll('.service-card, .catalog-card, .portfolio-card, .process-card, .commit-card, .about-card')
-      .forEach(card => {
-        card.classList.add('gb-spotlight-card');
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
+    document.querySelectorAll('.service-card, .catalog-card, .portfolio-card, .process-card').forEach(card => {
+      card.classList.add('gb-spotlight-card');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
       });
-  }
-
-  // Navegador Ejecutivo Instantáneo (Ctrl+K)
-  const gbCmdItems = [
-    { title: 'Diagnóstico Gratuito en 60 Segundos', sub: 'Descubre el paquete ideal para tu negocio sin registrarte', tag: 'Quiz', icon: 'bi-stars', url: '#diagnostico' },
-    { title: 'Catálogo de Paquetes desde $145 USD', sub: 'Precios públicos en USD y Córdobas con entregables claros', tag: 'Paquetes', icon: 'bi-journal-bookmark', url: '#catalogo' },
-    { title: 'Dossier Corporativo & PDF Imprimible', sub: 'Vista ejecutiva de planes lista para junta directiva', tag: 'Dossier PDF', icon: 'bi-file-earmark-pdf', url: 'catalogo.html' },
-    { title: 'Cotizador Interactivo de Inversión', sub: 'Calcula tu campaña mensual en tiempo real (USD / C$)', tag: 'Cotizador', icon: 'bi-calculator', url: '#cotizador' },
-    { title: 'Portafolio & Proyectos Reales', sub: 'Casos reales en Occidente y conceptos de campaña', tag: 'Portafolio', icon: 'bi-briefcase', url: '#portafolio' },
-    { title: 'Servicios 360° (Branding, Ads & Dron 4K)', sub: 'Identidad, pauta Meta/Google y rodaje comercial', tag: 'Servicios', icon: 'bi-camera-reels', url: '#servicios' },
-    { title: 'Reglas Claras & Compromisos de Agencia', sub: 'Cuentas 100% tuyas, factura DGI y propuesta en 24h', tag: 'Gobernanza', icon: 'bi-shield-check', url: '#compromisos' },
-    { title: 'Hablar Directo por WhatsApp (+505 8557 4484)', sub: 'Respuesta directa de nuestro equipo comercial', tag: 'WhatsApp', icon: 'bi-whatsapp', url: 'https://wa.me/50585574484?text=Hola%20Guardabarranco%20Studio,%20deseo%20cotizar%20una%20campa%C3%B1a' }
-  ];
-
-  const gbCmdBackdrop = document.createElement('div');
-  gbCmdBackdrop.className = 'gb-cmd-backdrop no-print';
-  gbCmdBackdrop.id = 'gbCmdBackdrop';
-  gbCmdBackdrop.innerHTML = `
-    <div class="gb-cmd-modal" role="dialog" aria-modal="true" aria-label="Navegador rápido Guardabarranco Studio">
-      <div class="gb-cmd-head">
-        <i class="bi bi-search text-muted"></i>
-        <input type="text" id="gbCmdInput" placeholder="Buscar paquete, servicio, cotizador, dossier PDF..." autocomplete="off">
-        <button type="button" id="gbCmdClose" class="btn btn-secondary" style="padding:4px 10px;font-size:0.74rem;">ESC</button>
-      </div>
-      <div class="gb-cmd-list" id="gbCmdList"></div>
-      <div class="gb-cmd-foot">
-        <span>Guardabarranco Studio &bull; Navegación Ejecutiva</span>
-        <span>↑↓ navegar &bull; Enter abrir</span>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(gbCmdBackdrop);
-
-  const gbCmdInput = document.getElementById('gbCmdInput');
-  const gbCmdList = document.getElementById('gbCmdList');
-  let gbCmdIdx = 0;
-
-  function renderGbCmd(query = '') {
-    const q = query.trim().toLowerCase();
-    const list = q
-      ? gbCmdItems.filter(it => `${it.title} ${it.sub} ${it.tag}`.toLowerCase().includes(q))
-      : gbCmdItems;
-    gbCmdIdx = 0;
-    if (list.length === 0) {
-      gbCmdList.innerHTML = `<div style="padding:22px;text-align:center;color:var(--c-gris-500);font-size:0.88rem;">Sin coincidencias para esa búsqueda.</div>`;
-      return;
-    }
-    gbCmdList.innerHTML = list
-      .map((it, i) => `
-        <a href="${it.url}" class="gb-cmd-item ${i === 0 ? 'active' : ''}" ${it.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-          <span class="gb-cmd-item-left">
-            <span class="gb-cmd-item-icon"><i class="bi ${it.icon}"></i></span>
-            <span>
-              <span class="gb-cmd-item-title">${it.title}</span>
-              <span class="gb-cmd-item-sub">${it.sub}</span>
-            </span>
-          </span>
-          <span class="gb-cmd-tag">${it.tag}</span>
-        </a>
-      `)
-      .join('');
-    gbCmdList.querySelectorAll('.gb-cmd-item').forEach(a => {
-      a.addEventListener('click', () => gbCmdBackdrop.classList.remove('open'));
     });
   }
-
-  function openGbCmd() {
-    gbCmdBackdrop.classList.add('open');
-    renderGbCmd('');
-    if (gbCmdInput) {
-      gbCmdInput.value = '';
-      setTimeout(() => gbCmdInput.focus(), 40);
-    }
-  }
-
-  const gbCmdOpenBtn = document.getElementById('gbCmdOpenBtn');
-  if (gbCmdOpenBtn) gbCmdOpenBtn.addEventListener('click', openGbCmd);
-  const gbCmdClose = document.getElementById('gbCmdClose');
-  if (gbCmdClose) gbCmdClose.addEventListener('click', () => gbCmdBackdrop.classList.remove('open'));
-  gbCmdBackdrop.addEventListener('click', (e) => {
-    if (e.target === gbCmdBackdrop) gbCmdBackdrop.classList.remove('open');
-  });
-
-  if (gbCmdInput) {
-    gbCmdInput.addEventListener('input', () => renderGbCmd(gbCmdInput.value));
-    gbCmdInput.addEventListener('keydown', (e) => {
-      const items = Array.from(gbCmdList.querySelectorAll('.gb-cmd-item'));
-      if (items.length === 0) return;
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        gbCmdIdx = (gbCmdIdx + 1) % items.length;
-        items.forEach((el, i) => el.classList.toggle('active', i === gbCmdIdx));
-        items[gbCmdIdx].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        gbCmdIdx = (gbCmdIdx - 1 + items.length) % items.length;
-        items.forEach((el, i) => el.classList.toggle('active', i === gbCmdIdx));
-        items[gbCmdIdx].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        const active = items[gbCmdIdx] || items[0];
-        if (active) {
-          gbCmdBackdrop.classList.remove('open');
-          active.click();
-        }
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (gbCmdBackdrop.classList.contains('open')) gbCmdBackdrop.classList.remove('open');
-      else openGbCmd();
-    } else if (e.key === 'Escape' && gbCmdBackdrop.classList.contains('open')) {
-      gbCmdBackdrop.classList.remove('open');
-    }
-  });
 });

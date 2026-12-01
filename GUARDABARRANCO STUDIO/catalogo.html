@@ -1724,7 +1724,7 @@
   </div>
 
   <!-- PIE DE PÁGINA CORPORATIVO -->
-  <footer class="site-footer no-print" style="margin-top: 32px;">
+  <footer class="site-footer no-print" style="margin-top: 32px; background: #0B1318; color: #E2E8F0; border-top: 3px solid #006B5E;">
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: 30px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
         <div>
@@ -1755,7 +1755,7 @@
   <script>
     (function () {
       const RATE_NIO = 36.62;
-      let activeCurrency = localStorage.getItem('gbDossierCurrency') || 'USD';
+      let activeCurrency = localStorage.getItem('gbStudioCurrency') || localStorage.getItem('gbDossierCurrency') || 'USD';
       let activeCategory = 'all';
       const selectedIds = new Set();
 
@@ -1803,6 +1803,7 @@
       }
 
       function updateCurrencyUI() {
+        localStorage.setItem('gbStudioCurrency', activeCurrency);
         localStorage.setItem('gbDossierCurrency', activeCurrency);
         currencyBtns.forEach(btn => {
           btn.classList.toggle('active', btn.getAttribute('data-curr') === activeCurrency);

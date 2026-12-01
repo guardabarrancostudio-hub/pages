@@ -98,7 +98,7 @@
     /* Sticky CTO Filter & RFP Toolbar */
     .bp-sticky-toolbar {
       position: sticky;
-      top: 72px;
+      top: 66px;
       z-index: 40;
       background: rgba(7, 9, 15, 0.92);
       backdrop-filter: blur(14px);
@@ -973,7 +973,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <div class="scroll-progress-bar no-print" id="scrollProgressBar"></div>
 
@@ -985,9 +985,9 @@
           <i class="bi bi-grid-fill"></i>
           <span>PORTAL HUB</span>
         </a>
-        <span class="telemetry-sep">&bull;</span>
-        <span class="live-indicator-dot"></span>
-        <span>DOC: DS-ARCH-2026 &bull; BLUEPRINTS DE ARQUITECTURA &amp; MATRIZ SLA</span>
+        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
+        <span class="live-indicator-dot telemetry-hide-mobile"></span>
+        <span class="telemetry-hide-mobile">DOC: DS-ARCH-2026 &bull; BLUEPRINTS DE ARQUITECTURA &amp; MATRIZ SLA</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
@@ -1004,9 +1004,9 @@
         <li><a href="index.html" class="nav-link">Inicio</a></li>
         <li><a href="soluciones-software.html" class="nav-link">Soluciones</a></li>
         <li><a href="industrias.html" class="nav-link">Industrias</a></li>
+        <li><a href="impacto-roi.html" class="nav-link">Impacto &amp; ROI</a></li>
         <li><a href="blueprints.html" class="nav-link active">Blueprints</a></li>
-        <li><a href="index.html#estimador" class="nav-link">Calculadora</a></li>
-        <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="index.html#estimador" class="nav-link">Cotizar</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1015,8 +1015,8 @@
           <span>PDF Whitepaper</span>
         </button>
         <a href="index.html#estimador" class="btn btn-silver" style="padding: 9px 18px; font-size: 0.84rem;">
-          <i class="bi bi-cpu"></i>
-          <span>Cotizar</span>
+          <i class="bi bi-calculator"></i>
+          <span>Calcular Inversión</span>
         </a>
       </div>
 
@@ -1106,10 +1106,6 @@
           <i class="bi bi-terminal"></i>
           <input type="search" id="bpSearchInput" class="bp-search-input" placeholder="Buscar: DGI, Flutter, MQTT..." aria-label="Buscar blueprint por stack o solución">
         </div>
-        <div class="bp-currency-switch" id="bpCurrencySwitch" role="group" aria-label="Cambiar moneda principal">
-          <button type="button" class="active" data-curr="USD">$ USD</button>
-          <button type="button" data-curr="NIO">C$ NIO</button>
-        </div>
       </div>
     </div>
   </nav>
@@ -1131,7 +1127,7 @@
     <article class="blueprint-card" id="bp-erp" data-bp-cat="core" data-bp-code="SYS-ARCH-01" data-bp-name="ERP Cloud Core & Facturación DGI" data-bp-usd="1850" data-bp-max-usd="4800" data-bp-weeks="3-4 sem base">
       <div class="blueprint-preview-box">
         <img src="assets/blueprints/erp-core.jpg" alt="Blueprint ERP Cloud Core & Facturación DGI" loading="eager">
-        <div class="blueprint-tag-overlay">SYS-ARCH // 01</div>
+        <div class="blueprint-tag-overlay">SYS-ARCH // 01 &bull; REF.</div>
         <div class="bp-selected-badge"><i class="bi bi-check2-circle"></i> EN TU RFP</div>
       </div>
       <div class="blueprint-body">

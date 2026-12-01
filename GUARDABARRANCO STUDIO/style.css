@@ -1930,38 +1930,27 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   RESPONSIVIDAD
+   RESPONSIVIDAD (ORDEN CORRECTO DE CASCADA: 1120px → 1024px → 768px → 576px)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .hero-content h1 {
-    font-size: 2.8rem;
-  }
-  .services-grid,
-  .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .calc-grid {
-    grid-template-columns: 1fr;
-  }
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 1120px) {
   .menu-toggle {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .nav-menu {
-    position: fixed;
-    top: 70px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--c-blanco);
     flex-direction: column;
-    padding: 30px;
-    gap: 18px;
+    padding: 20px 24px;
+    gap: 12px;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
     box-shadow: var(--shadow-lg);
+    border-bottom: 1px solid var(--c-gris-200);
     display: none;
   }
   .nav-menu.show {
@@ -1970,29 +1959,38 @@ textarea.form-control {
   .nav-actions {
     display: none;
   }
+}
+
+@media (max-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
   .hero-content h1 {
-    font-size: 2.2rem;
-  }
-  .hero-metrics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .coverage-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
+    font-size: 2.6rem;
   }
   .services-grid,
   .portfolio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .options-pill-grid {
-    grid-template-columns: 1fr;
+  .calc-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.1rem;
+  }
+  .services-grid,
+  .portfolio-grid,
+  .options-pill-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3821,3 +3819,610 @@ a.portfolio-card {
 
 
 
+
+
+/* ==========================================================================
+   REFINAMIENTO EDITORIAL 2026 — GUARDABARRANCO STUDIO (TROPICAL NOIR & AA)
+   ========================================================================== */
+:root {
+  --radius-xs: 6px;
+}
+
+.topbar {
+  padding: 6px 0;
+}
+
+.topbar-content {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.topbar-portal-link {
+  color: var(--c-oro-tropical);
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-dossier-link {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+/* Contraste WCAG AA corregido */
+.btn-accent {
+  background: #C2451A;
+  border-color: #C2451A;
+}
+
+.btn-accent:hover {
+  background: #A63813;
+  border-color: #A63813;
+}
+
+.metric-item .metric-label {
+  color: #475569;
+  font-weight: 600;
+}
+
+.metric-highlight {
+  color: #006B5E;
+  font-weight: 700;
+}
+
+.hero-metrics-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hero-editorial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.hero-editorial-head span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--c-oro-tropical);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-mini-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.hero-mini-tile {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: block;
+  aspect-ratio: 16 / 9.5;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-mini-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--c-oro-tropical);
+}
+
+.hero-mini-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-mini-tile span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 10px 7px;
+  background: linear-gradient(to top, rgba(11, 19, 24, 0.92), transparent);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* 4 Disciplinas Fotográficas + Cobertura 3 Escalas */
+.services-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.service-card-visual {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card-photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0B1318;
+}
+
+.service-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card-visual:hover .service-card-photo img {
+  transform: scale(1.04);
+}
+
+.service-photo-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(11, 19, 24, 0.86);
+  color: #F8FAFC;
+  border: 1px solid rgba(212, 163, 89, 0.45);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.service-card-inner {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-card-inner h3 {
+  margin-bottom: 8px;
+}
+
+.service-card-inner > p {
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+
+.service-card-link {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #006B5E;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.service-card-link:hover {
+  color: #C2451A;
+}
+
+.coverage-strip-3 {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.coverage-strip-item {
+  background: var(--c-fondo-crema);
+  border: 1px solid var(--c-gris-200);
+  border-top: 3px solid #006B5E;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.coverage-step-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #006B5E;
+  margin-bottom: 6px;
+}
+
+.coverage-strip-item h4 {
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+  color: #0B1318;
+}
+
+.coverage-strip-item p {
+  font-size: 0.86rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Portafolio sobrio Tropical Noir + Fotos Reales */
+.portfolio-bg-obsidian {
+  background: linear-gradient(135deg, #0B1318 0%, #1F3542 100%);
+}
+
+.portfolio-bg-forest {
+  background: linear-gradient(135deg, #0B1318 0%, #006B5E 120%);
+}
+
+.portfolio-bg-emerald {
+  background: linear-gradient(135deg, #004D44 0%, #0E7490 120%);
+}
+
+.portfolio-icon-gold {
+  font-size: 3rem;
+  color: #D4A359;
+}
+
+.portfolio-icon-white {
+  font-size: 3rem;
+  color: #FFFFFF;
+}
+
+.portfolio-thumb-photo {
+  position: relative;
+  height: 215px;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: #0B1318;
+}
+
+.portfolio-thumb-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-thumb-photo .thumb-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: rgba(11, 19, 24, 0.86);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.portfolio-card:hover .portfolio-thumb-photo img {
+  transform: scale(1.04);
+}
+
+.catalog-features-list li {
+  display: block;
+  position: relative;
+  padding-left: 24px;
+}
+
+.catalog-features-list li i {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  margin-top: 0;
+}
+
+/* Catálogo Limpio: 1 CTA + 2 acciones secundarias en 1 fila + Banner Tropical Noir */
+.catalog-card-secondary-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.catalog-inline-btn {
+  appearance: none;
+  background: var(--c-fondo-crema);
+  color: #0B1318;
+  border: 1px solid var(--c-gris-200);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.catalog-inline-btn:hover {
+  border-color: #006B5E;
+  color: #006B5E;
+  background: #EDF7F5;
+}
+
+.catalog-dossier-banner,
+.calc-summary-panel {
+  background: linear-gradient(145deg, #0B1318 0%, #0F2B2A 55%, #006B5E 100%);
+  color: #FFFFFF;
+}
+
+.dossier-dev-link {
+  color: #D4A359;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.modal-backdrop {
+  background: rgba(11, 19, 24, 0.74);
+}
+
+/* Pestañas de Modo Cotizador vs Diagnóstico */
+.cotizador-section {
+  background: radial-gradient(circle at 10% 10%, rgba(0, 107, 94, 0.08) 0%, transparent 60%), #F7F5F0;
+}
+
+.quote-mode-tabs {
+  display: inline-flex;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--c-gris-200);
+  border-radius: 999px;
+  padding: 5px;
+  margin: 0 auto 28px;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-mode-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.quote-mode-btn.active {
+  background: #0B1318;
+  color: #FFFFFF;
+}
+
+.option-pill-wide {
+  grid-column: span 2;
+}
+
+.calc-extras-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pill-card-row {
+  flex-direction: row !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill-card-row h5 {
+  margin: 0;
+}
+
+.pill-extra-price {
+  font-weight: 700;
+  color: #006B5E;
+  white-space: nowrap;
+}
+
+.calc-total-kicker {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Proceso 4 Pasos Simétricos + FAQ Integrado */
+.process-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.faq-block {
+  margin-top: 44px;
+}
+
+.faq-subheading {
+  text-align: center;
+  font-size: 1.45rem;
+  margin-bottom: 22px;
+  color: #0B1318;
+}
+
+.contact-hours-box {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  border-radius: 10px;
+  border-left: 4px solid var(--c-oro-tropical);
+  margin-top: 18px;
+}
+
+.contact-hours-box strong {
+  display: block;
+  color: var(--c-oro-tropical);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.contact-hours-box span {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.contact-form-sub {
+  font-size: 0.88rem;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.footer-brand-badge {
+  display: inline-block;
+  background: #FFFFFF;
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.footer-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.footer-eco-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-top-link {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.wsp-close-btn {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  margin-left: auto;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Cero colisión móvil con barra cotizador y mejoras 390px */
+body.gb-calc-bar-open .whatsapp-fab {
+  bottom: 84px;
+}
+
+@media (max-width: 1024px) {
+  .process-grid-4,
+  .coverage-strip-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-hide-mobile {
+    display: none !important;
+  }
+  .topbar {
+    padding: 5px 0;
+  }
+  .topbar-content {
+    justify-content: space-between;
+  }
+  .services-grid-4,
+  .coverage-strip-3,
+  .process-grid-4,
+  .hero-metrics-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .option-pill-wide {
+    grid-column: auto;
+  }
+  .catalog-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .catalog-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .catalog-tab-btn {
+    flex-shrink: 0;
+  }
+  .calculator-card,
+  .contact-info-card,
+  .contact-form-card,
+  .catalog-dossier-banner {
+    padding: 22px 18px;
+  }
+  .gb-back-to-top {
+    display: none !important;
+  }
+  .wsp-widget-box {
+    width: calc(100vw - 32px);
+    max-width: 340px;
+    right: 16px;
+  }
+  .gb-ux-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 84px;
+  }
+}
+
+@media (max-width: 576px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .quote-mode-tabs {
+    width: 100%;
+    border-radius: 14px;
+  }
+  .quote-mode-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 10px;
+    font-size: 0.8rem;
+  }
+  .hero-metrics-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-metrics-3 .metric-number {
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .reveal-on-scroll {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

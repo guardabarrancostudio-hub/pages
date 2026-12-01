@@ -41,33 +41,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Navbar Scroll Behavior & Active Section Detection
+  // 2. Navbar Scroll-Spy sin Layout Thrashing (evita doble enlace activo en index.html)
   const navbar = document.getElementById('navbar');
+  let devNavTicking = false;
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    if (!devNavTicking) {
+      devNavTicking = true;
+      window.requestAnimationFrame(() => {
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 32);
+        devNavTicking = false;
+      });
     }
+  }, { passive: true });
 
-    const sections = document.querySelectorAll('section[id]');
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
-      const sectionId = current.getAttribute('id');
-      const navItem = document.querySelector(`.nav-menu a[href*="${sectionId}"]`);
-
-      if (navItem) {
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          navItem.classList.add('active');
-        } else {
-          navItem.classList.remove('active');
+  // 2.5 Hero Showcase 4 Pestañas (Campo Offline | Planta & Agro | Cloud & APIs | Consola CTO)
+  const heroTabs = Array.from(document.querySelectorAll('.hero-showcase-tab'));
+  const heroPanels = Array.from(document.querySelectorAll('.hero-showcase-panel'));
+  if (heroTabs.length && heroPanels.length) {
+    heroTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-hero-tab');
+        heroTabs.forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        heroPanels.forEach(p => {
+          const show = p.getAttribute('data-hero-panel') === target;
+          p.hidden = !show;
+          p.classList.toggle('active', show);
+        });
+        if (target === 'cli') {
+          const ti = document.getElementById('terminalInput');
+          if (ti) setTimeout(() => ti.focus(), 40);
         }
-      }
+      });
     });
-  });
+  }
 
   // 3. Terminal Emulator Interactivo
   const terminalOutput = document.getElementById('terminalOutput');
@@ -113,9 +123,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="terminal-line t-silver">Explora más en <a href="industrias.html" style="color:#38BDF8;text-decoration:underline;">industrias.html</a></div>
       `,
       roi: () => {
-        const roiEl = document.getElementById('como-ayuda');
-        if (roiEl) roiEl.scrollIntoView({ behavior: 'smooth' });
-        return `<div class="terminal-line t-success">[NAVIGATION] Abriendo Simulador de Impacto Operativo & ROI...</div>`;
+        const roiEl = document.getElementById('simulador-roi') || document.getElementById('como-ayuda');
+        if (roiEl) {
+          roiEl.scrollIntoView({ behavior: 'smooth' });
+          return `<div class="terminal-line t-success">[NAVIGATION] Abriendo Simulador de Impacto Operativo &amp; ROI...</div>`;
+        }
+        setTimeout(() => { window.location.href = 'impacto-roi.html#simulador-roi'; }, 350);
+        return `<div class="terminal-line t-success">[NAVIGATION] Redirigiendo a <a href="impacto-roi.html#simulador-roi" style="color:#38BDF8;text-decoration:underline;">impacto-roi.html#simulador-roi</a>...</div>`;
       },
       catalog: () => `
         <div class="terminal-line t-silver">[BLUEPRINTS CATALOG] Production-Ready Architectures:</div>
@@ -887,7 +901,7 @@ class OfflineDeltaSyncEngine {
         'Panel web administrativo para monitoreo de rutas, visitas y pedidos de los agentes en tiempo real.',
         'Pruebas exhaustivas en dispositivos de gama media y baja comúnmente utilizados en Nicaragua.'
       ],
-      garantia: 'Acompaamiento en el proceso de publicación en las tiendas oficiales y 6 meses de soporte técnico.',
+      garantia: 'Acompañamiento en el proceso de publicación en las tiendas oficiales y 6 meses de soporte técnico.',
       wspText: 'Hola Dev Studio, deseo cotizar el Blueprint de App Móvil Offline-First de Campo ($2,450 USD).'
     },
     'api-gateway': {
@@ -1225,14 +1239,21 @@ class OfflineDeltaSyncEngine {
 
     if (roiSavedHours) roiSavedHours.textContent = `${annualRecoveredHours.toLocaleString()} hrs`;
     if (roiPaybackMonths) roiPaybackMonths.textContent = `~${payback} meses`;
-    if (roiSavedUsd) roiSavedUsd.textContent = `$${annualSavedUsd.toLocaleString()} USD / año`;
-    if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~C$ ${annualSavedNio.toLocaleString()} NIO anuales`;
+    const currRoi = localStorage.getItem('devStudioCurrency') || 'USD';
+    if (currRoi === 'NIO') {
+      if (roiSavedUsd) roiSavedUsd.textContent = `C$ ${annualSavedNio.toLocaleString()} NIO / año`;
+      if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~$${annualSavedUsd.toLocaleString()} USD anuales`;
+    } else {
+      if (roiSavedUsd) roiSavedUsd.textContent = `$${annualSavedUsd.toLocaleString()} USD / año`;
+      if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~C$ ${annualSavedNio.toLocaleString()} NIO anuales`;
+    }
   }
 
   if (roiEmployees && roiHours && roiCostHour) {
     [roiEmployees, roiHours, roiCostHour].forEach(input => {
       input.addEventListener('input', updateRoiSimulator);
     });
+    window.addEventListener('devStudioCurrencyChange', updateRoiSimulator);
     updateRoiSimulator();
   }
 
@@ -1547,76 +1568,8 @@ class OfflineDeltaSyncEngine {
     });
   });
 
-  // Live Telemetry Pulse in Bento Cards
-  const bentoErpClock = document.getElementById('bentoErpClock');
-  const bentoSyncBadge = document.getElementById('bentoSyncBadge');
-  if (bentoErpClock || bentoSyncBadge) {
-    let packetSeq = 148;
-    setInterval(() => {
-      const latency = (10.4 + Math.random() * 3.8).toFixed(1);
-      if (bentoErpClock) bentoErpClock.textContent = `SYNC: ${latency}ms`;
-      packetSeq += Math.floor(Math.random() * 4) + 1;
-      if (bentoSyncBadge) bentoSyncBadge.textContent = `OUTBOX #${packetSeq}: 100% ACK`;
-    }, 2600);
-  }
-
-  // Spotlight Radial Glow + 3D Perspective Tilt (Linear / Vercel / Stripe style)
-  const spotlightCards = document.querySelectorAll(
-    '.bento-live-card, .service-card, .stack-item-card, .dev-catalog-card, .seal-card, .blueprint-card, .impact-pillar-card, .sw-type-card, .industry-mini-card'
-  );
-  spotlightCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-
-      // Subtle 3D tilt calculation
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = (((y - centerY) / centerY) * -3.5).toFixed(2);
-      const rotateY = (((x - centerX) / centerX) * 3.5).toFixed(2);
-      card.style.setProperty('--rx', `${rotateX}deg`);
-      card.style.setProperty('--ry', `${rotateY}deg`);
-      card.classList.add('tilt-card-active');
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.classList.remove('tilt-card-active');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-  });
-
-  // Scroll Reveal Observer for smooth architectural entrances
-  const revealElements = document.querySelectorAll(
-    '.bento-live-card, .service-card, .stack-item-card, .dev-catalog-card, .blueprint-card, .seal-card, .case-featured, .impact-pillar-card, .sw-type-card, .industry-mini-card, .industry-spotlight-card'
-  );
-  if ('IntersectionObserver' in window && revealElements.length > 0) {
-    revealElements.forEach((el, idx) => {
-      el.classList.add('reveal-on-scroll');
-      el.style.transitionDelay = `${(idx % 3) * 65}ms`;
-    });
-
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    revealElements.forEach(el => revealObserver.observe(el));
-  }
-
   // ==========================================================================
-  // 17. EXPERIENCIA DE USUARIO AVANZADA (COMMAND PALETTE CTRL+K, ASESOR GUIADO,
-  //     CONVERSOR DE MONEDA USD/NIO, VOLVER ARRIBA & NOTIFICACIONES TOAST)
+  // 17. EXPERIENCIA DE USUARIO AVANZADA (TOAST, COMMAND PALETTE CTRL+K & MONEDA)
   // ==========================================================================
 
   // 17.1 Toast Notification Engine
@@ -1638,29 +1591,7 @@ class OfflineDeltaSyncEngine {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.remove('show');
-    }, 3200);
-  }
-
-  // 17.2 Floating Back-to-Top Button
-  let backTopBtn = document.getElementById('uxBackTopBtn');
-  if (!backTopBtn) {
-    backTopBtn = document.createElement('button');
-    backTopBtn.id = 'uxBackTopBtn';
-    backTopBtn.type = 'button';
-    backTopBtn.className = 'ux-back-top-btn no-print';
-    backTopBtn.setAttribute('aria-label', 'Volver al inicio de la página');
-    backTopBtn.title = 'Volver arriba';
-    backTopBtn.innerHTML = '<i class="bi bi-arrow-up"></i>';
-    document.body.appendChild(backTopBtn);
-
-    backTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY || document.documentElement.scrollTop;
-      backTopBtn.classList.toggle('visible', y > 450);
-    }, { passive: true });
+    }, 3000);
   }
 
   // 17.3 Asesor Inteligente de Solución en 2 Pasos (#asesor-inteligente)
@@ -1848,10 +1779,10 @@ class OfflineDeltaSyncEngine {
       if (mainEl && subEl) {
         if (curr === 'NIO') {
           mainEl.innerHTML = `${info.nio} <span class="dev-price-period">NIO ${info.period}</span>`;
-          subEl.textContent = info.subUsd;
+          subEl.textContent = `${info.subUsd} • Hitos 40/30/30`;
         } else {
           mainEl.innerHTML = `${info.usd} <span class="dev-price-period">USD ${info.period}</span>`;
-          subEl.textContent = info.subNio;
+          subEl.textContent = `${info.subNio} • Hitos 40/30/30`;
         }
       }
     });
@@ -1921,7 +1852,9 @@ class OfflineDeltaSyncEngine {
     let estVisible = false;
     let specVisible = false;
     const syncMobileBar = () => {
-      mobileBar.classList.toggle('is-visible', estVisible && !specVisible);
+      const show = estVisible && !specVisible;
+      mobileBar.classList.toggle('is-visible', show);
+      document.body.classList.toggle('dev-calc-bar-open', show);
     };
 
     const estObserver = new IntersectionObserver(
@@ -2164,7 +2097,7 @@ class OfflineDeltaSyncEngine {
     }
   });
 
-  // 18. Sistema Ejecutivo de UX: Chapter Rail, Back-to-Top, Spotlight Cobalto y Scroll-Reveal
+  // 18. Único Back-to-Top (solo escritorio), Spotlight sutil sin 3D Tilt y Scroll-Reveal unificado
   const devBackTop = document.createElement('button');
   devBackTop.type = 'button';
   devBackTop.className = 'dev-back-to-top no-print';
@@ -2174,55 +2107,21 @@ class OfflineDeltaSyncEngine {
   document.body.appendChild(devBackTop);
   devBackTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  const devChapters = [
-    { id: 'inicio', label: '01 Inicio' },
-    { id: 'bento-interactivo', label: '02 Control Operativo' },
-    { id: 'tipos-software', label: '03 Sistemas' },
-    { id: 'industrias', label: '04 Industrias' },
-    { id: 'catalogo', label: '05 Blueprints' },
-    { id: 'stack', label: '06 Stack & Proceso' },
-    { id: 'estimador', label: '07 Calculadora' },
-    { id: 'contacto', label: '08 Contacto' },
-  ].filter(c => document.getElementById(c.id));
-
-  let devRailDots = [];
-  if (devChapters.length >= 4) {
-    const rail = document.createElement('nav');
-    rail.className = 'dev-chapter-rail no-print';
-    rail.id = 'devChapterRail';
-    rail.setAttribute('aria-label', 'Índice rápido de capítulos');
-    rail.innerHTML = devChapters
-      .map((c, i) => `<button type="button" class="dev-rail-dot ${i === 0 ? 'active' : ''}" data-jump="${c.id}" data-label="${c.label}" aria-label="${c.label}"></button>`)
-      .join('');
-    document.body.appendChild(rail);
-    devRailDots = Array.from(rail.querySelectorAll('.dev-rail-dot'));
-    devRailDots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        const target = document.getElementById(dot.dataset.jump);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  let devBackRaf = false;
+  window.addEventListener('scroll', () => {
+    if (!devBackRaf) {
+      devBackRaf = true;
+      window.requestAnimationFrame(() => {
+        devBackTop.classList.toggle('is-visible', window.scrollY > 460);
+        devBackRaf = false;
       });
-    });
-  }
-
-  const updateDevScrollUX = () => {
-    devBackTop.classList.toggle('is-visible', window.scrollY > 420);
-    if (devRailDots.length > 0) {
-      let activeId = devChapters[0].id;
-      const y = window.scrollY + 180;
-      devChapters.forEach(c => {
-        const el = document.getElementById(c.id);
-        if (el && el.offsetTop <= y) activeId = c.id;
-      });
-      devRailDots.forEach(d => d.classList.toggle('active', d.dataset.jump === activeId));
     }
-  };
-  window.addEventListener('scroll', updateDevScrollUX, { passive: true });
-  updateDevScrollUX();
+  }, { passive: true });
 
-  // Spotlight táctil cobalto en tarjetas (solo escritorio con puntero fino)
+  // Spotlight sutil en escritorio con puntero fino (sin 3D tilt mareante ni colisión en bento)
   if (window.matchMedia('(pointer: fine)').matches) {
     document
-      .querySelectorAll('.bento-live-card, .sw-type-card, .ind-card, .catalog-card, .stack-item-card, .blueprint-card, .dev-governance-strip')
+      .querySelectorAll('.sw-type-card, .dev-catalog-card, .blueprint-card, .dev-governance-strip')
       .forEach(card => {
         card.classList.add('dev-spotlight-card');
         card.addEventListener('mousemove', (e) => {
@@ -2233,14 +2132,14 @@ class OfflineDeltaSyncEngine {
       });
   }
 
-  // Scroll-Reveal escalonado
+  // Scroll-Reveal único y limpio
   const devRevealNodes = document.querySelectorAll(
-    '.section-header, .bento-live-card, .sw-type-card, .ind-card, .catalog-card, .stack-item-card, .blueprint-card, .dev-governance-strip, .faq-entry'
+    '.section-header, .bento-live-card, .sw-type-card, .dev-catalog-card, .industry-spotlight-card, .blueprint-card, .impact-pillar-card, .dev-governance-strip, .faq-entry'
   );
   if ('IntersectionObserver' in window && devRevealNodes.length > 0) {
     devRevealNodes.forEach((el, idx) => {
       el.classList.add('dev-reveal');
-      el.style.transitionDelay = `${(idx % 4) * 50}ms`;
+      el.style.transitionDelay = `${(idx % 3) * 45}ms`;
     });
     const devObs = new IntersectionObserver(
       (entries, observer) => {
@@ -2251,11 +2150,10 @@ class OfflineDeltaSyncEngine {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
     devRevealNodes.forEach(el => devObs.observe(el));
 
-    // Asegurar visibilidad total e imágenes cargadas antes de imprimir (Ctrl+P o botón PDF)
     window.addEventListener('beforeprint', () => {
       devRevealNodes.forEach(el => el.classList.add('is-visible'));
       document.querySelectorAll('img[loading="lazy"]').forEach(img => {
