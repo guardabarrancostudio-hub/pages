@@ -189,6 +189,9 @@ docker compose up -d --remove-orphans</pre>
     });
 
     updateThemeLabel();
+    if (typeof refreshOpenModalsOnLangChange === 'function') {
+      refreshOpenModalsOnLangChange();
+    }
     if (notify && dict.toast_lang) {
       showToast(dict.toast_lang);
     }
@@ -345,21 +348,49 @@ docker compose up -d --remove-orphans</pre>
   /* ========================================================================
      6.5 MODAL DETALLE DE HERRAMIENTAS / LENGUAJES / FRAMEWORKS
      ======================================================================== */
+  const TOOLS_META = window.PORTFOLIO_TOOLS_META || {};
   const toolModalBackdrop = document.getElementById('toolModalBackdrop');
+  const toolModalCounter = document.getElementById('toolModalCounter');
+  const toolModalFooterCount = document.getElementById('toolModalFooterCount');
   const toolModalLogo = document.getElementById('toolModalLogo');
   const toolModalCat = document.getElementById('toolModalCat');
   const toolModalTitle = document.getElementById('toolModalTitle');
+  const toolModalLayer = document.getElementById('toolModalLayer');
+  const toolModalCadence = document.getElementById('toolModalCadence');
   const toolModalRel = document.getElementById('toolModalRel');
   const toolModalDesc = document.getElementById('toolModalDesc');
+  const toolModalUses = document.getElementById('toolModalUses');
+  const toolModalRelatedSec = document.getElementById('toolModalRelatedSec');
+  const toolModalRelated = document.getElementById('toolModalRelated');
+  const toolModalCaseBox = document.getElementById('toolModalCaseBox');
+  const toolModalCaseTitle = document.getElementById('toolModalCaseTitle');
+  const toolModalCaseBtn = document.getElementById('toolModalCaseBtn');
   const btnCloseToolModal = document.getElementById('btnCloseToolModal');
   const btnPrevTool = document.getElementById('btnPrevTool');
   const btnNextTool = document.getElementById('btnNextTool');
-  let activeToolIdx = 0;
 
-  function openToolModal(idx) {
+  const toolIdToIdx = {};
+  toolCards.forEach((card, idx) => {
+    const id = card.getAttribute('data-tool-id');
+    if (id) toolIdToIdx[id] = idx;
+  });
+
+  let activeToolIdx = 0;
+  let activeToolCasePostId = null;
+
+  function openToolModal(idxOrId) {
+    const idx = typeof idxOrId === 'number'
+      ? idxOrId
+      : (toolIdToIdx[idxOrId] !== undefined ? toolIdToIdx[idxOrId] : -1);
     const card = toolCards[idx];
     if (!card || !toolModalBackdrop) return;
     activeToolIdx = idx;
+
+    const toolId = card.getAttribute('data-tool-id') || '';
+    const meta = TOOLS_META[toolId] || null;
+    const counterText = `${String(idx + 1).padStart(2, '0')} / ${String(toolCards.length).padStart(2, '0')}`;
+    if (toolModalCounter) toolModalCounter.textContent = counterText;
+    if (toolModalFooterCount) toolModalFooterCount.textContent = counterText;
 
     const logoBox = card.querySelector('.tool-logo-box');
     if (toolModalLogo && logoBox) {
@@ -372,8 +403,64 @@ docker compose up -d --remove-orphans</pre>
     if (toolModalRel) toolModalRel.textContent = t(card.getAttribute('data-tool-rel-key') || '');
     if (toolModalDesc) toolModalDesc.textContent = t(card.getAttribute('data-tool-desc-key') || '');
 
+    if (toolModalLayer) {
+      toolModalLayer.textContent = meta && meta.layerKey ? t(meta.layerKey) : t(card.getAttribute('data-tool-cat-key') || 'cat_lang');
+    }
+    if (toolModalCadence) {
+      toolModalCadence.textContent = meta && meta.cadenceKey ? t(meta.cadenceKey) : t('cadence_core');
+    }
+
+    if (toolModalUses) {
+      toolModalUses.innerHTML = '';
+      const usesList = (meta && meta.uses && (meta.uses[currentLang] || meta.uses.es)) || [];
+      usesList.forEach(itemText => {
+        const li = document.createElement('li');
+        const icon = document.createElement('i');
+        icon.className = 'bi bi-check-circle-fill';
+        icon.setAttribute('aria-hidden', 'true');
+        const span = document.createElement('span');
+        span.textContent = itemText;
+        li.appendChild(icon);
+        li.appendChild(span);
+        toolModalUses.appendChild(li);
+      });
+    }
+
+    if (toolModalRelated && toolModalRelatedSec) {
+      toolModalRelated.innerHTML = '';
+      const relatedIds = (meta && Array.isArray(meta.related)) ? meta.related.filter(id => toolIdToIdx[id] !== undefined) : [];
+      toolModalRelatedSec.style.display = relatedIds.length ? '' : 'none';
+      relatedIds.forEach(relId => {
+        const relCard = toolCards[toolIdToIdx[relId]];
+        const shortLabel = (relCard && relCard.querySelector('h3') && relCard.querySelector('h3').textContent)
+          || (relCard && relCard.getAttribute('data-tool-name'))
+          || relId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-related-btn';
+        btn.setAttribute('data-jump-tool', relId);
+        btn.innerHTML = `<span></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>`;
+        btn.querySelector('span').textContent = shortLabel;
+        btn.addEventListener('click', () => openToolModal(relId));
+        toolModalRelated.appendChild(btn);
+      });
+    }
+
+    activeToolCasePostId = null;
+    if (toolModalCaseBox) {
+      const matchedPost = meta && meta.postId ? BLOG_POSTS.find(p => p.id === meta.postId) : null;
+      if (matchedPost) {
+        activeToolCasePostId = matchedPost.id;
+        if (toolModalCaseTitle) toolModalCaseTitle.textContent = t(matchedPost.titleKey);
+        toolModalCaseBox.style.display = 'flex';
+      } else {
+        toolModalCaseBox.style.display = 'none';
+      }
+    }
+
     toolModalBackdrop.classList.add('open');
     toolModalBackdrop.setAttribute('aria-hidden', 'false');
+    toolModalBackdrop.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
 
@@ -382,6 +469,15 @@ docker compose up -d --remove-orphans</pre>
     toolModalBackdrop.classList.remove('open');
     toolModalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+  }
+
+  if (toolModalCaseBtn) {
+    toolModalCaseBtn.addEventListener('click', () => {
+      const targetPostId = activeToolCasePostId;
+      if (!targetPostId) return;
+      closeToolModal();
+      openPost(targetPostId);
+    });
   }
 
   toolCards.forEach((card, idx) => {
@@ -759,6 +855,12 @@ docker compose up -d --remove-orphans</pre>
         tag: 'Cert',
         action: () => openCertModal(c.id)
       })),
+      ...toolCards.map((card, idx) => ({
+        title: card.getAttribute('data-tool-name') || '',
+        sub: t(card.getAttribute('data-tool-rel-key') || ''),
+        tag: t(card.getAttribute('data-tool-cat-key') || 'cat_lang'),
+        action: () => openToolModal(idx)
+      })),
       ...BLOG_POSTS.map(p => ({
         title: t(p.titleKey),
         sub: `${t(p.catKey)} · ${p.readTime}`,
@@ -907,5 +1009,24 @@ docker compose up -d --remove-orphans</pre>
     revealNodes.forEach(el => el.classList.add('is-visible'));
   }
 
+  function refreshOpenModalsOnLangChange() {
+    if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) {
+      openToolModal(activeToolIdx);
+    }
+    if (certModalBackdrop && certModalBackdrop.classList.contains('open')) {
+      openCertModal(activeCertIdx);
+    }
+    if (readerBackdrop && readerBackdrop.classList.contains('open') && BLOG_POSTS[activePostIdx]) {
+      openPost(BLOG_POSTS[activePostIdx].id);
+    }
+  }
+
   applyLanguage(currentLang, false);
+
+  if (window.location.hash.startsWith('#tool=')) {
+    const targetTool = window.location.hash.replace('#tool=', '').trim();
+    if (targetTool && toolIdToIdx[targetTool] !== undefined) {
+      openToolModal(targetTool);
+    }
+  }
 });
