@@ -15,16 +15,28 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_NI">
   <meta property="og:title" content="Luis Enrique Albares Soriano — Desarrollo de Software y Análisis de Datos">
-  <meta property="og:description" content="Portafolio y blog técnico multilingüe: lenguajes, frameworks, herramientas cloud/BD, proyectos reales y ensayos de ingeniería.">
+  <meta property="og:description" content="Portafolio y cuaderno técnico multilingüe: proyectos de arquitectura, stack de 24 tecnologías, experiencia, 6 certificados verificables y ensayos de ingeniería.">
   <meta property="og:image" content="assets/luis-albares.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 
-  <!-- Google Fonts: Space Grotesk, Newsreader, Inter & JetBrains Mono -->
+  <!-- Prevención de destello blanco en modo oscuro (antes del CSS) -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var forced = params.get('theme');
+        var saved = forced || localStorage.getItem('luisBlogTheme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: 3 familias técnicas coherentes (Space Grotesk, Inter & JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Bootstrap Icons + Devicon Oficiales a Color -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -36,23 +48,34 @@
 <body>
 
   <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
-  <div class="scroll-progress-bar no-print" id="scrollProgressBar" aria-hidden="true"></div>
 
-  <!-- 1. Ultra-Slim Utility Bar con Selector de 6 Idiomas -->
-  <div class="utility-bar no-print">
-    <div class="container utility-inner">
-      <div class="utility-left">
-        <span class="brand-edition-tag">
-          <i class="bi bi-code-square" aria-hidden="true"></i>
-          <span>LUIS ALBARES // TI</span>
-        </span>
-        <span class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="util_status">Disponible para proyectos y consultoría &bull; El Viejo, Chinandega, NI</span>
-        </span>
-      </div>
-      <div class="utility-actions">
-        <!-- Selector Multilingüe: ES · EN · FR · DE · RU · ZH -->
+  <!-- 1. CABECERA ÚNICA STICKY (64px · Cero duplicación · 6 idiomas + Tema + Ctrl+K + CV) -->
+  <header class="navbar no-print" id="navbar">
+    <div class="container nav-inner">
+      <a href="#perfil" class="nav-brand">
+        <img src="logo.svg" alt="Monograma LA" class="nav-logo">
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">Luis Albares</span>
+          <span class="nav-brand-sub" data-i18n="nav_sub">Software &amp; Datos</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
+          <li><a href="#herramientas" class="nav-link" data-i18n="nav_tools">Herramientas</a></li>
+          <li><a href="#experiencia" class="nav-link" data-i18n="nav_experience">Experiencia</a></li>
+          <li><a href="#blog" class="nav-link" data-i18n="nav_blog">Blog</a></li>
+          <li><a href="#contacto" class="nav-link" data-i18n="nav_contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-utils">
+        <button type="button" class="nav-icon-btn nav-search-btn" id="btnOpenCmd" aria-label="Buscar en el portafolio (Ctrl+K)" title="Buscar (Ctrl+K)">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <kbd class="nav-kbd">Ctrl+K</kbd>
+        </button>
+
         <label class="lang-select-wrap" for="langSelector" title="Cambiar idioma / Switch language">
           <i class="bi bi-translate" aria-hidden="true"></i>
           <select id="langSelector" class="lang-select" aria-label="Seleccionar idioma">
@@ -65,170 +88,100 @@
           </select>
         </label>
 
-        <button type="button" class="util-btn" id="btnToggleTheme" aria-label="Alternar modo claro y oscuro">
-          <i class="bi bi-circle-half" aria-hidden="true"></i>
-          <span id="themeToggleLabel" data-i18n="util_dark">Modo Oscuro</span>
+        <button type="button" class="nav-icon-btn" id="btnToggleTheme" aria-label="Alternar modo claro y oscuro" title="Modo Oscuro">
+          <i class="bi bi-moon-stars-fill" id="themeToggleIcon" aria-hidden="true"></i>
         </button>
-        <button type="button" class="util-btn" id="btnDownloadVcfTop">
-          <i class="bi bi-person-vcard" aria-hidden="true"></i>
-          <span>.VCF</span>
-        </button>
-        <a href="cv.html" class="util-btn">
-          <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+
+        <a href="cv.html" class="btn btn-petrol btn-sm nav-cta-btn">
+          <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
           <span data-i18n="util_cv">CV PDF</span>
         </a>
-        <button type="button" class="util-btn" id="btnOpenCmd" aria-label="Abrir buscador rápido">
-          <i class="bi bi-search" aria-hidden="true"></i>
-          <span data-i18n="util_search">Buscar</span>
-          <kbd>Ctrl+K</kbd>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú de navegación">
+          <i class="bi bi-list" aria-hidden="true"></i>
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- 2. Single-Hierarchy Sticky Primary Navbar (6 enlaces exactos) -->
-  <header class="navbar no-print" id="navbar">
-    <div class="container nav-inner">
-      <a href="#perfil" class="nav-brand">
-        <img src="logo.svg" alt="Monograma LA" class="nav-logo">
-        <div class="nav-brand-text">
-          <span class="nav-brand-name">Luis Albares</span>
-          <span class="nav-brand-sub" data-i18n="nav_sub">Software &amp; Datos</span>
-        </div>
-      </a>
-
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#perfil" class="nav-link active" data-i18n="nav_profile">Perfil</a></li>
-        <li><a href="#blog" class="nav-link" data-i18n="nav_blog">Blog</a></li>
-        <li><a href="#herramientas" class="nav-link" data-i18n="nav_tools">Herramientas</a></li>
-        <li><a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
-        <li><a href="#experiencia" class="nav-link" data-i18n="nav_experience">Experiencia</a></li>
-        <li><a href="#contacto" class="nav-link" data-i18n="nav_contact">Contacto</a></li>
-      </ul>
-
-      <div class="nav-cta-wrap">
-        <a href="tel:+50577821952" class="btn btn-petrol btn-sm">
-          <i class="bi bi-telephone-fill" aria-hidden="true"></i>
-          <span>+505 7782-1952</span>
-        </a>
-      </div>
-
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú de navegación">
-        <i class="bi bi-list" aria-hidden="true"></i>
-      </button>
     </div>
   </header>
 
   <main id="mainContent">
 
-    <!-- 3. HERO EDITORIAL (BLANCO · NEGRO · AZUL PETRÓLEO + FOTO A COLOR + ROLES) -->
+    <!-- 2. HERO EJECUTIVO (100% ABOVE-THE-FOLD · BLANCO, NEGRO Y AZUL PETRÓLEO) -->
     <section class="hero" id="perfil">
       <div class="container hero-grid">
-        <div class="reveal is-visible">
+        <div class="hero-copy">
           <div class="eyebrow">
-            <i class="bi bi-terminal-fill" aria-hidden="true"></i>
-            <span data-i18n="hero_eyebrow">Portafolio &amp; Blog Técnico Personal</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">Disponible para proyectos y consultoría &middot; Nicaragua</span>
           </div>
 
           <h1 class="hero-title">
             Luis Enrique <span class="accent-petrol">Albares Soriano</span>
           </h1>
-          <p class="hero-subtitle" data-i18n="hero_subtitle">Desarrollo de Software Full Stack y Análisis Estratégico de Datos</p>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Ingeniero Full Stack (Móvil &amp; Web) &middot; Arquitectura de Datos y DevOps</p>
 
           <p class="hero-lead" data-i18n-html="hero_lead">
-            Soy Ingeniero en Sistemas formado en la <strong>UNAN-León</strong>, con un año de experiencia diseñando ecosistemas digitales escalables para móvil (<strong>Kotlin, Flutter</strong>) y web (<strong>C#, .NET, Java, JavaScript, PHP</strong>). Parto de una convicción clara: <strong>los datos son el activo estratégico más valioso de cualquier organización</strong>. Construyo arquitecturas para capturar, estructurar y analizar información clave, integrando flujos asistidos por <strong>Inteligencia Artificial</strong>, <strong>DevOps</strong> y bases de datos relacionales listas para evolucionar.
+            Ingeniero en Sistemas (<strong>UNAN-León</strong>) con 1 año de experiencia desarrollando aplicaciones móviles (<strong>Kotlin, Flutter</strong>), APIs web (<strong>C#, .NET</strong>) y bases de datos relacionales (<strong>SQL Server, PostgreSQL, SQLite</strong>). Integro <strong>Docker/Linux</strong> y flujos asistidos por <strong>IA</strong> para entregar software confiable.
           </p>
 
-          <!-- Insignias de Roles Personalizados -->
-          <div class="role-badges-row" aria-label="Roles y especialidades clave">
-            <span class="role-pill role-mobile"><i class="bi bi-phone-fill"></i> <span data-i18n="role_mobile">Móvil Nativo &amp; Flutter</span></span>
-            <span class="role-pill role-backend"><i class="bi bi-layers-fill"></i> <span data-i18n="role_backend">Backend .NET, Java &amp; PHP</span></span>
-            <span class="role-pill role-data"><i class="bi bi-database-fill-gear"></i> <span data-i18n="role_data">Arquitectura de Datos &amp; IA</span></span>
-            <span class="role-pill role-devops"><i class="bi bi-box-seam-fill"></i> <span data-i18n="role_devops">DevOps · Docker, Render &amp; Neon</span></span>
-            <span class="role-pill role-product"><i class="bi bi-kanban-fill"></i> <span data-i18n="role_product">Product Owner · Scrum &amp; UX</span></span>
-          </div>
-
-          <div class="hero-meta-row">
-            <span class="hero-meta-item"><i class="bi bi-geo-alt-fill"></i> El Viejo, Chinandega, Nicaragua</span>
-            <span class="hero-meta-item"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="meta_edu">Ingeniería en Sistemas · UNAN-León</span></span>
-            <span class="hero-meta-item"><i class="bi bi-translate"></i> <span data-i18n="meta_lang">Inglés Competente (A1–B2)</span></span>
-          </div>
+          <p class="hero-spec-line" data-i18n="hero_spec_line">
+            Móvil (Kotlin &middot; Flutter) &nbsp;&middot;&nbsp; Backend (C# &middot; .NET &middot; Java &middot; PHP) &nbsp;&middot;&nbsp; Datos, Cloud &amp; DevOps
+          </p>
 
           <div class="hero-actions">
-            <a href="#herramientas" class="btn btn-primary">
-              <i class="bi bi-cpu-fill" aria-hidden="true"></i>
-              <span data-i18n="cta_tools">Ver Herramientas y Stack</span>
+            <a href="#proyectos" class="btn btn-primary">
+              <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+              <span data-i18n="cta_projects">Ver Proyectos</span>
             </a>
-            <a href="#blog" class="btn btn-outline">
-              <i class="bi bi-journal-richtext" aria-hidden="true"></i>
-              <span data-i18n="cta_blog">Explorar Blog Técnico</span>
-            </a>
-            <a href="cv.html" class="btn btn-ghost">
+            <a href="cv.html" class="btn btn-outline">
               <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
               <span data-i18n="cta_cv">Hoja de Vida PDF</span>
             </a>
-          </div>
-
-          <div class="hero-quick-links">
-            <button type="button" id="btnHeroSaveVcf">
-              <i class="bi bi-person-plus-fill"></i> <span data-i18n="cta_vcf">Guardar contacto (.vcf)</span>
-            </button>
-            <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener">
-              <i class="bi bi-github"></i> github.com/luisenrriquealvaressori-cmyk
-            </a>
-            <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener">
-              <i class="bi bi-linkedin" style="color:#0A66C2;"></i> LinkedIn
+            <a href="#contacto" class="btn btn-ghost">
+              <span data-i18n="cta_contact">Conversemos</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
 
-        <!-- Tarjeta Editorial de Retrato -->
-        <aside class="portrait-card reveal is-visible">
-          <div class="portrait-frame" id="portraitFrame">
+        <!-- Tarjeta Editorial Limpia de Retrato (Sin overlays distractores ni datos repetidos) -->
+        <aside class="portrait-card">
+          <div class="portrait-frame">
             <img src="assets/luis-albares.jpg" alt="Retrato profesional de Luis Enrique Albares Soriano" loading="eager">
-            <span class="portrait-tag" data-i18n="portrait_tag">INGENIERÍA // 2026</span>
-            <button type="button" class="portrait-tone-btn no-print" id="btnTogglePhotoTone" aria-label="Alternar retrato color o blanco y negro">
-              <i class="bi bi-contrast"></i>
-              <span id="photoToneLabel">B&amp;N</span>
-            </button>
           </div>
           <div class="portrait-body">
             <div class="portrait-caption-head">
               <strong>Ing. Luis E. Albares Soriano</strong>
-              <span>CHINANDEGA · NI</span>
+              <span>CHINANDEGA &middot; NI</span>
             </div>
 
             <div class="portrait-facts">
-              <div class="portrait-fact-item">
-                <span data-i18n="fact_role_lbl">Rol Principal</span>
-                <strong data-i18n="fact_role_val">Full Stack &amp; Datos</strong>
-              </div>
               <div class="portrait-fact-item">
                 <span data-i18n="fact_edu_lbl">Alma Máter</span>
                 <strong data-i18n="fact_edu_val">UNAN-León</strong>
               </div>
               <div class="portrait-fact-item">
-                <span data-i18n="fact_ach_lbl">Logros 2026</span>
-                <strong data-i18n="fact_ach_val">Hackathon &amp; Rally</strong>
+                <span data-i18n="fact_cert_lbl">Credenciales</span>
+                <strong data-i18n="fact_cert_val">6 Certificados</strong>
               </div>
               <div class="portrait-fact-item">
-                <span data-i18n="fact_cert_lbl">Credenciales</span>
-                <strong data-i18n="fact_cert_val">5 Certificaciones</strong>
+                <span data-i18n="fact_lang_lbl">Idioma</span>
+                <strong data-i18n="fact_lang_val">Inglés B2</strong>
               </div>
             </div>
 
             <div class="portrait-socials">
-              <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener" class="social-square social-li" title="LinkedIn">
-                <i class="bi bi-linkedin"></i><span>In</span>
+              <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener" class="social-square" title="LinkedIn">
+                <i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
               </a>
-              <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener" class="social-square social-gh" title="GitHub">
-                <i class="bi bi-github"></i><span>Git</span>
+              <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener" class="social-square" title="GitHub">
+                <i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span>
               </a>
-              <a href="mailto:luisenrriquealvaressori@gmail.com" class="social-square social-mail" title="Enviar correo">
-                <i class="bi bi-envelope-fill"></i><span>Mail</span>
+              <a href="mailto:luisenrriquealvaressori@gmail.com" class="social-square" title="Enviar correo">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i><span>Email</span>
               </a>
-              <a href="https://wa.me/50577821952?text=Hola%20Luis%20Enrique%2C%20vi%20tu%20blog%20y%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener" class="social-square social-wa" title="WhatsApp +505 7782-1952">
-                <i class="bi bi-whatsapp"></i><span>WA</span>
+              <a href="https://wa.me/50577821952?text=Hola%20Luis%20Enrique%2C%20vi%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener" class="social-square" title="WhatsApp +505 7782-1952">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i><span>WA</span>
               </a>
             </div>
           </div>
@@ -236,370 +189,312 @@
       </div>
     </section>
 
-    <!-- 4. BLOG TÉCNICO & NOTAS DE INGENIERÍA -->
-    <section class="section section-alt" id="blog">
+    <!-- 3. SECCIÓN 01: PROYECTOS & CASOS DE ARQUITECTURA (PRUEBA INMEDIATA) -->
+    <section class="section section-alt" id="proyectos">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-index" data-i18n="blog_index">01 // BLOG PROFESIONAL &amp; NOTAS DE ARQUITECTURA</span>
-            <h2 class="section-title" data-i18n="blog_title">Cuaderno de Ingeniería y Datos</h2>
-            <p class="section-desc" data-i18n="blog_desc">
-              Ensayos breves y guías prácticas nacidas del código en producción: diseño móvil offline-first, bases de datos relacionales, analítica predictiva asistida por IA, contenedores Docker en Linux y liderazgo ágil con foco en UX.
+            <span class="section-index" data-i18n="proj_index">01 // PROYECTOS &amp; CASOS DE ARQUITECTURA</span>
+            <h2 class="section-title" data-i18n="proj_title">Sistemas Diseñados para Integridad y Continuidad Operativa</h2>
+            <p class="section-desc" data-i18n="proj_desc">
+              Soluciones construidas de extremo a extremo combinando experiencia móvil, servicios backend robustos y arquitectura de datos confiable.
             </p>
           </div>
         </div>
 
-        <div class="blog-controls no-print">
-          <div class="filter-pills" id="blogFilterPills" role="tablist" aria-label="Filtrar artículos por tema">
-            <button type="button" class="filter-pill active" data-blog-cat="all" data-i18n="blog_filter_all">Todos (5)</button>
-            <button type="button" class="filter-pill" data-blog-cat="movil" data-i18n="blog_filter_movil">Arquitectura Móvil</button>
-            <button type="button" class="filter-pill" data-blog-cat="datos" data-i18n="blog_filter_datos">Datos &amp; IA</button>
-            <button type="button" class="filter-pill" data-blog-cat="devops" data-i18n="blog_filter_devops">DevOps &amp; .NET</button>
-            <button type="button" class="filter-pill" data-blog-cat="producto" data-i18n="blog_filter_producto">Producto &amp; UX</button>
-          </div>
-
-          <div class="blog-search-wrap">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <input type="search" id="blogSearchInput" class="blog-search-input" data-i18n-placeholder="blog_search_ph" placeholder="Buscar artículo: SQLite, .NET, IA..." aria-label="Buscar artículos del blog">
-          </div>
-        </div>
-
-        <!-- Artículo Principal Destacado -->
-        <article class="blog-featured reveal" data-post-id="offline-first-sqlite" data-blog-cat="movil" tabindex="0" role="button">
-          <div>
-            <span class="blog-kicker-invert"><i class="bi bi-star-fill" style="color:#38BDF8;"></i> <span data-i18n="blog_featured_kicker">Artículo Destacado &bull; Arquitectura Móvil &bull; 6 min lectura</span></span>
-            <h3 data-i18n="post1_title">Arquitectura Móvil Offline-First con Kotlin, Flutter y SQLite: Cero Pérdida de Datos en Campo</h3>
-            <p data-i18n="post1_desc">
-              Guía práctica para diseñar ecosistemas móviles capaces de operar sin señal mediante persistencia local SQLite y sincronización automática e idempotente contra servicios .NET, SQL Server y PostgreSQL.
-            </p>
-            <div class="chip-row" style="margin-bottom: 20px;">
-              <span class="tech-chip tech-chip-dark"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
-              <span class="tech-chip tech-chip-dark"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-              <span class="tech-chip tech-chip-dark"><i class="devicon-sqlite-plain colored"></i> SQLite</span>
-              <span class="tech-chip tech-chip-dark"><i class="devicon-dotnetcore-plain colored"></i> .NET</span>
-              <span class="tech-chip tech-chip-dark"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
-            </div>
-            <span class="btn btn-invert btn-sm">
-              <span data-i18n="blog_featured_btn">Leer ensayo completo</span>
-              <i class="bi bi-arrow-right"></i>
-            </span>
-          </div>
-
-          <div class="blog-featured-aside">
+        <div class="projects-grid">
+          <article class="project-card reveal">
             <div>
-              <span data-i18n="blog_featured_outline" style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#7DD3FC;display:block;margin-bottom:12px;">
-                Estructura del ensayo
-              </span>
-              <ul class="featured-outline-list">
-                <li><span>01</span> <em style="font-style:normal;" data-i18n="blog_featured_o1">Persistencia local primero (SQLite) como fuente confiable en zonas sin red.</em></li>
-                <li><span>02</span> <em style="font-style:normal;" data-i18n="blog_featured_o2">Colas de sincronización idempotente para reconexión intermitente sin duplicados.</em></li>
-                <li><span>03</span> <em style="font-style:normal;" data-i18n="blog_featured_o3">Consolidación transaccional en ASP.NET Core, SQL Server y PostgreSQL.</em></li>
-              </ul>
-            </div>
-            <span data-i18n="blog_featured_author" style="font-family:var(--font-mono);font-size:0.72rem;color:#94A3B8;">
-              Escrito por Luis Albares &bull; Edición 2026
-            </span>
-          </div>
-        </article>
-
-        <!-- Grid de 4 Artículos Técnicos -->
-        <div class="blog-grid" id="blogGrid">
-          <article class="blog-card reveal" data-post-id="analitica-predictiva-ia" data-blog-cat="datos" tabindex="0" role="button">
-            <div>
-              <div class="blog-card-meta">
-                <span class="blog-cat-tag" data-i18n="post2_cat">Datos &amp; IA</span>
-                <span data-i18n="post2_meta">5 min lectura &bull; 2026</span>
+              <div class="project-top">
+                <span class="project-num">CASO // 01</span>
+                <span class="project-icon"><i class="bi bi-activity" aria-hidden="true"></i></span>
               </div>
-              <h3 data-i18n="post2_title">De Registros Operativos a Alertas Tempranas: Analítica Predictiva con IA</h3>
-              <p data-i18n="post2_desc">
-                Cómo transformar históricos de SQL Server y PostgreSQL en tableros de supervisión en tiempo real capaces de detectar desviaciones y habilitar mantenimiento proactivo.
+              <h3 data-i18n="proj1_title">Dashboard Interno con Analítica Predictiva (IA)</h3>
+              <p data-i18n="proj1_desc">
+                Plataforma centralizada para supervisar el estado operativo de los sistemas en tiempo real. Integra una capa analítica predictiva que convierte registros históricos en alertas tempranas orientadas al mantenimiento proactivo.
+              </p>
+              <p class="project-impact">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                <span data-i18n="proj1_impact">Alertas tempranas sobre históricos SQL para mantenimiento proactivo.</span>
               </p>
             </div>
-            <div class="blog-card-foot">
-              <div class="chip-row">
-                <span class="tech-chip"><i class="devicon-microsoftsqlserver-plain colored"></i> SQL Server</span>
-                <span class="tech-chip"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
-                <span class="tech-chip"><i class="bi bi-stars ic-ai"></i> IA</span>
+            <div>
+              <div class="chip-row chip-row-spaced">
+                <span class="tech-chip">SQL Server</span>
+                <span class="tech-chip">PostgreSQL</span>
+                <span class="tech-chip">.NET &amp; IA</span>
               </div>
-              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right"></i></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-post="analitica-predictiva-ia">
+                <span data-i18n="proj_read_case">Leer arquitectura del caso</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </button>
             </div>
           </article>
 
-          <article class="blog-card reveal" data-post-id="inventario-flutter-dotnet" data-blog-cat="devops" tabindex="0" role="button">
+          <article class="project-card reveal">
             <div>
-              <div class="blog-card-meta">
-                <span class="blog-cat-tag" data-i18n="post3_cat">DevOps &amp; .NET</span>
-                <span data-i18n="post3_meta">5 min lectura &bull; 2026</span>
+              <div class="project-top">
+                <span class="project-num">CASO // 02</span>
+                <span class="project-icon"><i class="bi bi-box-seam-fill" aria-hidden="true"></i></span>
               </div>
-              <h3 data-i18n="post3_title">Inventario Multialmacén en Tiempo Real: Flutter + ASP.NET Core REST APIs</h3>
-              <p data-i18n="post3_desc">
-                Diseño de contratos RESTful, trazabilidad por movimiento y control de concurrencia para sincronizar existencias entre aplicaciones móviles y paneles web sin inconsistencias.
+              <h3 data-i18n="proj2_title">Gestor de Inventario Multiplataforma</h3>
+              <p data-i18n="proj2_desc">
+                Aplicación móvil en Flutter conectada con una plataforma web mediante APIs RESTful. Sincroniza existencias multialmacén en tiempo real y resguarda la trazabilidad e integridad de cada movimiento operativo.
+              </p>
+              <p class="project-impact">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                <span data-i18n="proj2_impact">Trazabilidad transaccional por movimiento en múltiples almacenes.</span>
               </p>
             </div>
-            <div class="blog-card-foot">
-              <div class="chip-row">
-                <span class="tech-chip"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-                <span class="tech-chip"><i class="devicon-csharp-plain colored"></i> C#</span>
-                <span class="tech-chip"><i class="devicon-dotnetcore-plain colored"></i> ASP.NET Core</span>
+            <div>
+              <div class="chip-row chip-row-spaced">
+                <span class="tech-chip">Flutter</span>
+                <span class="tech-chip">C# / .NET</span>
+                <span class="tech-chip">REST APIs</span>
               </div>
-              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right"></i></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-post="inventario-flutter-dotnet">
+                <span data-i18n="proj_read_case">Leer arquitectura del caso</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </button>
             </div>
           </article>
 
-          <article class="blog-card reveal" data-post-id="devops-docker-linux-ia" data-blog-cat="devops" tabindex="0" role="button">
+          <article class="project-card reveal">
             <div>
-              <div class="blog-card-meta">
-                <span class="blog-cat-tag" data-i18n="post4_cat">DevOps &amp; .NET</span>
-                <span data-i18n="post4_meta">4 min lectura &bull; 2026</span>
+              <div class="project-top">
+                <span class="project-num">CASO // 03</span>
+                <span class="project-icon"><i class="bi bi-wifi-off" aria-hidden="true"></i></span>
               </div>
-              <h3 data-i18n="post4_title">Flujos Asistidos por IA + Docker en Linux: Entregas Rápidas sin Perder Rigor</h3>
-              <p data-i18n="post4_desc">
-                Cómo integrar desarrollo asistido por IA, control de versiones en Git y despliegue continuo con contenedores Docker en servidores Linux para evolucionar software con estabilidad.
+              <h3 data-i18n="proj3_title">Arquitectura Móvil Offline-First de Captura de Datos</h3>
+              <p data-i18n="proj3_desc">
+                Ecosistema preparado para entornos de baja conectividad con Kotlin y Flutter sobre persistencia local (SQLite), sincronizado automáticamente con servicios en la nube (.NET, SQL Server y PostgreSQL) para asegurar cero pérdida de datos en campo.
+              </p>
+              <p class="project-impact">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                <span data-i18n="proj3_impact">Cero pérdida de registros en campo sin cobertura celular.</span>
               </p>
             </div>
-            <div class="blog-card-foot">
-              <div class="chip-row">
-                <span class="tech-chip"><i class="devicon-docker-plain colored"></i> Docker</span>
-                <span class="tech-chip"><i class="devicon-linux-plain colored"></i> Linux</span>
-                <span class="tech-chip"><i class="devicon-git-plain colored"></i> Git</span>
-              </div>
-              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right"></i></span>
-            </div>
-          </article>
-
-          <article class="blog-card reveal" data-post-id="scrum-product-ux" data-blog-cat="producto" tabindex="0" role="button">
             <div>
-              <div class="blog-card-meta">
-                <span class="blog-cat-tag" data-i18n="post5_cat">Producto &amp; UX</span>
-                <span data-i18n="post5_meta">4 min lectura &bull; 2026</span>
+              <div class="chip-row chip-row-spaced">
+                <span class="tech-chip">Kotlin &amp; Flutter</span>
+                <span class="tech-chip">SQLite</span>
+                <span class="tech-chip">.NET Cloud</span>
               </div>
-              <h3 data-i18n="post5_title">Scrum, Project Ownership y Diseño UX: Del Requerimiento al Impacto Medible</h3>
-              <p data-i18n="post5_desc">
-                Por qué unir visión de negocio, atención consultiva y diseño centrado en el usuario garantiza que cada iteración de software resuelva un problema real y se adopte en operación.
-              </p>
-            </div>
-            <div class="blog-card-foot">
-              <div class="chip-row">
-                <span class="tech-chip"><i class="bi bi-arrow-repeat ic-scrum"></i> Scrum</span>
-                <span class="tech-chip"><i class="bi bi-bullseye ic-po"></i> Product Owner</span>
-                <span class="tech-chip"><i class="bi bi-bezier2 ic-ux"></i> UX</span>
-              </div>
-              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right"></i></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-post="offline-first-sqlite">
+                <span data-i18n="proj_read_case">Leer arquitectura del caso</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </button>
             </div>
           </article>
-        </div>
-
-        <div class="blog-empty no-print" id="blogEmptyState">
-          <p style="font-weight:600;margin-bottom:10px;" data-i18n="blog_empty">No se encontraron artículos con ese filtro o término.</p>
-          <button type="button" class="btn btn-outline btn-sm" id="btnResetBlog" data-i18n="blog_reset">Mostrar los 5 artículos</button>
         </div>
       </div>
     </section>
 
-    <!-- 5. NUEVO APARTADO COMPLETO: HERRAMIENTAS, LENGUAJES Y FRAMEWORKS -->
+    <!-- 4. SECCIÓN 02: STACK & HERRAMIENTAS (DIVULGACIÓN PROGRESIVA: 8 CORE → 24 TOTALES) -->
     <section class="section" id="herramientas">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-index" data-i18n="tools_index">02 // HERRAMIENTAS, LENGUAJES &amp; FRAMEWORKS</span>
-            <h2 class="section-title" data-i18n="tools_title">Ecosistema Técnico Completo con Descripciones</h2>
+            <span class="section-index" data-i18n="tools_index">02 // STACK &amp; HERRAMIENTAS</span>
+            <h2 class="section-title" data-i18n="tools_title">Stack Tecnológico y Herramientas</h2>
             <p class="section-desc" data-i18n="tools_desc">
-              Lenguajes de programación, frameworks vinculados y herramientas profesionales que utilizo a diario para diseñar, programar, administrar bases de datos, mapear datos geoespaciales y desplegar en la nube.
+              Selecciona cualquier lenguaje, framework o herramienta para consultar su ficha técnica, casos de uso reales e integraciones.
             </p>
           </div>
         </div>
 
-        <div class="blog-controls no-print">
-          <div class="filter-pills" id="toolsFilterPills" role="tablist" aria-label="Filtrar herramientas, lenguajes y frameworks">
-            <button type="button" class="filter-pill active" data-tool-cat="all" data-i18n="tab_all">Todo el Stack</button>
-            <button type="button" class="filter-pill" data-tool-cat="lenguaje" data-i18n="tab_langs">Lenguajes (7)</button>
-            <button type="button" class="filter-pill" data-tool-cat="framework" data-i18n="tab_frameworks">Frameworks (4)</button>
-            <button type="button" class="filter-pill" data-tool-cat="ide-devops" data-i18n="tab_ides">IDEs &amp; DevOps (6)</button>
-            <button type="button" class="filter-pill" data-tool-cat="db-cloud" data-i18n="tab_dbcloud">Bases de Datos, Cloud &amp; GIS (7)</button>
+        <div class="filter-bar no-print">
+          <div class="filter-pills" id="toolsFilterPills" role="group" aria-label="Filtrar herramientas, lenguajes y frameworks">
+            <button type="button" class="filter-pill active" data-tool-cat="core" aria-pressed="true" data-i18n="tab_core">Stack Principal (8)</button>
+            <button type="button" class="filter-pill" data-tool-cat="lenguaje" aria-pressed="false" data-i18n="tab_langs">Lenguajes (7)</button>
+            <button type="button" class="filter-pill" data-tool-cat="framework" aria-pressed="false" data-i18n="tab_frameworks">Frameworks (4)</button>
+            <button type="button" class="filter-pill" data-tool-cat="ide-devops" aria-pressed="false" data-i18n="tab_ides">IDEs &amp; DevOps (6)</button>
+            <button type="button" class="filter-pill" data-tool-cat="db-cloud" aria-pressed="false" data-i18n="tab_dbcloud">Bases de Datos, Cloud &amp; GIS (7)</button>
+            <button type="button" class="filter-pill" data-tool-cat="all" aria-pressed="false" data-i18n="tab_all">Todos (24)</button>
           </div>
-
-          <div class="blog-search-wrap">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <input type="search" id="toolsSearchInput" class="blog-search-input" data-i18n-placeholder="tools_search_ph" placeholder="Filtrar: C#, pgAdmin, Docker, Render, QGIS..." aria-label="Buscar herramienta o lenguaje">
-          </div>
-        </div>
-
-        <div class="tools-hint-bar no-print">
-          <i class="bi bi-hand-index-thumb-fill" aria-hidden="true"></i>
-          <span data-i18n="tools_click_hint">Haz clic en cualquier lenguaje, framework o herramienta para abrir su ficha técnica con descripción completa.</span>
         </div>
 
         <div class="tools-showcase-grid" id="toolsGrid">
 
           <!-- ========== LENGUAJES DE PROGRAMACIÓN (7) ========== -->
-          <button type="button" class="tool-card reveal" data-tool-id="csharp" data-tool-cat="lenguaje" data-tool-name="C#" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_csharp_rel" data-tool-desc-key="lang_csharp_desc" data-tool-tags="c# csharp dotnet asp.net core backend lenguaje">
+          <button type="button" class="tool-card" data-tool-id="csharp" data-tool-core="true" data-tool-cat="lenguaje" data-tool-name="C#" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_csharp_rel" data-tool-desc-key="lang_csharp_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-csharp-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>C#</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box"><i class="devicon-csharp-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">C#</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="java" data-tool-cat="lenguaje" data-tool-name="Java" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_java_rel" data-tool-desc-key="lang_java_desc" data-tool-tags="java jvm poo backend android lenguaje">
+          <button type="button" class="tool-card" data-tool-id="java" data-tool-cat="lenguaje" data-tool-name="Java" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_java_rel" data-tool-desc-key="lang_java_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-java-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Java</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box"><i class="devicon-java-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Java</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="javascript" data-tool-cat="lenguaje" data-tool-name="JavaScript" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_js_rel" data-tool-desc-key="lang_js_desc" data-tool-tags="javascript js web frontend dom rest api bootstrap lenguaje">
+          <button type="button" class="tool-card" data-tool-id="javascript" data-tool-cat="lenguaje" data-tool-name="JavaScript" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_js_rel" data-tool-desc-key="lang_js_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-javascript-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>JavaScript</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box"><i class="devicon-javascript-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">JavaScript</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="kotlin" data-tool-cat="lenguaje" data-tool-name="Kotlin" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_kotlin_rel" data-tool-desc-key="lang_kotlin_desc" data-tool-tags="kotlin android nativo movil offline sqlite jetpack lenguaje">
+          <button type="button" class="tool-card" data-tool-id="kotlin" data-tool-core="true" data-tool-cat="lenguaje" data-tool-name="Kotlin" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_kotlin_rel" data-tool-desc-key="lang_kotlin_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-kotlin-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Kotlin</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box"><i class="devicon-kotlin-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Kotlin</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="php" data-tool-cat="lenguaje" data-tool-name="PHP" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_php_rel" data-tool-desc-key="lang_php_desc" data-tool-tags="php web backend servidor sql lenguaje">
+          <button type="button" class="tool-card" data-tool-id="php" data-tool-cat="lenguaje" data-tool-name="PHP" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_php_rel" data-tool-desc-key="lang_php_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-php-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>PHP</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box"><i class="devicon-php-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">PHP</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="dart" data-tool-cat="lenguaje" data-tool-name="Dart" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_dart_rel" data-tool-desc-key="lang_dart_desc" data-tool-tags="dart flutter movil android ios multiplataforma lenguaje">
+          <button type="button" class="tool-card" data-tool-id="dart" data-tool-cat="lenguaje" data-tool-name="Dart" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_dart_rel" data-tool-desc-key="lang_dart_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-dart-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Dart</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box"><i class="devicon-dart-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Dart</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="sql" data-tool-cat="lenguaje" data-tool-name="SQL (T-SQL / PL/pgSQL)" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_sql_rel" data-tool-desc-key="lang_sql_desc" data-tool-tags="sql tsql plpgsql sql server postgresql sqlite datos lenguaje">
+          <button type="button" class="tool-card" data-tool-id="sql" data-tool-core="true" data-tool-cat="lenguaje" data-tool-name="SQL (T-SQL / PL/pgSQL)" data-tool-cat-key="cat_lang" data-tool-rel-key="lang_sql_rel" data-tool-desc-key="lang_sql_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-postgresql-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>SQL</h3><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <ellipse cx="32" cy="15" rx="20" ry="7.5" fill="#0F4C5C"/>
+                  <path d="M12 15V47C12 51.1 21 54.5 32 54.5C43 54.5 52 51.1 52 47V15" fill="#1E7A91" stroke="#0F4C5C" stroke-width="2"/>
+                  <ellipse cx="32" cy="15" rx="20" ry="7.5" fill="#48B5CE" stroke="#0F4C5C" stroke-width="2"/>
+                  <path d="M12 27C12 31.1 21 34.5 32 34.5C43 34.5 52 31.1 52 27" stroke="#E6F3F6" stroke-width="2.2"/>
+                  <path d="M12 37.5C12 41.6 21 45 32 45C43 45 52 41.6 52 37.5" stroke="#E6F3F6" stroke-width="2.2"/>
+                </svg>
+              </span>
+              <span class="tool-card-meta"><span class="tool-card-title">SQL</span><span class="tool-cat-mini" data-i18n="cat_lang">Lenguaje</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
           <!-- ========== FRAMEWORKS (4) ========== -->
-          <button type="button" class="tool-card reveal" data-tool-id="dotnet" data-tool-cat="framework" data-tool-name=".NET & ASP.NET Core" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_dotnet_rel" data-tool-desc-key="fw_dotnet_desc" data-tool-tags="dotnet .net asp.net core c# api rest framework">
+          <button type="button" class="tool-card" data-tool-id="dotnet" data-tool-core="true" data-tool-cat="framework" data-tool-name=".NET &amp; ASP.NET Core" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_dotnet_rel" data-tool-desc-key="fw_dotnet_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-dotnetcore-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>.NET Core</h3><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
+              <span class="tool-logo-box"><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">.NET Core</span><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="flutter" data-tool-cat="framework" data-tool-name="Flutter" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_flutter_rel" data-tool-desc-key="fw_flutter_desc" data-tool-tags="flutter dart movil multiplataforma android ios framework">
+          <button type="button" class="tool-card" data-tool-id="flutter" data-tool-core="true" data-tool-cat="framework" data-tool-name="Flutter" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_flutter_rel" data-tool-desc-key="fw_flutter_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-flutter-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Flutter</h3><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
+              <span class="tool-logo-box"><i class="devicon-flutter-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Flutter</span><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="android" data-tool-cat="framework" data-tool-name="Android SDK & Jetpack" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_android_rel" data-tool-desc-key="fw_android_desc" data-tool-tags="android sdk jetpack kotlin java sqlite framework">
+          <button type="button" class="tool-card" data-tool-id="android" data-tool-cat="framework" data-tool-name="Android SDK &amp; Jetpack" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_android_rel" data-tool-desc-key="fw_android_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-android-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Android SDK</h3><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
+              <span class="tool-logo-box"><i class="devicon-android-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Android SDK</span><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="bootstrap" data-tool-cat="framework" data-tool-name="Bootstrap 5 & Web UI" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_bootstrap_rel" data-tool-desc-key="fw_bootstrap_desc" data-tool-tags="bootstrap html5 css3 javascript web ui framework">
+          <button type="button" class="tool-card" data-tool-id="bootstrap" data-tool-cat="framework" data-tool-name="Bootstrap 5 &amp; Web UI" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_bootstrap_rel" data-tool-desc-key="fw_bootstrap_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-bootstrap-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Bootstrap 5</h3><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
+              <span class="tool-logo-box"><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Bootstrap 5</span><span class="tool-cat-mini" data-i18n="cat_fw">Framework</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
           <!-- ========== HERRAMIENTAS: IDEs & DEVOPS (6) ========== -->
-          <button type="button" class="tool-card reveal" data-tool-id="vs" data-tool-cat="ide-devops" data-tool-name="Visual Studio" data-tool-cat-key="cat_ide" data-tool-rel-key="tool_vs_rel" data-tool-desc-key="tool_vs_desc" data-tool-tags="visual studio ide c# dotnet asp.net herramienta">
+          <button type="button" class="tool-card" data-tool-id="vs" data-tool-cat="ide-devops" data-tool-name="Visual Studio" data-tool-cat-key="cat_ide" data-tool-rel-key="tool_vs_rel" data-tool-desc-key="tool_vs_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-visualstudio-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Visual Studio</h3><span class="tool-cat-mini" data-i18n="cat_ide">IDE / Editor</span></span>
+              <span class="tool-logo-box"><i class="devicon-visualstudio-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Visual Studio</span><span class="tool-cat-mini" data-i18n="cat_ide">IDE / Editor</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="vscode" data-tool-cat="ide-devops" data-tool-name="Visual Studio Code" data-tool-cat-key="cat_ide" data-tool-rel-key="tool_vscode_rel" data-tool-desc-key="tool_vscode_desc" data-tool-tags="visual studio code vscode editor javascript flutter php docker ia herramienta">
+          <button type="button" class="tool-card" data-tool-id="vscode" data-tool-cat="ide-devops" data-tool-name="Visual Studio Code" data-tool-cat-key="cat_ide" data-tool-rel-key="tool_vscode_rel" data-tool-desc-key="tool_vscode_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-vscode-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>VS Code</h3><span class="tool-cat-mini" data-i18n="cat_ide">IDE / Editor</span></span>
+              <span class="tool-logo-box"><i class="devicon-vscode-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">VS Code</span><span class="tool-cat-mini" data-i18n="cat_ide">IDE / Editor</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="androidstudio" data-tool-cat="ide-devops" data-tool-name="Android Studio" data-tool-cat-key="cat_ide" data-tool-rel-key="tool_as_rel" data-tool-desc-key="tool_as_desc" data-tool-tags="android studio ide kotlin java flutter emulador herramienta">
+          <button type="button" class="tool-card" data-tool-id="androidstudio" data-tool-cat="ide-devops" data-tool-name="Android Studio" data-tool-cat-key="cat_ide" data-tool-rel-key="tool_as_rel" data-tool-desc-key="tool_as_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-androidstudio-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Android Studio</h3><span class="tool-cat-mini" data-i18n="cat_ide">IDE / Editor</span></span>
+              <span class="tool-logo-box"><i class="devicon-androidstudio-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Android Studio</span><span class="tool-cat-mini" data-i18n="cat_ide">IDE / Editor</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="docker" data-tool-cat="ide-devops" data-tool-name="Docker" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_docker_rel" data-tool-desc-key="tool_docker_desc" data-tool-tags="docker contenedores devops linux cloud despliegue herramienta">
+          <button type="button" class="tool-card" data-tool-id="docker" data-tool-core="true" data-tool-cat="ide-devops" data-tool-name="Docker" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_docker_rel" data-tool-desc-key="tool_docker_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-docker-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Docker</h3><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
+              <span class="tool-logo-box"><i class="devicon-docker-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Docker</span><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="git" data-tool-cat="ide-devops" data-tool-name="Git & GitHub" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_git_rel" data-tool-desc-key="tool_git_desc" data-tool-tags="git github control versiones devops herramienta">
+          <button type="button" class="tool-card" data-tool-id="git" data-tool-core="true" data-tool-cat="ide-devops" data-tool-name="Git &amp; GitHub" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_git_rel" data-tool-desc-key="tool_git_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-git-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Git &amp; GitHub</h3><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
+              <span class="tool-logo-box"><i class="devicon-git-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Git &amp; GitHub</span><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="linux" data-tool-cat="ide-devops" data-tool-name="Servidores Linux" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_linux_rel" data-tool-desc-key="tool_linux_desc" data-tool-tags="linux servidores bash ssh docker produccion devops herramienta">
+          <button type="button" class="tool-card" data-tool-id="linux" data-tool-cat="ide-devops" data-tool-name="Servidores Linux" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_linux_rel" data-tool-desc-key="tool_linux_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box"><i class="devicon-linux-plain colored"></i></span>
-              <span class="tool-card-meta"><h3>Linux</h3><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
+              <span class="tool-logo-box"><i class="devicon-linux-plain colored" aria-hidden="true"></i></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Linux</span><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
           <!-- ========== HERRAMIENTAS: BASES DE DATOS, CLOUD & GIS (7) ========== -->
-          <button type="button" class="tool-card reveal" data-tool-id="render" data-tool-cat="db-cloud" data-tool-name="Render" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_render_rel" data-tool-desc-key="tool_render_desc" data-tool-tags="render cloud paas hosting despliegue continuo docker api herramienta">
+          <button type="button" class="tool-card" data-tool-id="render" data-tool-cat="db-cloud" data-tool-name="Render" data-tool-cat-key="cat_cloud" data-tool-rel-key="tool_render_rel" data-tool-desc-key="tool_render_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#0A0D10;border-color:#0A0D10;">
-                <svg viewBox="0 0 36 36" fill="none" aria-label="Render Logo">
-                  <path d="M26.5 6C21.3 6 17.1 10.2 17.1 15.4C17.1 15.7 17.1 16 17.1 16.3C16.8 18.2 15.2 19.6 13.2 19.6C11.7 19.6 10.4 18.8 9.7 17.6C9.5 17.3 9 17.4 9 17.8V30H17.1V24.6C17.1 21.8 19.4 19.6 22.1 19.6H26.5C30.3 19.6 33.3 16.5 33.3 12.8C33.3 9 30.3 6 26.5 6Z" fill="#46E3B7"/>
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect width="36" height="36" rx="8" fill="#0A0D10"/>
+                  <path d="M24.5 8C20.2 8 16.8 11.4 16.8 15.7C16.8 16 16.8 16.2 16.8 16.5C16.5 18 15.2 19.2 13.6 19.2C12.3 19.2 11.3 18.5 10.7 17.5C10.5 17.3 10.1 17.4 10.1 17.7V27.8H16.8V23.3C16.8 21 18.7 19.2 20.9 19.2H24.5C27.6 19.2 30.1 16.6 30.1 13.6C30.1 10.5 27.6 8 24.5 8Z" fill="#46E3B7"/>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>Render</h3><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Render</span><span class="tool-cat-mini" data-i18n="cat_cloud">Cloud / Serverless</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="neon" data-tool-cat="db-cloud" data-tool-name="Neon" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_neon_rel" data-tool-desc-key="tool_neon_desc" data-tool-tags="neon postgresql serverless cloud base de datos herramienta">
+          <button type="button" class="tool-card" data-tool-id="neon" data-tool-cat="db-cloud" data-tool-name="Neon" data-tool-cat-key="cat_cloud" data-tool-rel-key="tool_neon_rel" data-tool-desc-key="tool_neon_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#0B1215;border-color:#00E599;">
-                <svg viewBox="0 0 36 36" fill="none" aria-label="Neon Logo">
-                  <rect x="4" y="4" width="28" height="28" rx="7" stroke="#00E599" stroke-width="2.6"/>
-                  <path d="M12 25V11L22.5 22.5V11H25.5V25H21.8L15 17.2V25H12Z" fill="#00E599"/>
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect width="36" height="36" rx="8" fill="#0B1215"/>
+                  <rect x="4" y="4" width="28" height="28" rx="6" stroke="#00E599" stroke-width="2.4"/>
+                  <path d="M12 24.5V11.5L22 22V11.5H24.8V24.5H21.4L14.8 17.3V24.5H12Z" fill="#00E599"/>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>Neon</h3><span class="tool-cat-mini" data-i18n="cat_devops">DevOps &amp; Cloud</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Neon</span><span class="tool-cat-mini" data-i18n="cat_cloud">Cloud / Serverless</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="pgadmin" data-tool-cat="db-cloud" data-tool-name="pgAdmin 4" data-tool-cat-key="cat_db" data-tool-rel-key="tool_pgadmin_rel" data-tool-desc-key="tool_pgadmin_desc" data-tool-tags="pgadmin pg admin postgresql base de datos gestor sql herramienta">
+          <button type="button" class="tool-card" data-tool-id="pgadmin" data-tool-core="true" data-tool-cat="db-cloud" data-tool-name="pgAdmin 4" data-tool-cat-key="cat_db" data-tool-rel-key="tool_pgadmin_rel" data-tool-desc-key="tool_pgadmin_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#EFF6FF;border-color:#93C5FD;">
-                <svg viewBox="0 0 64 64" fill="none" aria-label="pgAdmin Logo">
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <circle cx="32" cy="32" r="29" fill="#336791"/>
                   <path d="M21 17C14 17 11 23 12 31C13 38 17 42 21 41C23 40 24 37 24 33" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
                   <path d="M43 17C50 17 53 23 52 31C51 38 47 42 43 41C41 40 40 37 40 33" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
@@ -612,15 +507,15 @@
                   <text x="47.5" y="52" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9.5" font-weight="700">pg4</text>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>pgAdmin 4</h3><span class="tool-cat-mini" data-i18n="cat_db">Gestor BD</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">pgAdmin 4</span><span class="tool-cat-mini" data-i18n="cat_db">Gestor BD</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="dbeaver" data-tool-cat="db-cloud" data-tool-name="DBeaver" data-tool-cat-key="cat_db" data-tool-rel-key="tool_dbeaver_rel" data-tool-desc-key="tool_dbeaver_desc" data-tool-tags="dbeaver sql postgresql sql server sqlite cliente base de datos herramienta">
+          <button type="button" class="tool-card" data-tool-id="dbeaver" data-tool-cat="db-cloud" data-tool-name="DBeaver" data-tool-cat-key="cat_db" data-tool-rel-key="tool_dbeaver_rel" data-tool-desc-key="tool_dbeaver_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#FAF5F0;border-color:#D7CCC8;">
-                <svg viewBox="0 0 64 64" fill="none" aria-label="DBeaver Logo">
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <rect x="4" y="4" width="56" height="56" rx="14" fill="#4E342E"/>
                   <circle cx="32" cy="34" r="19" fill="#8D6E63"/>
                   <circle cx="19" cy="21" r="6" fill="#6D4C41"/>
@@ -635,15 +530,15 @@
                   <rect x="32.3" y="40.5" width="3.2" height="5.5" rx="1" fill="#FFFFFF" stroke="#4E342E" stroke-width="1"/>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>DBeaver</h3><span class="tool-cat-mini" data-i18n="cat_db">Gestor BD</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">DBeaver</span><span class="tool-cat-mini" data-i18n="cat_db">Gestor BD</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="navicat" data-tool-cat="db-cloud" data-tool-name="Navicat" data-tool-cat-key="cat_db" data-tool-rel-key="tool_navicat_rel" data-tool-desc-key="tool_navicat_desc" data-tool-tags="navicat base de datos modelado sincronizacion sql server postgresql herramienta">
+          <button type="button" class="tool-card" data-tool-id="navicat" data-tool-cat="db-cloud" data-tool-name="Navicat" data-tool-cat-key="cat_db" data-tool-rel-key="tool_navicat_rel" data-tool-desc-key="tool_navicat_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#F0FDF4;border-color:#86EFAC;">
-                <svg viewBox="0 0 64 64" fill="none" aria-label="Navicat Logo">
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <rect x="4" y="4" width="56" height="56" rx="14" fill="#2E7D32"/>
                   <ellipse cx="32" cy="18" rx="17" ry="6.5" fill="#81C784" stroke="#FFFFFF" stroke-width="2"/>
                   <path d="M15 18V44C15 47.6 22.6 50.5 32 50.5C41.4 50.5 49 47.6 49 44V18" stroke="#FFFFFF" stroke-width="2.2" fill="#43A047"/>
@@ -652,15 +547,15 @@
                   <path d="M35 20L27 33H33L29 45L39 30H33L35 20Z" fill="#FFFFFF"/>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>Navicat</h3><span class="tool-cat-mini" data-i18n="cat_db">Gestor BD</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Navicat</span><span class="tool-cat-mini" data-i18n="cat_db">Gestor BD</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="qgis" data-tool-cat="db-cloud" data-tool-name="QGIS" data-tool-cat-key="cat_gis" data-tool-rel-key="tool_qgis_rel" data-tool-desc-key="tool_qgis_desc" data-tool-tags="qgis gis sig mapas geoespacial datos analitica herramienta">
+          <button type="button" class="tool-card" data-tool-id="qgis" data-tool-cat="db-cloud" data-tool-name="QGIS" data-tool-cat-key="cat_gis" data-tool-rel-key="tool_qgis_rel" data-tool-desc-key="tool_qgis_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#F7FEE7;border-color:#BEF264;">
-                <svg viewBox="0 0 64 64" fill="none" aria-label="QGIS Logo">
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <circle cx="31" cy="31" r="21" stroke="#589632" stroke-width="9"/>
                   <circle cx="31" cy="31" r="21" stroke="#93B023" stroke-width="9" stroke-dasharray="66 132"/>
                   <path d="M31 31L54 54L46 54L38 46L31 39V31Z" fill="#EE7913"/>
@@ -668,15 +563,15 @@
                   <polygon points="30,30 43,34 34,43" fill="#FFFFFF"/>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>QGIS</h3><span class="tool-cat-mini" data-i18n="cat_gis">SIG / Analítica</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">QGIS</span><span class="tool-cat-mini" data-i18n="cat_gis">SIG / Analítica</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
-          <button type="button" class="tool-card reveal" data-tool-id="excel" data-tool-cat="db-cloud" data-tool-name="Excel Avanzado" data-tool-cat-key="cat_gis" data-tool-rel-key="tool_excel_rel" data-tool-desc-key="tool_excel_desc" data-tool-tags="excel avanzado analitica datos tablas dinamicas reportes bi herramienta">
+          <button type="button" class="tool-card" data-tool-id="excel" data-tool-cat="db-cloud" data-tool-name="Excel Avanzado" data-tool-cat-key="cat_gis" data-tool-rel-key="tool_excel_rel" data-tool-desc-key="tool_excel_desc">
             <span class="tool-card-id">
-              <span class="tool-logo-box" style="background:#ECFDF5;border-color:#86EFAC;">
-                <svg viewBox="0 0 64 64" fill="none" aria-label="Excel Avanzado Logo">
+              <span class="tool-logo-box">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <rect x="18" y="8" width="38" height="48" rx="6" fill="#185C37"/>
                   <rect x="34" y="8" width="22" height="16" rx="3" fill="#33C481"/>
                   <rect x="34" y="24" width="22" height="16" fill="#21A366"/>
@@ -685,125 +580,25 @@
                   <path d="M17 24L29 40M29 24L17 40" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="tool-card-meta"><h3>Excel Avanzado</h3><span class="tool-cat-mini" data-i18n="cat_gis">SIG / Analítica</span></span>
+              <span class="tool-card-meta"><span class="tool-card-title">Excel Avanzado</span><span class="tool-cat-mini" data-i18n="cat_gis">SIG / Analítica</span></span>
             </span>
             <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
           </button>
 
         </div>
-
-        <div class="blog-empty no-print" id="toolsEmptyState">
-          <p style="font-weight:600;margin-bottom:10px;" data-i18n="tools_empty">No se encontraron herramientas o lenguajes con ese filtro.</p>
-          <button type="button" class="btn btn-outline btn-sm" id="btnResetTools" data-i18n="tools_reset">Mostrar todo el ecosistema</button>
-        </div>
       </div>
     </section>
 
-    <!-- 6. PROYECTOS DESTACADOS -->
-    <section class="section section-alt" id="proyectos">
+    <!-- 5. SECCIÓN 03: EXPERIENCIA, FORMACIÓN Y 6 CERTIFICADOS VERIFICABLES -->
+    <section class="section section-alt" id="experiencia">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-index" data-i18n="proj_index">03 // PROYECTOS DESTACADOS</span>
-            <h2 class="section-title" data-i18n="proj_title">Sistemas Diseñados para Integridad y Continuidad Operativa</h2>
-            <p class="section-desc" data-i18n="proj_desc">
-              Soluciones construidas de extremo a extremo combinando experiencia móvil, servicios backend robustos y arquitectura de datos confiable.
-            </p>
-          </div>
-          <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-            <i class="bi bi-github"></i> <span data-i18n="proj_gh_btn">Repositorios en GitHub</span>
-          </a>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card reveal">
-            <div>
-              <div class="project-top">
-                <span class="project-num">PROYECTO // 01</span>
-                <span class="project-icon"><i class="bi bi-activity ic-ai"></i></span>
-              </div>
-              <h3 data-i18n="proj1_title">Dashboard Interno con Analítica Predictiva (IA)</h3>
-              <p data-i18n="proj1_desc">
-                Plataforma centralizada para supervisar el estado operativo de los sistemas en tiempo real. Integra una capa analítica predictiva que convierte registros históricos en alertas tempranas orientadas al mantenimiento proactivo.
-              </p>
-            </div>
-            <div>
-              <div class="chip-row" style="margin-bottom: 16px;">
-                <span class="tech-chip"><i class="bi bi-stars ic-ai"></i> IA Predictiva</span>
-                <span class="tech-chip"><i class="devicon-microsoftsqlserver-plain colored"></i> SQL Server</span>
-                <span class="tech-chip"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
-                <span class="tech-chip"><i class="devicon-dotnetcore-plain colored"></i> .NET</span>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-open-post="analitica-predictiva-ia">
-                <span data-i18n="proj_read_case">Leer arquitectura del caso</span>
-                <i class="bi bi-arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-top">
-                <span class="project-num">PROYECTO // 02</span>
-                <span class="project-icon"><i class="bi bi-box-seam-fill ic-flutter"></i></span>
-              </div>
-              <h3 data-i18n="proj2_title">Gestor de Inventario Multiplataforma</h3>
-              <p data-i18n="proj2_desc">
-                Aplicación móvil en Flutter conectada con una plataforma web mediante APIs RESTful. Sincroniza existencias multialmacén en tiempo real y resguarda la trazabilidad e integridad de cada movimiento operativo.
-              </p>
-            </div>
-            <div>
-              <div class="chip-row" style="margin-bottom: 16px;">
-                <span class="tech-chip"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-                <span class="tech-chip"><i class="devicon-csharp-plain colored"></i> C# / .NET</span>
-                <span class="tech-chip"><i class="bi bi-diagram-3-fill ic-api"></i> APIs RESTful</span>
-                <span class="tech-chip"><i class="bi bi-boxes ic-data"></i> Multialmacén</span>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-open-post="inventario-flutter-dotnet">
-                <span data-i18n="proj_read_case">Leer arquitectura del caso</span>
-                <i class="bi bi-arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-top">
-                <span class="project-num">PROYECTO // 03</span>
-                <span class="project-icon"><i class="bi bi-wifi-off ic-kotlin"></i></span>
-              </div>
-              <h3 data-i18n="proj3_title">Arquitectura Móvil Offline-First de Captura de Datos</h3>
-              <p data-i18n="proj3_desc">
-                Ecosistema preparado para entornos de baja conectividad con Kotlin y Flutter sobre persistencia local (SQLite), sincronizado automáticamente con servicios en la nube (.NET, SQL Server y PostgreSQL) para asegurar cero pérdida de datos en campo.
-              </p>
-            </div>
-            <div>
-              <div class="chip-row" style="margin-bottom: 16px;">
-                <span class="tech-chip"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
-                <span class="tech-chip"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-                <span class="tech-chip"><i class="devicon-sqlite-plain colored"></i> SQLite</span>
-                <span class="tech-chip"><i class="devicon-dotnetcore-plain colored"></i> .NET Cloud</span>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-open-post="offline-first-sqlite">
-                <span data-i18n="proj_read_case">Leer arquitectura del caso</span>
-                <i class="bi bi-arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. EXPERIENCIA, EDUCACIÓN, CERTIFICACIONES & LOGROS -->
-    <section class="section" id="experiencia">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-index" data-i18n="exp_index">04 // TRAYECTORIA &amp; CREDENCIALES</span>
+            <span class="section-index" data-i18n="exp_index">03 // TRAYECTORIA &amp; CREDENCIALES</span>
             <h2 class="section-title" data-i18n="exp_title">Experiencia Profesional, Formación y Logros</h2>
           </div>
-          <a href="cv.html" class="btn btn-petrol btn-sm">
-            <i class="bi bi-printer-fill"></i> <span data-i18n="exp_cv_btn">Versión CV PDF (1 hoja)</span>
+          <a href="cv.html" class="btn btn-outline btn-sm">
+            <i class="bi bi-printer-fill" aria-hidden="true"></i> <span data-i18n="exp_cv_btn">Versión CV PDF (1 hoja)</span>
           </a>
         </div>
 
@@ -815,31 +610,12 @@
                 <span class="timeline-period" data-i18n="exp1_period">Actualidad &middot; 1 año</span>
               </div>
               <span class="timeline-org" data-i18n="exp1_org">
-                Desarrollador y Consultor Freelance en Desarrollo y Arquitectura de Soluciones Tecnológicas &middot; Chinandega, Nicaragua
+                Consultor y Desarrollador Freelance &middot; Arquitectura de Soluciones &middot; Chinandega, Nicaragua
               </span>
-              <div class="role-badges-row" style="margin-bottom: 14px;">
-                <span class="role-pill role-mobile"><i class="devicon-kotlin-plain colored"></i> Kotlin &amp; Flutter</span>
-                <span class="role-pill role-backend"><i class="devicon-dotnetcore-plain colored"></i> .NET, Java &amp; PHP</span>
-                <span class="role-pill role-devops"><i class="devicon-docker-plain colored"></i> Docker, Render &amp; Neon</span>
-              </div>
               <ul class="timeline-list">
-                <li data-i18n="exp1_b1">Diseño, desarrollo y evolución de aplicaciones móviles (Kotlin, Flutter) y plataformas web (.NET, APIs RESTful), optimizando tiempos de entrega mediante flujos de ingeniería asistidos por Inteligencia Artificial.</li>
-                <li data-i18n="exp1_b2">Arquitectura, administración y análisis de bases de datos en SQL Server, PostgreSQL y SQLite, transformando registros operativos en información estructurada, íntegra y accionable para la toma de decisiones.</li>
-                <li data-i18n="exp1_b3">Implementación de prácticas DevOps orientadas al despliegue continuo en la nube, gestión de contenedores con Docker y administración de servidores Linux.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-card reveal">
-              <div class="timeline-head">
-                <h3 data-i18n="exp2_role">Ejecutivo de Ventas</h3>
-                <span class="timeline-period" data-i18n="exp2_period">Periodo vacacional &middot; 2 meses</span>
-              </div>
-              <span class="timeline-org" data-i18n="exp2_org">Claro Nicaragua</span>
-              <div class="role-badges-row" style="margin-bottom: 14px;">
-                <span class="role-pill role-product"><i class="bi bi-headset"></i> <span data-i18n="exp2_badge">Atención Consultiva &amp; Gestión Comercial</span></span>
-              </div>
-              <ul class="timeline-list">
-                <li data-i18n="exp2_b1">Gestión integral de operaciones comerciales, atención consultiva al cliente y resolución ágil de incidencias de cuenta, fortaleciendo habilidades de comunicación efectiva y orientación a resultados.</li>
+                <li data-i18n="exp1_b1">Móvil y Web: Desarrollo de apps en Kotlin/Flutter y APIs RESTful en C#/.NET, optimizando entregas con flujos de ingeniería asistidos por IA.</li>
+                <li data-i18n="exp1_b2">Ingeniería de Datos: Arquitectura, administración y análisis en SQL Server, PostgreSQL y SQLite para decisiones oportunas y trazables.</li>
+                <li data-i18n="exp1_b3">DevOps y Nube: Despliegue continuo con contenedores Docker, PostgreSQL serverless en Neon, Render y administración de servidores Linux.</li>
               </ul>
             </article>
 
@@ -853,165 +629,274 @@
                 <li data-i18n="edu_b1">Base sólida en ingeniería de software, modelado de bases de datos relacionales, arquitectura de sistemas y análisis de información empresarial.</li>
               </ul>
             </article>
+
+            <article class="timeline-card timeline-card-compact reveal">
+              <div class="timeline-head">
+                <h3 data-i18n="exp2_role">Ejecutivo de Ventas</h3>
+                <span class="timeline-period" data-i18n="exp2_period">Periodo vacacional &middot; 2 meses</span>
+              </div>
+              <span class="timeline-org" data-i18n="exp2_org">Claro Nicaragua</span>
+              <p class="timeline-note" data-i18n="exp2_b1">
+                Gestión integral de operaciones comerciales, atención consultiva al cliente y resolución ágil de incidencias de cuenta, fortaleciendo habilidades de comunicación efectiva y orientación a resultados.
+              </p>
+            </article>
           </div>
 
           <aside class="credentials-col">
-            <div class="cred-box reveal">
-              <h4><i class="bi bi-patch-check-fill"></i> <span data-i18n="cert_title">Certificaciones</span></h4>
+            <div class="cred-box cred-box-dark reveal">
+              <h4><i class="bi bi-trophy-fill" aria-hidden="true"></i> <span data-i18n="ach_title">Logros Destacados 2026</span></h4>
               <ul class="cert-list">
                 <li>
-                  <button type="button" class="cert-list-btn" data-open-cert="scrum">
-                    <span><i class="bi bi-bullseye ic-po"></i> <strong data-i18n="cert_1">Project Owner Certification</strong></span>
-                    <span class="cert-view-pill"><span data-i18n="cert_view_short">Ver</span> ↗</span>
-                  </button>
+                  <i class="bi bi-award-fill" aria-hidden="true"></i>
+                  <span><strong data-i18n="ach_1_title">Participante — Hackathon 2026</strong><br><small class="cred-sub-muted" data-i18n="ach_1_sub">Diseño y prototipado acelerado de soluciones bajo presión</small></span>
                 </li>
                 <li>
-                  <button type="button" class="cert-list-btn" data-open-cert="ux">
-                    <span><i class="bi bi-arrow-repeat ic-scrum"></i> <strong data-i18n="cert_2">Metodología Scrum con Diseño UX</strong></span>
-                    <span class="cert-view-pill"><span data-i18n="cert_view_short">Ver</span> ↗</span>
-                  </button>
+                  <i class="bi bi-flag-fill" aria-hidden="true"></i>
+                  <span><strong data-i18n="ach_2_title">Participante — Rally Nacional 2026</strong><br><small class="cred-sub-muted" data-i18n="ach_2_sub">Innovación multidisciplinaria y resolución de retos reales</small></span>
                 </li>
-                <li>
-                  <button type="button" class="cert-list-btn" data-open-cert="git">
-                    <span><i class="devicon-git-plain colored" style="font-size:1rem;"></i> <strong data-i18n="cert_3">Git y Control de Versiones</strong></span>
-                    <span class="cert-view-pill"><span data-i18n="cert_view_short">Ver</span> ↗</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" class="cert-list-btn" data-open-cert="cyber">
-                    <span><i class="bi bi-shield-lock-fill" style="color:#0284C7;"></i> <strong data-i18n="cert_cisco_cyber">Introduction to Cybersecurity</strong></span>
-                    <span class="cert-view-pill">Cisco ↗</span>
-                  </button>
-                </li>
-                <li><i class="bi bi-file-earmark-spreadsheet-fill ic-excel"></i> <strong data-i18n="cert_4">Excel Avanzado</strong></li>
-                <li><i class="bi bi-translate ic-cloud"></i> <strong data-i18n="cert_5">Inglés Competente (Niveles A1–B2)</strong></li>
               </ul>
             </div>
 
-            <div class="cred-box cred-box-dark reveal">
-              <h4><i class="bi bi-trophy-fill" style="color:#FBBF24;"></i> <span data-i18n="ach_title">Logros Destacados 2026</span></h4>
+            <div class="cred-box reveal">
+              <h4><i class="bi bi-patch-check-fill" aria-hidden="true"></i> <span data-i18n="skills_side_title">Idiomas y Competencias</span></h4>
               <ul class="cert-list">
-                <li>
-                  <i class="bi bi-award-fill" style="color:#FBBF24;"></i>
-                  <span><strong data-i18n="ach_1_title">Participante — Hackathon 2026</strong><br><small style="color:#CBD5E1;" data-i18n="ach_1_sub">Diseño y prototipado acelerado de soluciones bajo presión</small></span>
-                </li>
-                <li>
-                  <i class="bi bi-flag-fill" style="color:#38BDF8;"></i>
-                  <span><strong data-i18n="ach_2_title">Participante — Rally Nacional 2026</strong><br><small style="color:#CBD5E1;" data-i18n="ach_2_sub">Innovación multidisciplinaria y resolución de retos reales</small></span>
-                </li>
+                <li><i class="bi bi-translate" aria-hidden="true"></i> <strong data-i18n="cert_5">Inglés Nivel B2 (A1–B2 completados)</strong></li>
+                <li><i class="bi bi-file-earmark-spreadsheet-fill" aria-hidden="true"></i> <strong data-i18n="cert_4">Excel Avanzado</strong></li>
               </ul>
             </div>
           </aside>
         </div>
 
-        <!-- GALERÍA COMPACTA DE LOS 6 CERTIFICADOS VERIFICABLES (CLICKEABLES A LIGHTBOX HD) -->
+        <!-- FUENTE ÚNICA VERIFICABLE DE LOS 6 CERTIFICADOS OFICIALES (TABS 3+3 → LIGHTBOX HD) -->
         <div class="certs-gallery-block" id="certificados">
           <div class="certs-gallery-head">
             <div>
-              <span class="section-index" style="margin-bottom:4px;" data-i18n="certs_gallery_kicker">RESPALDO DOCUMENTAL VERIFICABLE</span>
+              <span class="section-index certs-kicker" data-i18n="certs_gallery_kicker">RESPALDO DOCUMENTAL VERIFICABLE</span>
               <h3 data-i18n="certs_gallery_title">Certificados Oficiales (6)</h3>
             </div>
-            <span style="font-size:0.84rem;color:var(--ink-muted);" data-i18n="certs_gallery_hint">
-              Haz clic en cualquier certificado para verlo en pantalla completa o descargar su documento original.
-            </span>
+            <div class="filter-pills no-print" id="certFilterPills" role="group" aria-label="Filtrar certificados por institución">
+              <button type="button" class="filter-pill active" data-cert-org="inatec" aria-pressed="true" data-i18n="cert_tab_inatec">INATEC (3)</button>
+              <button type="button" class="filter-pill" data-cert-org="cisco" aria-pressed="false" data-i18n="cert_tab_cisco">Cisco NetAcad (3)</button>
+              <button type="button" class="filter-pill" data-cert-org="all" aria-pressed="false" data-i18n="cert_tab_all">Todos (6)</button>
+            </div>
           </div>
 
-          <div class="certs-grid">
-            <button type="button" class="cert-thumb-card" data-open-cert="scrum">
-              <div class="cert-thumb-img-wrap">
+          <div class="certs-grid" id="certsGrid">
+            <button type="button" class="cert-thumb-card" data-cert-org="inatec" data-open-cert="scrum">
+              <span class="cert-thumb-img-wrap">
                 <img src="certificados/Scrum-preview.jpg" alt="Certificado Scrum Product Owner — INATEC" loading="lazy">
                 <span class="cert-issuer-badge">INATEC &bull; PDF</span>
-                <span class="cert-zoom-badge"><i class="bi bi-zoom-in"></i></span>
-              </div>
-              <div class="cert-thumb-body">
-                <h4 data-i18n="cert_inatec_scrum">Scrum Product Owner (40h)</h4>
-                <div class="cert-thumb-sub"><span>Centro Francisco &ldquo;El Chele&rdquo; Moreno</span><span>Jun 2026</span></div>
-              </div>
+                <span class="cert-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              </span>
+              <span class="cert-thumb-body">
+                <span class="cert-thumb-title" data-i18n="cert_inatec_scrum">Scrum Product Owner (40h)</span>
+                <span class="cert-thumb-sub"><span>Centro Francisco &ldquo;El Chele&rdquo; Moreno</span><span>Jun 2026</span></span>
+              </span>
             </button>
 
-            <button type="button" class="cert-thumb-card" data-open-cert="git">
-              <div class="cert-thumb-img-wrap">
+            <button type="button" class="cert-thumb-card" data-cert-org="inatec" data-open-cert="git">
+              <span class="cert-thumb-img-wrap">
                 <img src="certificados/Git-preview.jpg" alt="Certificado Control de Versiones Git y GitHub — INATEC" loading="lazy">
                 <span class="cert-issuer-badge">INATEC &bull; PDF</span>
-                <span class="cert-zoom-badge"><i class="bi bi-zoom-in"></i></span>
-              </div>
-              <div class="cert-thumb-body">
-                <h4 data-i18n="cert_inatec_git">Control de Versiones y Colaboración Git y GitHub (60h)</h4>
-                <div class="cert-thumb-sub"><span>Centro Francisco &ldquo;El Chele&rdquo; Moreno</span><span>Jun 2026</span></div>
-              </div>
+                <span class="cert-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              </span>
+              <span class="cert-thumb-body">
+                <span class="cert-thumb-title" data-i18n="cert_inatec_git">Control de Versiones y Colaboración Git y GitHub (60h)</span>
+                <span class="cert-thumb-sub"><span>Centro Francisco &ldquo;El Chele&rdquo; Moreno</span><span>Jun 2026</span></span>
+              </span>
             </button>
 
-            <button type="button" class="cert-thumb-card" data-open-cert="ux">
-              <div class="cert-thumb-img-wrap">
+            <button type="button" class="cert-thumb-card" data-cert-org="inatec" data-open-cert="ux">
+              <span class="cert-thumb-img-wrap">
                 <img src="certificados/Experiencia-preview.jpg" alt="Certificado Experiencia de Usuario — INATEC" loading="lazy">
                 <span class="cert-issuer-badge">INATEC &bull; PDF</span>
-                <span class="cert-zoom-badge"><i class="bi bi-zoom-in"></i></span>
-              </div>
-              <div class="cert-thumb-body">
-                <h4 data-i18n="cert_inatec_ux">Experiencia de Usuario — UX (40h)</h4>
-                <div class="cert-thumb-sub"><span>Centro Francisco &ldquo;El Chele&rdquo; Moreno</span><span>Jun 2026</span></div>
-              </div>
+                <span class="cert-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              </span>
+              <span class="cert-thumb-body">
+                <span class="cert-thumb-title" data-i18n="cert_inatec_ux">Experiencia de Usuario — UX (40h)</span>
+                <span class="cert-thumb-sub"><span>Centro Francisco &ldquo;El Chele&rdquo; Moreno</span><span>Jun 2026</span></span>
+              </span>
             </button>
 
-            <button type="button" class="cert-thumb-card" data-open-cert="cyber">
-              <div class="cert-thumb-img-wrap">
+            <button type="button" class="cert-thumb-card" data-cert-org="cisco" data-open-cert="cyber">
+              <span class="cert-thumb-img-wrap">
                 <img src="certificados/1790222639283.jpg" alt="Certificado Introduction to Cybersecurity — Cisco Networking Academy" loading="lazy">
                 <span class="cert-issuer-badge">Cisco NetAcad</span>
-                <span class="cert-zoom-badge"><i class="bi bi-zoom-in"></i></span>
-              </div>
-              <div class="cert-thumb-body">
-                <h4 data-i18n="cert_cisco_cyber">Introduction to Cybersecurity</h4>
-                <div class="cert-thumb-sub"><span>Cisco Networking Academy</span><span>14 Sep 2026</span></div>
-              </div>
+                <span class="cert-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              </span>
+              <span class="cert-thumb-body">
+                <span class="cert-thumb-title" data-i18n="cert_cisco_cyber">Introduction to Cybersecurity</span>
+                <span class="cert-thumb-sub"><span>Cisco Networking Academy</span><span>14 Sep 2026</span></span>
+              </span>
             </button>
 
-            <button type="button" class="cert-thumb-card" data-open-cert="net">
-              <div class="cert-thumb-img-wrap">
+            <button type="button" class="cert-thumb-card" data-cert-org="cisco" data-open-cert="net">
+              <span class="cert-thumb-img-wrap">
                 <img src="certificados/1790223081693.jpg" alt="Certificado Exploración de Redes con Cisco Packet Tracer" loading="lazy">
                 <span class="cert-issuer-badge">Cisco NetAcad</span>
-                <span class="cert-zoom-badge"><i class="bi bi-zoom-in"></i></span>
-              </div>
-              <div class="cert-thumb-body">
-                <h4 data-i18n="cert_cisco_net">Exploración de Redes con Cisco Packet Tracer</h4>
-                <div class="cert-thumb-sub"><span>Cisco Networking Academy</span><span>13 Sep 2026</span></div>
-              </div>
+                <span class="cert-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              </span>
+              <span class="cert-thumb-body">
+                <span class="cert-thumb-title" data-i18n="cert_cisco_net">Exploración de Redes con Cisco Packet Tracer</span>
+                <span class="cert-thumb-sub"><span>Cisco Networking Academy</span><span>13 Sep 2026</span></span>
+              </span>
             </button>
 
-            <button type="button" class="cert-thumb-card" data-open-cert="iot">
-              <div class="cert-thumb-img-wrap">
+            <button type="button" class="cert-thumb-card" data-cert-org="cisco" data-open-cert="iot">
+              <span class="cert-thumb-img-wrap">
                 <img src="certificados/1790223216169.jpg" alt="Certificado Exploración de IoT con Cisco Packet Tracer" loading="lazy">
                 <span class="cert-issuer-badge">Cisco NetAcad</span>
-                <span class="cert-zoom-badge"><i class="bi bi-zoom-in"></i></span>
-              </div>
-              <div class="cert-thumb-body">
-                <h4 data-i18n="cert_cisco_iot">Exploración de IoT con Cisco Packet Tracer</h4>
-                <div class="cert-thumb-sub"><span>Cisco Networking Academy</span><span>13 Sep 2026</span></div>
-              </div>
+                <span class="cert-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+              </span>
+              <span class="cert-thumb-body">
+                <span class="cert-thumb-title" data-i18n="cert_cisco_iot">Exploración de IoT con Cisco Packet Tracer</span>
+                <span class="cert-thumb-sub"><span>Cisco Networking Academy</span><span>13 Sep 2026</span></span>
+              </span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. CONTACTO DIRECTO -->
+    <!-- 6. SECCIÓN 04: CUADERNO TÉCNICO & BLOG EDITORIAL COMPACTO -->
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index" data-i18n="blog_index">04 // CUADERNO TÉCNICO &amp; ARQUITECTURA</span>
+            <h2 class="section-title" data-i18n="blog_title">Cuaderno de Ingeniería y Datos</h2>
+            <p class="section-desc" data-i18n="blog_desc">
+              Ensayos breves y guías prácticas nacidas del código en producción: diseño móvil offline-first, bases de datos relacionales, analítica predictiva asistida por IA, contenedores Docker en Linux y liderazgo ágil con foco en UX.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar no-print">
+          <div class="filter-pills" id="blogFilterPills" role="group" aria-label="Filtrar artículos por tema">
+            <button type="button" class="filter-pill active" data-blog-cat="all" aria-pressed="true" data-i18n="blog_filter_all">Todos (5)</button>
+            <button type="button" class="filter-pill" data-blog-cat="movil" aria-pressed="false" data-i18n="blog_filter_movil">Arquitectura Móvil</button>
+            <button type="button" class="filter-pill" data-blog-cat="datos" aria-pressed="false" data-i18n="blog_filter_datos">Datos &amp; IA</button>
+            <button type="button" class="filter-pill" data-blog-cat="devops" aria-pressed="false" data-i18n="blog_filter_devops">DevOps &amp; .NET</button>
+            <button type="button" class="filter-pill" data-blog-cat="producto" aria-pressed="false" data-i18n="blog_filter_producto">Producto &amp; UX</button>
+          </div>
+        </div>
+
+        <!-- Artículo Principal Destacado (Compacto y sobrio) -->
+        <article class="blog-featured" data-post-id="offline-first-sqlite" data-blog-cat="movil" tabindex="0" role="button">
+          <div>
+            <span class="blog-kicker-invert"><i class="bi bi-star-fill" aria-hidden="true"></i> <span data-i18n="blog_featured_kicker">Artículo Destacado &bull; Arquitectura Móvil &bull; 6 min lectura</span></span>
+            <h3 data-i18n="post1_title">Arquitectura Móvil Offline-First con Kotlin, Flutter y SQLite: Cero Pérdida de Datos en Campo</h3>
+            <p data-i18n="post1_desc">
+              Guía práctica para diseñar ecosistemas móviles capaces de operar sin señal mediante persistencia local SQLite y sincronización automática e idempotente contra servicios .NET, SQL Server y PostgreSQL.
+            </p>
+            <div class="chip-row chip-row-spaced">
+              <span class="tech-chip tech-chip-dark">Kotlin &amp; Flutter</span>
+              <span class="tech-chip tech-chip-dark">SQLite</span>
+              <span class="tech-chip tech-chip-dark">.NET &amp; PostgreSQL</span>
+            </div>
+            <span class="btn btn-invert btn-sm">
+              <span data-i18n="blog_featured_btn">Leer ensayo completo</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </span>
+          </div>
+
+          <div class="blog-featured-aside">
+            <div>
+              <span class="featured-outline-kicker" data-i18n="blog_featured_outline">Estructura del ensayo</span>
+              <ul class="featured-outline-list">
+                <li><span>01</span> <em data-i18n="blog_featured_o1">Persistencia local primero (SQLite) como fuente confiable en zonas sin red.</em></li>
+                <li><span>02</span> <em data-i18n="blog_featured_o2">Colas de sincronización idempotente para reconexión intermitente sin duplicados.</em></li>
+                <li><span>03</span> <em data-i18n="blog_featured_o3">Consolidación transaccional en ASP.NET Core, SQL Server y PostgreSQL.</em></li>
+              </ul>
+            </div>
+            <span class="featured-author-note" data-i18n="blog_featured_author">Escrito por Luis Albares &bull; Edición 2026</span>
+          </div>
+        </article>
+
+        <!-- 4 Entradas Editoriales Compactas (Sin ruido de chips repetitivos) -->
+        <div class="blog-grid" id="blogGrid">
+          <article class="blog-card" data-post-id="analitica-predictiva-ia" data-blog-cat="datos" tabindex="0" role="button">
+            <div>
+              <div class="blog-card-meta">
+                <span class="blog-cat-tag" data-i18n="post2_cat">Datos &amp; IA</span>
+                <span data-i18n="post2_meta">5 min lectura &bull; 2026</span>
+              </div>
+              <h3 data-i18n="post2_title">De Registros Operativos a Alertas Tempranas: Analítica Predictiva con IA</h3>
+              <p data-i18n="post2_desc">
+                Cómo transformar históricos de SQL Server y PostgreSQL en tableros de supervisión en tiempo real capaces de detectar desviaciones y habilitar mantenimiento proactivo.
+              </p>
+            </div>
+            <div class="blog-card-foot">
+              <span class="blog-card-stack">SQL Server &middot; PostgreSQL &middot; IA</span>
+              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+
+          <article class="blog-card" data-post-id="inventario-flutter-dotnet" data-blog-cat="devops" tabindex="0" role="button">
+            <div>
+              <div class="blog-card-meta">
+                <span class="blog-cat-tag" data-i18n="post3_cat">DevOps &amp; .NET</span>
+                <span data-i18n="post3_meta">5 min lectura &bull; 2026</span>
+              </div>
+              <h3 data-i18n="post3_title">Inventario Multialmacén en Tiempo Real: Flutter + ASP.NET Core REST APIs</h3>
+              <p data-i18n="post3_desc">
+                Diseño de contratos RESTful, trazabilidad por movimiento y control de concurrencia para sincronizar existencias entre aplicaciones móviles y paneles web sin inconsistencias.
+              </p>
+            </div>
+            <div class="blog-card-foot">
+              <span class="blog-card-stack">Flutter &middot; C# &middot; ASP.NET Core</span>
+              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+
+          <article class="blog-card" data-post-id="devops-docker-linux-ia" data-blog-cat="devops" tabindex="0" role="button">
+            <div>
+              <div class="blog-card-meta">
+                <span class="blog-cat-tag" data-i18n="post4_cat">DevOps &amp; .NET</span>
+                <span data-i18n="post4_meta">4 min lectura &bull; 2026</span>
+              </div>
+              <h3 data-i18n="post4_title">Flujos Asistidos por IA + Docker en Linux: Entregas Rápidas sin Perder Rigor</h3>
+              <p data-i18n="post4_desc">
+                Cómo integrar desarrollo asistido por IA, control de versiones en Git y despliegue continuo con contenedores Docker en servidores Linux para evolucionar software con estabilidad.
+              </p>
+            </div>
+            <div class="blog-card-foot">
+              <span class="blog-card-stack">Docker &middot; Linux &middot; Git &amp; IA</span>
+              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+
+          <article class="blog-card" data-post-id="scrum-product-ux" data-blog-cat="producto" tabindex="0" role="button">
+            <div>
+              <div class="blog-card-meta">
+                <span class="blog-cat-tag" data-i18n="post5_cat">Producto &amp; UX</span>
+                <span data-i18n="post5_meta">4 min lectura &bull; 2026</span>
+              </div>
+              <h3 data-i18n="post5_title">Scrum, Project Ownership y Diseño UX: Del Requerimiento al Impacto Medible</h3>
+              <p data-i18n="post5_desc">
+                Por qué unir visión de negocio, atención consultiva y diseño centrado en el usuario garantiza que cada iteración de software resuelva un problema real y se adopte en operación.
+              </p>
+            </div>
+            <div class="blog-card-foot">
+              <span class="blog-card-stack">Scrum &middot; Product Ownership &middot; UX</span>
+              <span class="blog-read-cue"><span data-i18n="blog_read_short">Leer</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECCIÓN 05: CONTACTO DIRECTO (LIMPIO Y ENFOCADO) -->
     <section class="contact-section" id="contacto">
       <div class="container contact-grid">
         <div>
-          <span class="section-index" style="color:#7DD3FC;" data-i18n="contact_index">05 // CONTACTO DIRECTO</span>
-          <h2 class="section-title" style="color:#FFFFFF;" data-i18n="contact_title">Construyamos software confiable y orientado a datos</h2>
-          <p style="color:#CBD5E1;margin-top:12px;max-width:52ch;" data-i18n="contact_desc">
+          <span class="section-index contact-kicker" data-i18n="contact_index">05 // CONTACTO DIRECTO</span>
+          <h2 class="section-title contact-title" data-i18n="contact_title">Construyamos software confiable y orientado a datos</h2>
+          <p class="contact-desc" data-i18n="contact_desc">
             Disponible para proyectos de desarrollo móvil y web, arquitectura de bases de datos, consultoría técnica y oportunidades profesionales en equipos de ingeniería.
           </p>
 
           <div class="contact-list">
-            <div class="contact-row">
-              <div class="contact-row-info">
-                <span class="contact-row-label" data-i18n="lbl_location">Ubicación</span>
-                <span class="contact-row-val">El Viejo, Chinandega, Nicaragua</span>
-              </div>
-              <i class="bi bi-geo-alt-fill" style="color:#38BDF8;"></i>
-            </div>
-
             <div class="contact-row">
               <div class="contact-row-info">
                 <span class="contact-row-label" data-i18n="lbl_phone">Teléfono / WhatsApp</span>
@@ -1028,29 +913,24 @@
               <button type="button" class="copy-btn" data-copy="luisenrriquealvaressori@gmail.com" data-i18n="btn_copy">Copiar</button>
             </div>
 
-            <div class="contact-row">
+            <div class="contact-row contact-row-links">
               <div class="contact-row-info">
-                <span class="contact-row-label">LinkedIn</span>
-                <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener" class="contact-row-val">linkedin.com/in/luis-enrrique-albares-soriano-55396628b</a>
+                <span class="contact-row-label" data-i18n="lbl_links">Perfiles &amp; Ubicación</span>
+                <span class="contact-row-val">El Viejo, Chinandega, Nicaragua</span>
               </div>
-              <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener" class="copy-btn" data-i18n="btn_open">Abrir</a>
-            </div>
-
-            <div class="contact-row">
-              <div class="contact-row-info">
-                <span class="contact-row-label">GitHub</span>
-                <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener" class="contact-row-val">github.com/luisenrriquealvaressori-cmyk</a>
+              <div class="contact-inline-links">
+                <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener" class="copy-btn">LinkedIn ↗</a>
+                <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener" class="copy-btn">GitHub ↗</a>
               </div>
-              <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener" class="copy-btn" data-i18n="btn_open">Abrir</a>
             </div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="contact-cta-row">
             <button type="button" class="btn btn-invert btn-sm" id="btnFooterSaveVcf">
-              <i class="bi bi-person-vcard-fill"></i> <span data-i18n="btn_dl_vcf">Descargar Contacto (.vcf)</span>
+              <i class="bi bi-person-vcard-fill" aria-hidden="true"></i> <span data-i18n="btn_dl_vcf">Descargar Contacto (.vcf)</span>
             </button>
             <a href="cv.html" class="btn btn-invert-outline btn-sm">
-              <i class="bi bi-file-earmark-pdf-fill"></i> <span data-i18n="btn_open_cv">Abrir CV en PDF</span>
+              <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i> <span data-i18n="btn_open_cv">Abrir CV en PDF</span>
             </a>
           </div>
         </div>
@@ -1079,10 +959,10 @@
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-invert">
-                <i class="bi bi-whatsapp" style="color:#16A34A;"></i> <span data-i18n="form_btn_wa">Enviar por WhatsApp</span>
+                <i class="bi bi-whatsapp" aria-hidden="true"></i> <span data-i18n="form_btn_wa">Enviar por WhatsApp</span>
               </button>
               <button type="button" class="btn btn-invert-outline" id="btnSendEmailForm">
-                <i class="bi bi-envelope-fill"></i> <span data-i18n="form_btn_mail">Enviar por Correo</span>
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i> <span data-i18n="form_btn_mail">Enviar por Correo</span>
               </button>
             </div>
           </form>
@@ -1092,14 +972,15 @@
 
   </main>
 
-  <!-- FOOTER INDEPENDIENTE -->
+  <!-- FOOTER SOBRIO -->
   <footer class="site-footer no-print">
     <div class="container footer-inner">
       <span data-i18n="footer_copy">&copy; 2026 Luis Enrique Albares Soriano &bull; Desarrollo de Software y Análisis de Datos.</span>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;">
-        <a href="cv.html" data-i18n="footer_cv">Currículum PDF</a>
-        <a href="#blog" data-i18n="nav_blog">Blog</a>
+      <div class="footer-links">
+        <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
         <a href="#herramientas" data-i18n="nav_tools">Herramientas</a>
+        <a href="#experiencia" data-i18n="nav_experience">Experiencia</a>
+        <a href="#blog" data-i18n="nav_blog">Blog</a>
         <a href="#perfil" data-i18n="footer_top">Volver arriba</a>
       </div>
     </div>
@@ -1109,13 +990,13 @@
   <div class="reader-backdrop no-print" id="readerBackdrop" aria-hidden="true">
     <div class="reader-dialog" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
       <div class="reader-topbar">
-        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--petrol);font-weight:700;" id="readerMetaTop">BLOG // ARTÍCULO</span>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <span class="modal-kicker-text" id="readerMetaTop">BLOG // ARTÍCULO</span>
+        <div class="modal-topbar-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="btnCopyPostLink">
-            <i class="bi bi-link-45deg"></i> <span data-i18n="reader_copy_link">Copiar enlace</span>
+            <i class="bi bi-link-45deg" aria-hidden="true"></i> <span data-i18n="reader_copy_link">Copiar enlace</span>
           </button>
           <button type="button" class="btn btn-outline btn-sm" id="btnCloseReader" aria-label="Cerrar lector">
-            <i class="bi bi-x-lg"></i> <span data-i18n="reader_close">Cerrar</span>
+            <i class="bi bi-x-lg" aria-hidden="true"></i> <span data-i18n="reader_close">Cerrar</span>
           </button>
         </div>
       </div>
@@ -1125,20 +1006,20 @@
         <div class="reader-byline">
           <img src="assets/luis-albares.jpg" alt="Luis Enrique Albares Soriano">
           <div>
-            <strong style="display:block;color:var(--ink);">Luis Enrique Albares Soriano</strong>
-            <span style="color:var(--ink-muted);font-family:var(--font-mono);font-size:0.74rem;" id="readerBylineSub">Ingeniería en Sistemas &bull; UNAN-León</span>
+            <strong class="byline-author">Luis Enrique Albares Soriano</strong>
+            <span class="byline-sub" id="readerBylineSub">Ingeniería en Sistemas &bull; UNAN-León</span>
           </div>
         </div>
         <div class="reader-prose" id="readerContent"></div>
       </div>
       <div class="reader-footer">
-        <span style="font-size:0.82rem;color:var(--ink-muted);" data-i18n="reader_cta_q">¿Quieres conversar sobre esta arquitectura?</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="reader-footer-q" data-i18n="reader_cta_q">¿Quieres conversar sobre esta arquitectura?</span>
+        <div class="modal-topbar-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="btnNextPost">
-            <span data-i18n="reader_next">Siguiente artículo</span> <i class="bi bi-arrow-right"></i>
+            <span data-i18n="reader_next">Siguiente artículo</span> <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
           <a href="#contacto" class="btn btn-petrol btn-sm" id="btnReaderContact">
-            <i class="bi bi-chat-dots-fill"></i> <span data-i18n="reader_contact">Contactar</span>
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> <span data-i18n="reader_contact">Contactar</span>
           </a>
         </div>
       </div>
@@ -1149,21 +1030,21 @@
   <div class="reader-backdrop no-print" id="toolModalBackdrop" aria-hidden="true">
     <div class="reader-dialog tool-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle">
       <div class="reader-topbar">
-        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--petrol);font-weight:700;display:inline-flex;align-items:center;gap:8px;">
+        <span class="modal-kicker-text">
           <span id="toolModalCounter">01 / 24</span>
-          <span style="opacity:0.38;">|</span>
+          <span class="kicker-sep" aria-hidden="true">|</span>
           <span data-i18n="tool_modal_kicker">FICHA TÉCNICA // ECOSISTEMA</span>
         </span>
         <button type="button" class="btn btn-outline btn-sm" id="btnCloseToolModal" aria-label="Cerrar ficha">
-          <i class="bi bi-x-lg"></i> <span data-i18n="reader_close">Cerrar</span>
+          <i class="bi bi-x-lg" aria-hidden="true"></i> <span data-i18n="reader_close">Cerrar</span>
         </button>
       </div>
-      <div class="reader-body" style="padding:26px 30px 28px;">
+      <div class="reader-body tool-detail-body">
         <div class="tool-detail-hero">
           <span class="tool-detail-logo" id="toolModalLogo"></span>
           <div>
             <span class="blog-cat-tag" id="toolModalCat">Lenguaje</span>
-            <h2 id="toolModalTitle" style="margin:6px 0 0;font-size:1.65rem;">Tecnología</h2>
+            <h2 id="toolModalTitle" class="tool-modal-heading">Tecnología</h2>
           </div>
         </div>
 
@@ -1174,26 +1055,26 @@
           </div>
           <div class="tool-detail-kpi">
             <span data-i18n="tool_lbl_cadence">Uso en Producción</span>
-            <strong id="toolModalCadence">Uso Diario · Stack Principal</strong>
+            <strong id="toolModalCadence">Uso Diario &middot; Stack Principal</strong>
           </div>
         </div>
 
         <div class="tool-detail-rel-box">
-          <i class="bi bi-link-45deg"></i>
+          <i class="bi bi-link-45deg" aria-hidden="true"></i>
           <span id="toolModalRel">Frameworks vinculados</span>
         </div>
 
         <div>
           <div class="tool-detail-sec-title">
-            <i class="bi bi-info-circle-fill"></i>
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
             <span data-i18n="tool_sec_about">Resumen técnico</span>
           </div>
-          <p id="toolModalDesc" style="font-size:0.94rem;line-height:1.68;color:var(--ink-secondary);"></p>
+          <p id="toolModalDesc" class="tool-modal-desc"></p>
         </div>
 
         <div class="tool-detail-section">
           <div class="tool-detail-sec-title">
-            <i class="bi bi-check2-square"></i>
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
             <span data-i18n="tool_sec_uses">¿Para qué se usa en proyectos reales?</span>
           </div>
           <ul class="tool-uses-list" id="toolModalUses"></ul>
@@ -1201,29 +1082,29 @@
 
         <div class="tool-detail-section" id="toolModalRelatedSec">
           <div class="tool-detail-sec-title">
-            <i class="bi bi-diagram-3-fill"></i>
+            <i class="bi bi-diagram-3-fill" aria-hidden="true"></i>
             <span data-i18n="tool_sec_related">Se combina habitualmente con</span>
           </div>
           <div class="tool-related-row" id="toolModalRelated"></div>
         </div>
 
-        <div class="tool-post-callout" id="toolModalCaseBox" style="display:none;">
-          <div style="min-width:0;flex:1;">
+        <div class="tool-post-callout" id="toolModalCaseBox" hidden>
+          <div class="tool-case-copy">
             <small data-i18n="tool_sec_case">Caso práctico relacionado en el blog</small>
             <strong id="toolModalCaseTitle">Artículo técnico</strong>
           </div>
           <button type="button" class="btn btn-invert btn-sm" id="toolModalCaseBtn">
-            <span data-i18n="tool_open_case">Leer caso</span> <i class="bi bi-arrow-right"></i>
+            <span data-i18n="tool_open_case">Leer caso</span> <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
       <div class="reader-footer">
         <button type="button" class="btn btn-ghost btn-sm" id="btnPrevTool">
-          <i class="bi bi-arrow-left"></i> <span data-i18n="tool_modal_prev">Anterior</span>
+          <i class="bi bi-arrow-left" aria-hidden="true"></i> <span data-i18n="tool_modal_prev">Anterior</span>
         </button>
-        <span id="toolModalFooterCount" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);font-weight:700;">01 / 24</span>
+        <span id="toolModalFooterCount" class="modal-footer-count">01 / 24</span>
         <button type="button" class="btn btn-petrol btn-sm" id="btnNextTool">
-          <span data-i18n="tool_modal_next">Siguiente</span> <i class="bi bi-arrow-right"></i>
+          <span data-i18n="tool_modal_next">Siguiente</span> <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -1233,13 +1114,13 @@
   <div class="reader-backdrop no-print" id="certModalBackdrop" aria-hidden="true">
     <div class="reader-dialog cert-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
       <div class="reader-topbar">
-        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--petrol);font-weight:700;" id="certModalCounter">CERTIFICADO 01 / 06</span>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <span class="modal-kicker-text" id="certModalCounter">01 / 06</span>
+        <div class="modal-topbar-actions">
           <a href="#" target="_blank" rel="noopener" class="btn btn-petrol btn-sm" id="certModalOpenOrig">
-            <i class="bi bi-box-arrow-up-right"></i> <span id="certModalOrigLabel" data-i18n="cert_download_pdf">Abrir / Descargar PDF</span>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> <span id="certModalOrigLabel" data-i18n="cert_download_pdf">Abrir / Descargar PDF</span>
           </a>
           <button type="button" class="btn btn-outline btn-sm" id="btnCloseCertModal" aria-label="Cerrar visor">
-            <i class="bi bi-x-lg"></i> <span data-i18n="reader_close">Cerrar</span>
+            <i class="bi bi-x-lg" aria-hidden="true"></i> <span data-i18n="reader_close">Cerrar</span>
           </button>
         </div>
       </div>
@@ -1249,14 +1130,14 @@
       <div class="cert-lightbox-meta">
         <div>
           <h3 id="certModalTitle">Certificado</h3>
-          <p id="certModalMeta">Institución · Fecha · Registro</p>
+          <p id="certModalMeta">Institución &middot; Fecha &middot; Registro</p>
         </div>
-        <div style="display:flex;gap:8px;">
+        <div class="modal-topbar-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="btnPrevCert">
-            <i class="bi bi-arrow-left"></i> <span data-i18n="tool_modal_prev">Anterior</span>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> <span data-i18n="tool_modal_prev">Anterior</span>
           </button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnNextCert">
-            <span data-i18n="tool_modal_next">Siguiente</span> <i class="bi bi-arrow-right"></i>
+            <span data-i18n="tool_modal_next">Siguiente</span> <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -1279,13 +1160,13 @@
     </div>
   </div>
 
-  <!-- Back to top & Toast -->
+  <!-- Back to top (solo desktop, esquina derecha discreta) & Toast -->
   <button type="button" class="back-top-btn no-print" id="backTopBtn" aria-label="Volver arriba">
-    <i class="bi bi-arrow-up"></i>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
   </button>
 
   <div class="mono-toast no-print" id="monoToast" role="status" aria-live="polite">
-    <i class="bi bi-check-circle-fill" style="color:#38BDF8;"></i>
+    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
     <span id="monoToastMsg">Listo</span>
   </div>
 

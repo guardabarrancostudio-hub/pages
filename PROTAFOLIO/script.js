@@ -1,11 +1,12 @@
 /**
- * LUIS ENRIQUE ALBARES SORIANO — PORTAFOLIO & BLOG PROFESIONAL
- * Motor Multilingüe (ES/EN/FR/DE/RU/ZH), Filtros de Herramientas & Blog, Lector Modal, Ctrl+K y .VCF
+ * LUIS ENRIQUE ALBARES SORIANO — PORTAFOLIO & CUADERNO TÉCNICO
+ * Motor Multilingüe (6 idiomas), Tabs Progresivos (8→24 Tools, 3+3 Certs),
+ * Modales con Focus Trap, Scroll-Spy sin Layout Thrashing, Ctrl+K y .VCF
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
-     1. ARTÍCULOS DEL BLOG (CON SOPORTE MULTILINGÜE)
+     1. ARTÍCULOS Y CASOS DE ARQUITECTURA
      ======================================================================== */
   const BLOG_POSTS = [
     {
@@ -131,18 +132,37 @@ docker compose up -d --remove-orphans</pre>
   ];
 
   /* ========================================================================
-     2. TOAST DE NOTIFICACIÓN
+     2. TOAST & HELPER DE FOCUS TRAP PARA MODALES ACCESIBLES
      ======================================================================== */
   const toastEl = document.getElementById('monoToast');
   const toastMsg = document.getElementById('monoToastMsg');
   let toastTimer = null;
+  let lastFocusedEl = null;
 
   function showToast(message) {
     if (!toastEl || !toastMsg) return;
     toastMsg.textContent = message;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+  }
+
+  function rememberFocus() {
+    if (document.activeElement && document.activeElement !== document.body) {
+      lastFocusedEl = document.activeElement;
+    }
+  }
+
+  function restoreFocus() {
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      try { lastFocusedEl.focus(); } catch (e) {}
+    }
+    lastFocusedEl = null;
+  }
+
+  function getActiveModalDialog() {
+    const openBackdrop = document.querySelector('.reader-backdrop.open, .cmd-backdrop.open');
+    return openBackdrop ? openBackdrop.querySelector('[role="dialog"]') : null;
   }
 
   /* ========================================================================
@@ -188,7 +208,7 @@ docker compose up -d --remove-orphans</pre>
       if (k && dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
     });
 
-    updateThemeLabel();
+    updateThemeButton();
     if (typeof refreshOpenModalsOnLangChange === 'function') {
       refreshOpenModalsOnLangChange();
     }
@@ -204,15 +224,20 @@ docker compose up -d --remove-orphans</pre>
   }
 
   /* ========================================================================
-     4. MODO CLARO ⇄ MODO OSCURO & TONO DEL RETRATO
+     4. MODO CLARO ⇄ MODO OSCURO
      ======================================================================== */
   const btnToggleTheme = document.getElementById('btnToggleTheme');
-  const themeToggleLabel = document.getElementById('themeToggleLabel');
+  const themeToggleIcon = document.getElementById('themeToggleIcon');
 
-  function updateThemeLabel() {
+  function updateThemeButton() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (themeToggleLabel) {
-      themeToggleLabel.textContent = isDark ? t('util_light') : t('util_dark');
+    const nextLabel = isDark ? t('util_light') : t('util_dark');
+    if (themeToggleIcon) {
+      themeToggleIcon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+    }
+    if (btnToggleTheme) {
+      btnToggleTheme.setAttribute('aria-label', nextLabel);
+      btnToggleTheme.setAttribute('title', nextLabel);
     }
   }
 
@@ -220,10 +245,11 @@ docker compose up -d --remove-orphans</pre>
     const isDark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     localStorage.setItem('luisBlogTheme', isDark ? 'dark' : 'light');
-    updateThemeLabel();
+    updateThemeButton();
   }
 
-  applyTheme(localStorage.getItem('luisBlogTheme') || 'light');
+  const forcedTheme = new URLSearchParams(window.location.search).get('theme');
+  applyTheme(forcedTheme === 'dark' || forcedTheme === 'light' ? forcedTheme : (localStorage.getItem('luisBlogTheme') || 'light'));
 
   if (btnToggleTheme) {
     btnToggleTheme.addEventListener('click', () => {
@@ -234,119 +260,108 @@ docker compose up -d --remove-orphans</pre>
     });
   }
 
-  const portraitFrame = document.getElementById('portraitFrame');
-  const btnTogglePhotoTone = document.getElementById('btnTogglePhotoTone');
-  const photoToneLabel = document.getElementById('photoToneLabel');
-  if (portraitFrame && btnTogglePhotoTone) {
-    btnTogglePhotoTone.addEventListener('click', () => {
-      const isBw = portraitFrame.classList.toggle('is-bw');
-      if (photoToneLabel) photoToneLabel.textContent = isBw ? 'Color' : 'B&N';
-    });
-  }
-
   /* ========================================================================
-     5. NAVBAR, MENÚ MÓVIL, PROGRESO DE LECTURA Y BACK TO TOP
+     5. NAVBAR, MENÚ MÓVIL Y SCROLL-SPY (SIN LAYOUT THRASHING)
      ======================================================================== */
   const navbar = document.getElementById('navbar');
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
-  const scrollBar = document.getElementById('scrollProgressBar');
   const backTopBtn = document.getElementById('backTopBtn');
   const navLinks = Array.from(document.querySelectorAll('.nav-menu .nav-link'));
-  const trackedSections = ['perfil', 'blog', 'herramientas', 'proyectos', 'experiencia', 'contacto']
+  const trackedSections = ['proyectos', 'herramientas', 'experiencia', 'blog', 'contacto']
     .map(id => document.getElementById(id))
     .filter(Boolean);
+
+  function closeMobileNav() {
+    if (!navMenu || !menuToggle) return;
+    navMenu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
+  }
 
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
       const open = navMenu.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuToggle.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+      menuToggle.innerHTML = open
+        ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+        : '<i class="bi bi-list" aria-hidden="true"></i>';
     });
 
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.innerHTML = '<i class="bi bi-list"></i>';
-      });
-    });
+    navLinks.forEach(link => link.addEventListener('click', closeMobileNav));
   }
 
-  function onScrollUpdate() {
+  let scrollTicking = false;
+  function syncScrollChrome() {
     const y = window.scrollY || 0;
-    if (navbar) navbar.classList.toggle('scrolled', y > 20);
+    if (navbar) navbar.classList.toggle('scrolled', y > 16);
     if (backTopBtn) backTopBtn.classList.toggle('visible', y > 420);
-
-    if (scrollBar) {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
-      scrollBar.style.width = `${pct}%`;
+    if (y < 240) {
+      navLinks.forEach(link => link.classList.remove('active'));
     }
-
-    let currentId = trackedSections[0] ? trackedSections[0].id : 'perfil';
-    trackedSections.forEach(sec => {
-      if (sec.offsetTop - 140 <= y) currentId = sec.id;
-    });
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-    });
+    scrollTicking = false;
   }
 
-  window.addEventListener('scroll', onScrollUpdate, { passive: true });
-  onScrollUpdate();
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(syncScrollChrome);
+    }
+  }, { passive: true });
+  syncScrollChrome();
+
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const spyObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-32% 0px -56% 0px', threshold: 0 });
+    trackedSections.forEach(sec => spyObs.observe(sec));
+  }
 
   if (backTopBtn) {
     backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   /* ========================================================================
-     6. FILTROS Y BUSCADOR DE HERRAMIENTAS, LENGUAJES Y FRAMEWORKS
+     6. STACK & HERRAMIENTAS: TABS PROGRESIVOS (8 CORE POR DEFECTO → 24 TOTALES)
      ======================================================================== */
-  let activeToolCat = 'all';
+  let activeToolCat = 'core';
   const toolFilterBtns = Array.from(document.querySelectorAll('#toolsFilterPills .filter-pill'));
-  const toolsSearchInput = document.getElementById('toolsSearchInput');
   const toolCards = Array.from(document.querySelectorAll('#toolsGrid .tool-card'));
-  const toolsEmptyState = document.getElementById('toolsEmptyState');
-  const btnResetTools = document.getElementById('btnResetTools');
 
   function applyToolsFilters() {
-    const q = (toolsSearchInput ? toolsSearchInput.value : '').trim().toLowerCase();
-    let visible = 0;
-
     toolCards.forEach(card => {
       const cat = card.getAttribute('data-tool-cat') || '';
-      const tags = (card.getAttribute('data-tool-tags') || '') + ' ' + (card.textContent || '');
-      const match = (activeToolCat === 'all' || cat === activeToolCat) && (!q || tags.toLowerCase().includes(q));
+      const isCore = card.getAttribute('data-tool-core') === 'true';
+      const match =
+        activeToolCat === 'all' ||
+        (activeToolCat === 'core' ? isCore : cat === activeToolCat);
       card.classList.toggle('is-hidden', !match);
-      if (match) visible++;
     });
-
-    if (toolsEmptyState) {
-      toolsEmptyState.classList.toggle('visible', visible === 0);
-    }
   }
 
   toolFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      activeToolCat = btn.getAttribute('data-tool-cat') || 'all';
-      toolFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      activeToolCat = btn.getAttribute('data-tool-cat') || 'core';
+      toolFilterBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
       applyToolsFilters();
     });
   });
 
-  if (toolsSearchInput) toolsSearchInput.addEventListener('input', applyToolsFilters);
-  if (btnResetTools) {
-    btnResetTools.addEventListener('click', () => {
-      activeToolCat = 'all';
-      if (toolsSearchInput) toolsSearchInput.value = '';
-      toolFilterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-tool-cat') === 'all'));
-      applyToolsFilters();
-    });
-  }
+  applyToolsFilters();
 
   /* ========================================================================
-     6.5 MODAL DETALLE DE HERRAMIENTAS / LENGUAJES / FRAMEWORKS
+     6.5 MODAL FICHA TÉCNICA DETALLADA (24 TECNOLOGÍAS × 6 IDIOMAS)
      ======================================================================== */
   const TOOLS_META = window.PORTFOLIO_TOOLS_META || {};
   const toolModalBackdrop = document.getElementById('toolModalBackdrop');
@@ -378,12 +393,13 @@ docker compose up -d --remove-orphans</pre>
   let activeToolIdx = 0;
   let activeToolCasePostId = null;
 
-  function openToolModal(idxOrId) {
+  function openToolModal(idxOrId, isSwitch = false) {
     const idx = typeof idxOrId === 'number'
       ? idxOrId
       : (toolIdToIdx[idxOrId] !== undefined ? toolIdToIdx[idxOrId] : -1);
     const card = toolCards[idx];
     if (!card || !toolModalBackdrop) return;
+    if (!isSwitch && !toolModalBackdrop.classList.contains('open')) rememberFocus();
     activeToolIdx = idx;
 
     const toolId = card.getAttribute('data-tool-id') || '';
@@ -395,8 +411,6 @@ docker compose up -d --remove-orphans</pre>
     const logoBox = card.querySelector('.tool-logo-box');
     if (toolModalLogo && logoBox) {
       toolModalLogo.innerHTML = logoBox.innerHTML;
-      toolModalLogo.style.background = logoBox.style.background || '';
-      toolModalLogo.style.borderColor = logoBox.style.borderColor || '';
     }
     if (toolModalTitle) toolModalTitle.textContent = card.getAttribute('data-tool-name') || '';
     if (toolModalCat) toolModalCat.textContent = t(card.getAttribute('data-tool-cat-key') || 'cat_lang');
@@ -429,10 +443,10 @@ docker compose up -d --remove-orphans</pre>
     if (toolModalRelated && toolModalRelatedSec) {
       toolModalRelated.innerHTML = '';
       const relatedIds = (meta && Array.isArray(meta.related)) ? meta.related.filter(id => toolIdToIdx[id] !== undefined) : [];
-      toolModalRelatedSec.style.display = relatedIds.length ? '' : 'none';
+      toolModalRelatedSec.hidden = relatedIds.length === 0;
       relatedIds.forEach(relId => {
         const relCard = toolCards[toolIdToIdx[relId]];
-        const shortLabel = (relCard && relCard.querySelector('h3') && relCard.querySelector('h3').textContent)
+        const shortLabel = (relCard && relCard.querySelector('.tool-card-title') && relCard.querySelector('.tool-card-title').textContent)
           || (relCard && relCard.getAttribute('data-tool-name'))
           || relId;
         const btn = document.createElement('button');
@@ -441,7 +455,7 @@ docker compose up -d --remove-orphans</pre>
         btn.setAttribute('data-jump-tool', relId);
         btn.innerHTML = `<span></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>`;
         btn.querySelector('span').textContent = shortLabel;
-        btn.addEventListener('click', () => openToolModal(relId));
+        btn.addEventListener('click', () => openToolModal(relId, true));
         toolModalRelated.appendChild(btn);
       });
     }
@@ -452,30 +466,34 @@ docker compose up -d --remove-orphans</pre>
       if (matchedPost) {
         activeToolCasePostId = matchedPost.id;
         if (toolModalCaseTitle) toolModalCaseTitle.textContent = t(matchedPost.titleKey);
-        toolModalCaseBox.style.display = 'flex';
+        toolModalCaseBox.hidden = false;
       } else {
-        toolModalCaseBox.style.display = 'none';
+        toolModalCaseBox.hidden = true;
       }
     }
 
+    const dialog = toolModalBackdrop.querySelector('.reader-dialog');
+    if (dialog) dialog.scrollTop = 0;
+
     toolModalBackdrop.classList.add('open');
     toolModalBackdrop.setAttribute('aria-hidden', 'false');
-    toolModalBackdrop.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+    if (!isSwitch && btnCloseToolModal) setTimeout(() => btnCloseToolModal.focus(), 30);
   }
 
-  function closeToolModal() {
+  function closeToolModal(shouldRestoreFocus = true) {
     if (!toolModalBackdrop) return;
     toolModalBackdrop.classList.remove('open');
     toolModalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (shouldRestoreFocus) restoreFocus();
   }
 
   if (toolModalCaseBtn) {
     toolModalCaseBtn.addEventListener('click', () => {
       const targetPostId = activeToolCasePostId;
       if (!targetPostId) return;
-      closeToolModal();
+      closeToolModal(false);
       openPost(targetPostId);
     });
   }
@@ -484,17 +502,17 @@ docker compose up -d --remove-orphans</pre>
     card.addEventListener('click', () => openToolModal(idx));
   });
 
-  if (btnCloseToolModal) btnCloseToolModal.addEventListener('click', closeToolModal);
+  if (btnCloseToolModal) btnCloseToolModal.addEventListener('click', () => closeToolModal(true));
   if (toolModalBackdrop) {
     toolModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === toolModalBackdrop) closeToolModal();
+      if (e.target === toolModalBackdrop) closeToolModal(true);
     });
   }
-  if (btnPrevTool) btnPrevTool.addEventListener('click', () => openToolModal((activeToolIdx - 1 + toolCards.length) % toolCards.length));
-  if (btnNextTool) btnNextTool.addEventListener('click', () => openToolModal((activeToolIdx + 1) % toolCards.length));
+  if (btnPrevTool) btnPrevTool.addEventListener('click', () => openToolModal((activeToolIdx - 1 + toolCards.length) % toolCards.length, true));
+  if (btnNextTool) btnNextTool.addEventListener('click', () => openToolModal((activeToolIdx + 1) % toolCards.length, true));
 
   /* ========================================================================
-     6.6 VISOR LIGHTBOX HD DE CERTIFICADOS OFICIALES (PROTAFOLIO/certificados/)
+     6.6 CERTIFICADOS OFICIALES: TABS (INATEC 3 / CISCO 3 / TODOS 6) + LIGHTBOX HD
      ======================================================================== */
   const CERTIFICATES = [
     {
@@ -553,6 +571,32 @@ docker compose up -d --remove-orphans</pre>
     }
   ];
 
+  let activeCertOrg = 'inatec';
+  const certFilterBtns = Array.from(document.querySelectorAll('#certFilterPills .filter-pill'));
+  const certCards = Array.from(document.querySelectorAll('#certsGrid .cert-thumb-card'));
+
+  function applyCertFilters() {
+    certCards.forEach(card => {
+      const org = card.getAttribute('data-cert-org') || '';
+      const match = activeCertOrg === 'all' || org === activeCertOrg;
+      card.classList.toggle('is-hidden', !match);
+    });
+  }
+
+  certFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCertOrg = btn.getAttribute('data-cert-org') || 'inatec';
+      certFilterBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      applyCertFilters();
+    });
+  });
+
+  applyCertFilters();
+
   const certModalBackdrop = document.getElementById('certModalBackdrop');
   const certModalCounter = document.getElementById('certModalCounter');
   const certModalImg = document.getElementById('certModalImg');
@@ -565,11 +609,12 @@ docker compose up -d --remove-orphans</pre>
   const btnNextCert = document.getElementById('btnNextCert');
   let activeCertIdx = 0;
 
-  function openCertModal(certIdOrIdx) {
+  function openCertModal(certIdOrIdx, isSwitch = false) {
     const idx = typeof certIdOrIdx === 'number'
       ? certIdOrIdx
       : CERTIFICATES.findIndex(c => c.id === certIdOrIdx);
     if (idx < 0 || !CERTIFICATES[idx] || !certModalBackdrop) return;
+    if (!isSwitch && !certModalBackdrop.classList.contains('open')) rememberFocus();
     activeCertIdx = idx;
     const cert = CERTIFICATES[idx];
 
@@ -579,13 +624,14 @@ docker compose up -d --remove-orphans</pre>
       certModalImg.alt = t(cert.titleKey);
     }
     if (certModalTitle) certModalTitle.textContent = t(cert.titleKey);
-    if (certModalMeta) certModalMeta.textContent = `${cert.issuer} • ${cert.meta}`;
+    if (certModalMeta) certModalMeta.textContent = `${cert.issuer} · ${cert.meta}`;
     if (certModalOpenOrig) certModalOpenOrig.href = cert.original;
     if (certModalOrigLabel) certModalOrigLabel.textContent = cert.isPdf ? t('cert_download_pdf') : t('cert_open_img');
 
     certModalBackdrop.classList.add('open');
     certModalBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (!isSwitch && btnCloseCertModal) setTimeout(() => btnCloseCertModal.focus(), 30);
   }
 
   function closeCertModal() {
@@ -593,6 +639,7 @@ docker compose up -d --remove-orphans</pre>
     certModalBackdrop.classList.remove('open');
     certModalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    restoreFocus();
   }
 
   document.querySelectorAll('[data-open-cert]').forEach(btn => {
@@ -605,53 +652,35 @@ docker compose up -d --remove-orphans</pre>
       if (e.target === certModalBackdrop) closeCertModal();
     });
   }
-  if (btnPrevCert) btnPrevCert.addEventListener('click', () => openCertModal((activeCertIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length));
-  if (btnNextCert) btnNextCert.addEventListener('click', () => openCertModal((activeCertIdx + 1) % CERTIFICATES.length));
+  if (btnPrevCert) btnPrevCert.addEventListener('click', () => openCertModal((activeCertIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length, true));
+  if (btnNextCert) btnNextCert.addEventListener('click', () => openCertModal((activeCertIdx + 1) % CERTIFICATES.length, true));
 
   /* ========================================================================
-     7. BLOG: FILTROS, BUSCADOR Y LECTOR EDITORIAL DE ARTÍCULOS
+     7. BLOG EDITORIAL: FILTROS Y LECTOR MODAL
      ======================================================================== */
   let activeBlogCat = 'all';
   const blogFilterBtns = Array.from(document.querySelectorAll('#blogFilterPills .filter-pill'));
-  const blogSearchInput = document.getElementById('blogSearchInput');
   const blogArticles = Array.from(document.querySelectorAll('[data-post-id]'));
-  const blogEmptyState = document.getElementById('blogEmptyState');
-  const btnResetBlog = document.getElementById('btnResetBlog');
 
   function applyBlogFilters() {
-    const q = (blogSearchInput ? blogSearchInput.value : '').trim().toLowerCase();
-    let visibleCount = 0;
-
     blogArticles.forEach(el => {
       const cat = el.getAttribute('data-blog-cat') || '';
-      const txt = (el.textContent || '').toLowerCase();
-      const match = (activeBlogCat === 'all' || cat === activeBlogCat) && (!q || txt.includes(q));
+      const match = activeBlogCat === 'all' || cat === activeBlogCat;
       el.classList.toggle('is-hidden', !match);
-      if (match) visibleCount++;
     });
-
-    if (blogEmptyState) {
-      blogEmptyState.classList.toggle('visible', visibleCount === 0);
-    }
   }
 
   blogFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       activeBlogCat = btn.getAttribute('data-blog-cat') || 'all';
-      blogFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      blogFilterBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
       applyBlogFilters();
     });
   });
-
-  if (blogSearchInput) blogSearchInput.addEventListener('input', applyBlogFilters);
-  if (btnResetBlog) {
-    btnResetBlog.addEventListener('click', () => {
-      activeBlogCat = 'all';
-      if (blogSearchInput) blogSearchInput.value = '';
-      blogFilterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-blog-cat') === 'all'));
-      applyBlogFilters();
-    });
-  }
 
   const readerBackdrop = document.getElementById('readerBackdrop');
   const readerMetaTop = document.getElementById('readerMetaTop');
@@ -665,9 +694,10 @@ docker compose up -d --remove-orphans</pre>
   const btnReaderContact = document.getElementById('btnReaderContact');
   let activePostIdx = 0;
 
-  function openPost(postId) {
+  function openPost(postId, isSwitch = false) {
     const idx = BLOG_POSTS.findIndex(p => p.id === postId);
     if (idx === -1 || !readerBackdrop) return;
+    if (!isSwitch && !readerBackdrop.classList.contains('open')) rememberFocus();
     activePostIdx = idx;
     const post = BLOG_POSTS[idx];
 
@@ -682,22 +712,26 @@ docker compose up -d --remove-orphans</pre>
 
     if (readerContent) {
       const langSummaryBanner = currentLang !== 'es'
-        ? `<blockquote class="reader-quote">${localizedDesc}</blockquote>`
+        ? `<div class="reader-lang-note"><i class="bi bi-translate" aria-hidden="true"></i><span>${t('reader_orig_note')}</span></div><blockquote class="reader-quote">${localizedDesc}</blockquote>`
         : '';
       readerContent.innerHTML = langSummaryBanner + post.bodyEs;
     }
 
+    const dialog = readerBackdrop.querySelector('.reader-dialog');
+    if (dialog) dialog.scrollTop = 0;
+
     readerBackdrop.classList.add('open');
     readerBackdrop.setAttribute('aria-hidden', 'false');
-    readerBackdrop.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+    if (!isSwitch && btnCloseReader) setTimeout(() => btnCloseReader.focus(), 30);
   }
 
-  function closeReader() {
+  function closeReader(shouldRestoreFocus = true) {
     if (!readerBackdrop) return;
     readerBackdrop.classList.remove('open');
     readerBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (shouldRestoreFocus) restoreFocus();
   }
 
   blogArticles.forEach(article => {
@@ -715,18 +749,18 @@ docker compose up -d --remove-orphans</pre>
     btn.addEventListener('click', () => openPost(btn.getAttribute('data-open-post')));
   });
 
-  if (btnCloseReader) btnCloseReader.addEventListener('click', closeReader);
-  if (btnReaderContact) btnReaderContact.addEventListener('click', closeReader);
+  if (btnCloseReader) btnCloseReader.addEventListener('click', () => closeReader(true));
+  if (btnReaderContact) btnReaderContact.addEventListener('click', () => closeReader(false));
   if (readerBackdrop) {
     readerBackdrop.addEventListener('click', (e) => {
-      if (e.target === readerBackdrop) closeReader();
+      if (e.target === readerBackdrop) closeReader(true);
     });
   }
 
   if (btnNextPost) {
     btnNextPost.addEventListener('click', () => {
       const next = (activePostIdx + 1) % BLOG_POSTS.length;
-      openPost(BLOG_POSTS[next].id);
+      openPost(BLOG_POSTS[next].id, true);
     });
   }
 
@@ -741,11 +775,6 @@ docker compose up -d --remove-orphans</pre>
         showToast(url);
       }
     });
-  }
-
-  if (window.location.hash.startsWith('#post=')) {
-    const targetPost = window.location.hash.replace('#post=', '').trim();
-    if (targetPost) openPost(targetPost);
   }
 
   /* ========================================================================
@@ -790,10 +819,8 @@ docker compose up -d --remove-orphans</pre>
     showToast('.VCF');
   }
 
-  ['btnDownloadVcfTop', 'btnHeroSaveVcf', 'btnFooterSaveVcf'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('click', downloadVCard);
-  });
+  const btnFooterSaveVcf = document.getElementById('btnFooterSaveVcf');
+  if (btnFooterSaveVcf) btnFooterSaveVcf.addEventListener('click', downloadVCard);
 
   /* ========================================================================
      9. FORMULARIO DE CONTACTO DIRECTO (WHATSAPP & CORREO)
@@ -832,7 +859,7 @@ docker compose up -d --remove-orphans</pre>
   }
 
   /* ========================================================================
-     10. COMMAND PALETTE (CTRL+K)
+     10. COMMAND PALETTE (CTRL+K) — BUSCADOR GLOBAL ÚNICO
      ======================================================================== */
   const cmdBackdrop = document.getElementById('cmdBackdrop');
   const cmdInput = document.getElementById('cmdInput');
@@ -842,11 +869,10 @@ docker compose up -d --remove-orphans</pre>
 
   function getCmdItems() {
     return [
-      { title: t('nav_profile'), sub: 'Luis Enrique Albares Soriano', tag: '00', action: () => { window.location.hash = '#perfil'; } },
-      { title: t('blog_title'), sub: t('blog_filter_all'), tag: t('nav_blog'), action: () => { window.location.hash = '#blog'; } },
-      { title: t('tools_title'), sub: 'C#, Java, JS, Kotlin, PHP, Docker, Render, Neon, pgAdmin, DBeaver, Navicat, QGIS', tag: t('nav_tools'), action: () => { window.location.hash = '#herramientas'; } },
       { title: t('proj_title'), sub: 'IA · Flutter · Offline-First', tag: t('nav_projects'), action: () => { window.location.hash = '#proyectos'; } },
-      { title: t('exp_title'), sub: 'Full Stack · Claro · UNAN-León · Hackathon & Rally 2026', tag: t('nav_experience'), action: () => { window.location.hash = '#experiencia'; } },
+      { title: t('tools_title'), sub: 'C#, Java, JS, Kotlin, PHP, Docker, Render, Neon, pgAdmin, DBeaver, Navicat, QGIS', tag: t('nav_tools'), action: () => { window.location.hash = '#herramientas'; } },
+      { title: t('exp_title'), sub: 'Full Stack · UNAN-León · 6 Certificados · Hackathon & Rally 2026', tag: t('nav_experience'), action: () => { window.location.hash = '#experiencia'; } },
+      { title: t('blog_title'), sub: t('blog_filter_all'), tag: t('nav_blog'), action: () => { window.location.hash = '#blog'; } },
       { title: t('util_cv'), sub: 'cv.html', tag: 'PDF', action: () => { window.location.href = 'cv.html'; } },
       { title: t('btn_dl_vcf'), sub: '+505 7782-1952 · luisenrriquealvaressori@gmail.com', tag: '.VCF', action: downloadVCard },
       ...CERTIFICATES.map(c => ({
@@ -900,7 +926,7 @@ docker compose up -d --remove-orphans</pre>
     cmdList.querySelectorAll('.cmd-item').forEach(btn => {
       btn.addEventListener('click', () => {
         const i = Number(btn.getAttribute('data-cmd-idx'));
-        closeCmd();
+        closeCmd(false);
         if (cmdFiltered[i]) cmdFiltered[i].action();
       });
     });
@@ -908,8 +934,10 @@ docker compose up -d --remove-orphans</pre>
 
   function openCmd() {
     if (!cmdBackdrop) return;
+    rememberFocus();
     cmdBackdrop.classList.add('open');
     cmdBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
     renderCmd('');
     if (cmdInput) {
       cmdInput.value = '';
@@ -917,17 +945,19 @@ docker compose up -d --remove-orphans</pre>
     }
   }
 
-  function closeCmd() {
+  function closeCmd(shouldRestoreFocus = true) {
     if (!cmdBackdrop) return;
     cmdBackdrop.classList.remove('open');
     cmdBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (shouldRestoreFocus) restoreFocus();
   }
 
   if (btnOpenCmd) btnOpenCmd.addEventListener('click', openCmd);
-  if (btnCloseCmd) btnCloseCmd.addEventListener('click', closeCmd);
+  if (btnCloseCmd) btnCloseCmd.addEventListener('click', () => closeCmd(true));
   if (cmdBackdrop) {
     cmdBackdrop.addEventListener('click', (e) => {
-      if (e.target === cmdBackdrop) closeCmd();
+      if (e.target === cmdBackdrop) closeCmd(true);
     });
   }
 
@@ -949,7 +979,7 @@ docker compose up -d --remove-orphans</pre>
       } else if (e.key === 'Enter') {
         e.preventDefault();
         const chosen = cmdFiltered[cmdActiveIdx];
-        closeCmd();
+        closeCmd(false);
         if (chosen) chosen.action();
       }
     });
@@ -958,36 +988,50 @@ docker compose up -d --remove-orphans</pre>
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd();
+      if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd(true);
       else openCmd();
-    } else if (e.key === 'Escape') {
-      if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd();
-      if (readerBackdrop && readerBackdrop.classList.contains('open')) closeReader();
-      if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) closeToolModal();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const dialog = getActiveModalDialog();
+      if (dialog) {
+        const focusables = Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter(el => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd(true);
+      if (readerBackdrop && readerBackdrop.classList.contains('open')) closeReader(true);
+      if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) closeToolModal(true);
       if (certModalBackdrop && certModalBackdrop.classList.contains('open')) closeCertModal();
+      closeMobileNav();
     } else if (certModalBackdrop && certModalBackdrop.classList.contains('open')) {
-      if (e.key === 'ArrowRight') openCertModal((activeCertIdx + 1) % CERTIFICATES.length);
-      if (e.key === 'ArrowLeft') openCertModal((activeCertIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length);
+      if (e.key === 'ArrowRight') openCertModal((activeCertIdx + 1) % CERTIFICATES.length, true);
+      if (e.key === 'ArrowLeft') openCertModal((activeCertIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length, true);
     } else if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) {
-      if (e.key === 'ArrowRight') openToolModal((activeToolIdx + 1) % toolCards.length);
-      if (e.key === 'ArrowLeft') openToolModal((activeToolIdx - 1 + toolCards.length) % toolCards.length);
+      if (e.key === 'ArrowRight') openToolModal((activeToolIdx + 1) % toolCards.length, true);
+      if (e.key === 'ArrowLeft') openToolModal((activeToolIdx - 1 + toolCards.length) % toolCards.length, true);
     }
   });
 
   /* ========================================================================
-     11. SCROLL REVEAL CALMO + PROTECCIÓN DE IMPRESIÓN + INIT IDIOMA
+     11. SCROLL REVEAL CALMO + INIT IDIOMA + DEEP LINKS (#post= / #tool=)
      ======================================================================== */
   const revealNodes = Array.from(document.querySelectorAll('.reveal'));
-  function revealInViewportNow() {
-    const vh = window.innerHeight || 900;
-    revealNodes.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh + 120) {
-        el.classList.add('is-visible');
-      }
-    });
-  }
-
   if ('IntersectionObserver' in window && revealNodes.length) {
     const obs = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -996,12 +1040,9 @@ docker compose up -d --remove-orphans</pre>
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.02, rootMargin: '80px 0px' });
+    }, { threshold: 0.05, rootMargin: '60px 0px' });
     revealNodes.forEach(el => obs.observe(el));
 
-    revealInViewportNow();
-    window.addEventListener('hashchange', () => setTimeout(revealInViewportNow, 60));
-    window.addEventListener('scroll', revealInViewportNow, { passive: true });
     window.addEventListener('beforeprint', () => {
       revealNodes.forEach(el => el.classList.add('is-visible'));
     });
@@ -1011,19 +1052,22 @@ docker compose up -d --remove-orphans</pre>
 
   function refreshOpenModalsOnLangChange() {
     if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) {
-      openToolModal(activeToolIdx);
+      openToolModal(activeToolIdx, true);
     }
     if (certModalBackdrop && certModalBackdrop.classList.contains('open')) {
-      openCertModal(activeCertIdx);
+      openCertModal(activeCertIdx, true);
     }
     if (readerBackdrop && readerBackdrop.classList.contains('open') && BLOG_POSTS[activePostIdx]) {
-      openPost(BLOG_POSTS[activePostIdx].id);
+      openPost(BLOG_POSTS[activePostIdx].id, true);
     }
   }
 
   applyLanguage(currentLang, false);
 
-  if (window.location.hash.startsWith('#tool=')) {
+  if (window.location.hash.startsWith('#post=')) {
+    const targetPost = window.location.hash.replace('#post=', '').trim();
+    if (targetPost) openPost(targetPost);
+  } else if (window.location.hash.startsWith('#tool=')) {
     const targetTool = window.location.hash.replace('#tool=', '').trim();
     if (targetTool && toolIdToIdx[targetTool] !== undefined) {
       openToolModal(targetTool);
