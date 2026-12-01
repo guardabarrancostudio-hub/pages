@@ -343,6 +343,176 @@ docker compose up -d --remove-orphans</pre>
   }
 
   /* ========================================================================
+     6.5 MODAL DETALLE DE HERRAMIENTAS / LENGUAJES / FRAMEWORKS
+     ======================================================================== */
+  const toolModalBackdrop = document.getElementById('toolModalBackdrop');
+  const toolModalLogo = document.getElementById('toolModalLogo');
+  const toolModalCat = document.getElementById('toolModalCat');
+  const toolModalTitle = document.getElementById('toolModalTitle');
+  const toolModalRel = document.getElementById('toolModalRel');
+  const toolModalDesc = document.getElementById('toolModalDesc');
+  const btnCloseToolModal = document.getElementById('btnCloseToolModal');
+  const btnPrevTool = document.getElementById('btnPrevTool');
+  const btnNextTool = document.getElementById('btnNextTool');
+  let activeToolIdx = 0;
+
+  function openToolModal(idx) {
+    const card = toolCards[idx];
+    if (!card || !toolModalBackdrop) return;
+    activeToolIdx = idx;
+
+    const logoBox = card.querySelector('.tool-logo-box');
+    if (toolModalLogo && logoBox) {
+      toolModalLogo.innerHTML = logoBox.innerHTML;
+      toolModalLogo.style.background = logoBox.style.background || '';
+      toolModalLogo.style.borderColor = logoBox.style.borderColor || '';
+    }
+    if (toolModalTitle) toolModalTitle.textContent = card.getAttribute('data-tool-name') || '';
+    if (toolModalCat) toolModalCat.textContent = t(card.getAttribute('data-tool-cat-key') || 'cat_lang');
+    if (toolModalRel) toolModalRel.textContent = t(card.getAttribute('data-tool-rel-key') || '');
+    if (toolModalDesc) toolModalDesc.textContent = t(card.getAttribute('data-tool-desc-key') || '');
+
+    toolModalBackdrop.classList.add('open');
+    toolModalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeToolModal() {
+    if (!toolModalBackdrop) return;
+    toolModalBackdrop.classList.remove('open');
+    toolModalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  toolCards.forEach((card, idx) => {
+    card.addEventListener('click', () => openToolModal(idx));
+  });
+
+  if (btnCloseToolModal) btnCloseToolModal.addEventListener('click', closeToolModal);
+  if (toolModalBackdrop) {
+    toolModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === toolModalBackdrop) closeToolModal();
+    });
+  }
+  if (btnPrevTool) btnPrevTool.addEventListener('click', () => openToolModal((activeToolIdx - 1 + toolCards.length) % toolCards.length));
+  if (btnNextTool) btnNextTool.addEventListener('click', () => openToolModal((activeToolIdx + 1) % toolCards.length));
+
+  /* ========================================================================
+     6.6 VISOR LIGHTBOX HD DE CERTIFICADOS OFICIALES (PROTAFOLIO/certificados/)
+     ======================================================================== */
+  const CERTIFICATES = [
+    {
+      id: 'scrum',
+      titleKey: 'cert_inatec_scrum',
+      issuer: 'Centro Nacional de Innovación y Tecnología Francisco "El Chele" Moreno (INATEC)',
+      meta: 'Presencial · 40 horas · 20 Abr – 27 May 2026 · Reg. No. 001487 · Folio 052',
+      preview: 'certificados/Scrum-preview.jpg',
+      original: 'certificados/Scrum.pdf',
+      isPdf: true
+    },
+    {
+      id: 'git',
+      titleKey: 'cert_inatec_git',
+      issuer: 'Centro Nacional de Innovación y Tecnología Francisco "El Chele" Moreno (INATEC)',
+      meta: 'Presencial · 60 horas · 21 Abr – 28 May 2026 · Reg. No. 001314 · Folio 046',
+      preview: 'certificados/Git-preview.jpg',
+      original: 'certificados/Git.pdf',
+      isPdf: true
+    },
+    {
+      id: 'ux',
+      titleKey: 'cert_inatec_ux',
+      issuer: 'Centro Nacional de Innovación y Tecnología Francisco "El Chele" Moreno (INATEC)',
+      meta: 'Presencial · 40 horas · 21 Abr – 28 May 2026 · Reg. No. 001400 · Folio 049',
+      preview: 'certificados/Experiencia-preview.jpg',
+      original: 'certificados/Experiencia.pdf',
+      isPdf: true
+    },
+    {
+      id: 'cyber',
+      titleKey: 'cert_cisco_cyber',
+      issuer: 'Cisco Networking Academy',
+      meta: '14 Sep 2026 · Cert ID: d0dd7ca7-9f02-470c-ab59-d9dd363f55f5',
+      preview: 'certificados/1790222639283.jpg',
+      original: 'certificados/1790222639283.jpg',
+      isPdf: false
+    },
+    {
+      id: 'net',
+      titleKey: 'cert_cisco_net',
+      issuer: 'Cisco Networking Academy',
+      meta: '13 Sep 2026 · Cert ID: 76ce9126-0152-4d4e-ada7-22958f180d63',
+      preview: 'certificados/1790223081693.jpg',
+      original: 'certificados/1790223081693.jpg',
+      isPdf: false
+    },
+    {
+      id: 'iot',
+      titleKey: 'cert_cisco_iot',
+      issuer: 'Cisco Networking Academy',
+      meta: '13 Sep 2026 · Cert ID: 5fdacf26-b5c3-4ff9-b0db-b5b693a24252',
+      preview: 'certificados/1790223216169.jpg',
+      original: 'certificados/1790223216169.jpg',
+      isPdf: false
+    }
+  ];
+
+  const certModalBackdrop = document.getElementById('certModalBackdrop');
+  const certModalCounter = document.getElementById('certModalCounter');
+  const certModalImg = document.getElementById('certModalImg');
+  const certModalTitle = document.getElementById('certModalTitle');
+  const certModalMeta = document.getElementById('certModalMeta');
+  const certModalOpenOrig = document.getElementById('certModalOpenOrig');
+  const certModalOrigLabel = document.getElementById('certModalOrigLabel');
+  const btnCloseCertModal = document.getElementById('btnCloseCertModal');
+  const btnPrevCert = document.getElementById('btnPrevCert');
+  const btnNextCert = document.getElementById('btnNextCert');
+  let activeCertIdx = 0;
+
+  function openCertModal(certIdOrIdx) {
+    const idx = typeof certIdOrIdx === 'number'
+      ? certIdOrIdx
+      : CERTIFICATES.findIndex(c => c.id === certIdOrIdx);
+    if (idx < 0 || !CERTIFICATES[idx] || !certModalBackdrop) return;
+    activeCertIdx = idx;
+    const cert = CERTIFICATES[idx];
+
+    if (certModalCounter) certModalCounter.textContent = `0${idx + 1} / 0${CERTIFICATES.length}`;
+    if (certModalImg) {
+      certModalImg.src = cert.preview;
+      certModalImg.alt = t(cert.titleKey);
+    }
+    if (certModalTitle) certModalTitle.textContent = t(cert.titleKey);
+    if (certModalMeta) certModalMeta.textContent = `${cert.issuer} • ${cert.meta}`;
+    if (certModalOpenOrig) certModalOpenOrig.href = cert.original;
+    if (certModalOrigLabel) certModalOrigLabel.textContent = cert.isPdf ? t('cert_download_pdf') : t('cert_open_img');
+
+    certModalBackdrop.classList.add('open');
+    certModalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCertModal() {
+    if (!certModalBackdrop) return;
+    certModalBackdrop.classList.remove('open');
+    certModalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-cert]').forEach(btn => {
+    btn.addEventListener('click', () => openCertModal(btn.getAttribute('data-open-cert')));
+  });
+
+  if (btnCloseCertModal) btnCloseCertModal.addEventListener('click', closeCertModal);
+  if (certModalBackdrop) {
+    certModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === certModalBackdrop) closeCertModal();
+    });
+  }
+  if (btnPrevCert) btnPrevCert.addEventListener('click', () => openCertModal((activeCertIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length));
+  if (btnNextCert) btnNextCert.addEventListener('click', () => openCertModal((activeCertIdx + 1) % CERTIFICATES.length));
+
+  /* ========================================================================
      7. BLOG: FILTROS, BUSCADOR Y LECTOR EDITORIAL DE ARTÍCULOS
      ======================================================================== */
   let activeBlogCat = 'all';
@@ -583,6 +753,12 @@ docker compose up -d --remove-orphans</pre>
       { title: t('exp_title'), sub: 'Full Stack · Claro · UNAN-León · Hackathon & Rally 2026', tag: t('nav_experience'), action: () => { window.location.hash = '#experiencia'; } },
       { title: t('util_cv'), sub: 'cv.html', tag: 'PDF', action: () => { window.location.href = 'cv.html'; } },
       { title: t('btn_dl_vcf'), sub: '+505 7782-1952 · luisenrriquealvaressori@gmail.com', tag: '.VCF', action: downloadVCard },
+      ...CERTIFICATES.map(c => ({
+        title: t(c.titleKey),
+        sub: c.issuer,
+        tag: 'Cert',
+        action: () => openCertModal(c.id)
+      })),
       ...BLOG_POSTS.map(p => ({
         title: t(p.titleKey),
         sub: `${t(p.catKey)} · ${p.readTime}`,
@@ -685,6 +861,14 @@ docker compose up -d --remove-orphans</pre>
     } else if (e.key === 'Escape') {
       if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmd();
       if (readerBackdrop && readerBackdrop.classList.contains('open')) closeReader();
+      if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) closeToolModal();
+      if (certModalBackdrop && certModalBackdrop.classList.contains('open')) closeCertModal();
+    } else if (certModalBackdrop && certModalBackdrop.classList.contains('open')) {
+      if (e.key === 'ArrowRight') openCertModal((activeCertIdx + 1) % CERTIFICATES.length);
+      if (e.key === 'ArrowLeft') openCertModal((activeCertIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length);
+    } else if (toolModalBackdrop && toolModalBackdrop.classList.contains('open')) {
+      if (e.key === 'ArrowRight') openToolModal((activeToolIdx + 1) % toolCards.length);
+      if (e.key === 'ArrowLeft') openToolModal((activeToolIdx - 1 + toolCards.length) % toolCards.length);
     }
   });
 
