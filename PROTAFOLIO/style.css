@@ -37,8 +37,8 @@
   --shadow-md: 0 12px 32px rgba(10, 13, 16, 0.09);
   --shadow-lg: 0 24px 56px rgba(10, 13, 16, 0.16);
 
-  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Newsreader', Georgia, Cambria, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -169,39 +169,42 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
+  gap: 10px;
+  padding: 7px 0;
   flex-wrap: wrap;
 }
 
 .utility-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .brand-edition-tag {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 3px 10px;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
   border-radius: var(--radius-xs);
   background: rgba(15, 76, 92, 0.35);
   border: 1px solid rgba(34, 139, 166, 0.55);
   color: #E0F2FE;
+  white-space: nowrap;
 }
 
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: #CBD5E1;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
 }
 
 .status-dot {
@@ -249,6 +252,41 @@ textarea {
   border: 1px solid currentColor;
   padding: 0 4px;
   border-radius: 3px;
+}
+
+/* Selector Multilingüe (ES · EN · FR · DE · RU · 中文) */
+.lang-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(15, 76, 92, 0.35);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: var(--radius-xs);
+  padding: 2px 8px;
+  color: #E0F2FE;
+}
+
+.lang-select-wrap i {
+  font-size: 0.8rem;
+  color: #7DD3FC;
+}
+
+.lang-select {
+  appearance: none;
+  background: transparent;
+  color: #FFFFFF;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select option {
+  background: #0A0D10;
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -1385,8 +1423,108 @@ textarea {
 }
 
 /* ==========================================================================
-   7. STACK TÉCNICO PERSONALIZADO A COLOR (5 ÁREAS EXACTAS DEL CV)
+   7. HERRAMIENTAS, LENGUAJES & FRAMEWORKS (ECOSISTEMA INTERACTIVO A COLOR)
    ========================================================================== */
+.tools-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tool-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+}
+
+.tool-card:hover {
+  border-color: var(--petrol);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.tool-card.is-hidden {
+  display: none;
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tool-card-id {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.tool-logo-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.75rem;
+}
+
+.tool-logo-box svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.tool-card-id h3 {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tool-cat-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--petrol-soft);
+  color: var(--petrol);
+  border: 1px solid var(--petrol-border);
+  white-space: nowrap;
+}
+
+.tool-card p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.56;
+}
+
+.tool-rel-bar {
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--petrol);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .stack-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1915,6 +2053,12 @@ textarea {
   color: #FFFFFF;
 }
 
+.tool-card.reveal,
+.blog-card.reveal {
+  opacity: 1;
+  transform: none;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -1946,6 +2090,7 @@ textarea {
   }
 
   .projects-grid,
+  .tools-showcase-grid,
   .stack-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1989,6 +2134,7 @@ textarea {
 
   .blog-grid,
   .projects-grid,
+  .tools-showcase-grid,
   .stack-grid {
     grid-template-columns: 1fr;
   }

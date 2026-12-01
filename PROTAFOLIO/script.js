@@ -1,23 +1,24 @@
 /**
- * LUIS ENRIQUE ALBARES SORIANO — PORTAFOLIO & BLOG PROFESIONAL (BLANCO & NEGRO)
- * Lector Editorial de Artículos, Filtros, Modo Blanco/Negro, Ctrl+K, .VCF y Contacto
+ * LUIS ENRIQUE ALBARES SORIANO — PORTAFOLIO & BLOG PROFESIONAL
+ * Motor Multilingüe (ES/EN/FR/DE/RU/ZH), Filtros de Herramientas & Blog, Lector Modal, Ctrl+K y .VCF
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
-     1. BASE EDITORIAL DE ARTÍCULOS DEL BLOG
+     1. ARTÍCULOS DEL BLOG (CON SOPORTE MULTILINGÜE)
      ======================================================================== */
   const BLOG_POSTS = [
     {
       id: 'offline-first-sqlite',
-      categoryLabel: 'Arquitectura Móvil',
-      readTime: '6 min lectura',
+      titleKey: 'post1_title',
+      descKey: 'post1_desc',
+      catKey: 'blog_filter_movil',
+      readTime: '6 min',
       date: '2026',
-      title: 'Arquitectura Móvil Offline-First con Kotlin, Flutter y SQLite: Cero Pérdida de Datos en Campo',
-      body: `
+      bodyEs: `
         <p>En operaciones de campo en Nicaragua y Centroamérica, asumir conectividad constante es uno de los errores más costosos al diseñar aplicaciones móviles. Una app que bloquea la captura cuando cae la señal celular termina siendo reemplazada por cuadernos y hojas sueltas.</p>
         <h4>1. Persistencia local como primera capa (SQLite)</h4>
-        <p>Tanto en desarrollo nativo con <strong>Kotlin</strong> como en multiplataforma con <strong>Flutter</strong>, el principio rector de una arquitectura <em>offline-first</em> es que toda escritura ocurre primero en <strong>SQLite</strong> local con un identificador único (UUID), marca de tiempo UTC y estado de sincronización (<code>PENDING</code>, <code>SYNCED</code>, <code>CONFLICT</code>).</p>
+        <p>Tanto en desarrollo nativo con <strong>Kotlin</strong> (Android Studio) como en multiplataforma con <strong>Flutter</strong>, el principio rector de una arquitectura <em>offline-first</em> es que toda escritura ocurre primero en <strong>SQLite</strong> local con un identificador único (UUID), marca de tiempo UTC y estado de sincronización (<code>PENDING</code>, <code>SYNCED</code>, <code>CONFLICT</code>).</p>
         <pre class="reader-code">-- Cola local de sincronización en SQLite
 CREATE TABLE sync_queue (
   id TEXT PRIMARY KEY,
@@ -28,7 +29,7 @@ CREATE TABLE sync_queue (
   retry_count INTEGER DEFAULT 0
 );</pre>
         <h4>2. Sincronización automática e idempotente contra .NET</h4>
-        <p>Cuando el dispositivo recupera conexión, un trabajador en segundo plano envía los lotes pendientes a una <strong>API RESTful en ASP.NET Core</strong>. Cada operación incluye su <code>idempotency_key</code> para que, si un paquete se reenvía tras un corte de red, <strong>SQL Server</strong> o <strong>PostgreSQL</strong> jamás dupliquen un registro operativo.</p>
+        <p>Cuando el dispositivo recupera conexión, un trabajador en segundo plano envía los lotes pendientes a una <strong>API RESTful en ASP.NET Core (C#)</strong>. Cada operación incluye su <code>idempotency_key</code> para que, ante reintentos de red, <strong>SQL Server</strong> o <strong>PostgreSQL (Neon / pgAdmin)</strong> jamás dupliquen un registro operativo.</p>
         <blockquote class="reader-quote">“Los datos son el activo estratégico más valioso de una organización; proteger su integridad comienza en el primer segundo en que se capturan en campo.”</blockquote>
         <h4>3. Beneficios medibles en operación</h4>
         <ul>
@@ -40,17 +41,18 @@ CREATE TABLE sync_queue (
     },
     {
       id: 'analitica-predictiva-ia',
-      categoryLabel: 'Datos & IA',
-      readTime: '5 min lectura',
+      titleKey: 'post2_title',
+      descKey: 'post2_desc',
+      catKey: 'blog_filter_datos',
+      readTime: '5 min',
       date: '2026',
-      title: 'De Registros Operativos a Alertas Tempranas: Analítica Predictiva con IA',
-      body: `
+      bodyEs: `
         <p>Muchas organizaciones acumulan miles de registros diarios en bases de datos o libros de Excel, pero solo los consultan cuando ya ocurrió una falla o una caída de rendimiento. Pasar de reportes reactivos a <strong>mantenimiento proactivo</strong> exige conectar buena ingeniería de datos con una capa analítica predictiva.</p>
         <h4>1. Modelado relacional limpio antes de cualquier modelo</h4>
-        <p>Ninguna herramienta de Inteligencia Artificial compensa una base de datos desordenada. En <strong>SQL Server</strong> y <strong>PostgreSQL</strong>, el primer paso es normalizar catálogos, asegurar integridad referencial y registrar eventos con marcas de tiempo consistentes y métricas cuantificables.</p>
+        <p>Ninguna herramienta de Inteligencia Artificial compensa una base de datos desordenada. Usando <strong>SQL Server</strong>, <strong>PostgreSQL</strong> y clientes como <strong>pgAdmin, DBeaver y Navicat</strong>, el primer paso es normalizar catálogos, asegurar integridad referencial y registrar eventos con marcas de tiempo consistentes.</p>
         <h4>2. Supervisión en tiempo real y detección de anomalías</h4>
-        <p>Sobre ese histórico estructurado se construye un dashboard centralizado que monitorea el estado operativo de los sistemas en tiempo real. Al comparar ventanas actuales frente a patrones históricos, la capa predictiva identifica desviaciones antes de que se conviertan en paradas críticas.</p>
-        <pre class="reader-code">-- Ejemplo conceptual: ventana móvil de latencia / errores en PostgreSQL
+        <p>Sobre ese histórico estructurado se construye un dashboard centralizado que monitorea el estado operativo en tiempo real. Al comparar ventanas actuales frente a patrones históricos, la capa predictiva identifica desviaciones antes de que se conviertan en paradas críticas.</p>
+        <pre class="reader-code">-- Ventana móvil de latencia / alertas en PostgreSQL
 SELECT servicio,
        AVG(tiempo_ms) OVER (PARTITION BY servicio ORDER BY registrado_en ROWS BETWEEN 24 PRECEDING AND CURRENT ROW) AS media_24h,
        tiempo_ms AS lectura_actual
@@ -59,22 +61,23 @@ ORDER BY registrado_en DESC;</pre>
         <h4>3. Decisiones oportunas y precisas</h4>
         <ul>
           <li>Las alertas tempranas priorizan qué atender hoy en lugar de apagar incendios mañana.</li>
-          <li>Se complementa con análisis en <strong>Excel Avanzado</strong> y análisis territorial con <strong>QGIS</strong> cuando la operación tiene componente geográfico.</li>
+          <li>Se complementa con análisis en <strong>Excel Avanzado</strong> y mapas territoriales en <strong>QGIS</strong> cuando la operación tiene componente geográfico.</li>
         </ul>
       `
     },
     {
       id: 'inventario-flutter-dotnet',
-      categoryLabel: 'DevOps & .NET',
-      readTime: '5 min lectura',
+      titleKey: 'post3_title',
+      descKey: 'post3_desc',
+      catKey: 'blog_filter_devops',
+      readTime: '5 min',
       date: '2026',
-      title: 'Inventario Multialmacén en Tiempo Real: Flutter + ASP.NET Core REST APIs',
-      body: `
+      bodyEs: `
         <p>Controlar existencias en múltiples bodegas exige que la aplicación móvil usada en piso y la consola web de administración hablen exactamente el mismo idioma transaccional. Si el saldo se calcula solo en el cliente, las discrepancias aparecen en cuestión de días.</p>
         <h4>1. Libro mayor de movimientos (Kardex inmutable)</h4>
-        <p>En lugar de sobrescribir una columna <code>stock_actual</code> sin rastro, cada entrada, salida, traslado o ajuste genera un registro auditable dentro de una transacción SQL. Así, las APIs en <strong>C# / ASP.NET Core</strong> garantizan trazabilidad completa de quién movió qué, cuándo y en qué almacén.</p>
+        <p>En lugar de sobrescribir una columna <code>stock_actual</code> sin rastro, cada entrada, salida, traslado o ajuste genera un registro auditable dentro de una transacción SQL. Así, las APIs en <strong>C# / ASP.NET Core</strong> (construidas en <strong>Visual Studio</strong>) garantizan trazabilidad completa de quién movió qué, cuándo y en qué almacén.</p>
         <h4>2. Una sola API RESTful para móvil y web</h4>
-        <p>El cliente móvil en <strong>Flutter</strong> (ideal para conteos rápidos, recepción y despacho) y la interfaz web consumen contratos JSON versionados y validados. Esto evita lógica duplicada y mantiene reglas de negocio centralizadas en el backend.</p>
+        <p>El cliente móvil en <strong>Flutter (Dart)</strong> y la interfaz web en <strong>JavaScript / Bootstrap</strong> consumen contratos JSON versionados y validados. Esto evita lógica duplicada y mantiene reglas de negocio centralizadas en el backend.</p>
         <blockquote class="reader-quote">“Un inventario confiable no depende de contar más veces, sino de registrar cada movimiento una sola vez con trazabilidad estricta.”</blockquote>
         <ul>
           <li><strong>Sincronización en tiempo real</strong> entre sucursales y bodegas.</li>
@@ -85,16 +88,17 @@ ORDER BY registrado_en DESC;</pre>
     },
     {
       id: 'devops-docker-linux-ia',
-      categoryLabel: 'DevOps & .NET',
-      readTime: '4 min lectura',
+      titleKey: 'post4_title',
+      descKey: 'post4_desc',
+      catKey: 'blog_filter_devops',
+      readTime: '4 min',
       date: '2026',
-      title: 'Flujos Asistidos por IA + Docker en Servidores Linux: Velocidad con Disciplina',
-      body: `
+      bodyEs: `
         <p>El desarrollo asistido por Inteligencia Artificial está redefiniendo el ritmo con el que un ingeniero puede diseñar, prototipar y evolucionar software. Sin embargo, producir código más rápido solo genera valor real cuando está respaldado por disciplina de ingeniería, control de versiones y despliegue reproducible.</p>
         <h4>1. IA como acelerador, criterio de ingeniería como filtro</h4>
-        <p>Utilizo flujos asistidos por IA para acelerar tareas repetitivas, validar casos borde, generar pruebas y documentar APIs, manteniendo siempre la revisión arquitectónica, el modelado de datos y las decisiones de seguridad bajo control humano estricto.</p>
-        <h4>2. Contenedores Docker y despliegue continuo en Linux</h4>
-        <p>Empaquetar servicios <strong>.NET</strong> y bases de datos en contenedores <strong>Docker</strong> sobre <strong>servidores Linux</strong> elimina el clásico problema de "en mi máquina funciona". Combinado con ramas limpias en <strong>Git</strong>, cada versión se despliega de forma predecible y con rollback rápido.</p>
+        <p>Utilizo flujos asistidos por IA desde <strong>Visual Studio Code</strong> y <strong>Visual Studio</strong> para acelerar tareas repetitivas, validar casos borde y documentar APIs, manteniendo siempre la revisión arquitectónica y las decisiones de seguridad bajo control humano estricto.</p>
+        <h4>2. Contenedores Docker, Render, Neon y Linux</h4>
+        <p>Empaquetar servicios en contenedores <strong>Docker</strong> sobre <strong>servidores Linux</strong> o desplegar continuamente en <strong>Render</strong> con <strong>PostgreSQL serverless en Neon</strong> elimina el clásico problema de "en mi máquina funciona".</p>
         <pre class="reader-code"># Flujo mínimo reproducible de despliegue
 git pull origin main
 docker compose build --pull
@@ -107,14 +111,15 @@ docker compose up -d --remove-orphans</pre>
     },
     {
       id: 'scrum-product-ux',
-      categoryLabel: 'Producto & UX',
-      readTime: '4 min lectura',
+      titleKey: 'post5_title',
+      descKey: 'post5_desc',
+      catKey: 'blog_filter_producto',
+      readTime: '4 min',
       date: '2026',
-      title: 'Scrum, Project Ownership y Diseño UX: Del Requerimiento al Valor Medible',
-      body: `
+      bodyEs: `
         <p>Un sistema técnicamente brillante puede fracasar si resuelve el problema equivocado o si su interfaz genera fricción diaria para quien lo opera. Combinar <strong>Project Ownership</strong>, metodología <strong>Scrum</strong> y <strong>Diseño UX</strong> cierra esa brecha desde el día uno.</p>
         <h4>1. Escuchar el negocio antes de abrir el editor</h4>
-        <p>Mi paso por atención consultiva comercial y consultoría freelance confirmó una regla simple: los usuarios no piden "microservicios" ni "joins"; necesitan cerrar caja sin errores, localizar inventario rápido o recibir alertas antes de perder una venta.</p>
+        <p>Mi experiencia en atención consultiva comercial y consultoría freelance confirmó una regla simple: los usuarios no piden "microservicios" ni "joins"; necesitan cerrar caja sin errores, localizar inventario rápido o recibir alertas antes de perder una venta.</p>
         <h4>2. Entregas iterativas con feedback real</h4>
         <ul>
           <li><strong>Priorización basada en impacto:</strong> atacar primero el cuello de botella que más valor operativo destraba.</li>
@@ -126,7 +131,7 @@ docker compose up -d --remove-orphans</pre>
   ];
 
   /* ========================================================================
-     2. TOAST DE NOTIFICACIÓN MONOCROMÁTICO
+     2. TOAST DE NOTIFICACIÓN
      ======================================================================== */
   const toastEl = document.getElementById('monoToast');
   const toastMsg = document.getElementById('monoToastMsg');
@@ -141,33 +146,91 @@ docker compose up -d --remove-orphans</pre>
   }
 
   /* ========================================================================
-     3. MODO BLANCO ⇄ NEGRO (CLARO / OSCURO MONOCROMÁTICO)
+     3. MOTOR MULTILINGÜE DE 6 IDIOMAS (ES / EN / FR / DE / RU / ZH)
+     ======================================================================== */
+  const I18N = window.PORTFOLIO_I18N || {};
+  const langSelector = document.getElementById('langSelector');
+  let currentLang = localStorage.getItem('luisBlogLang') || 'es';
+  if (!I18N[currentLang]) currentLang = 'es';
+
+  function t(key) {
+    const dict = I18N[currentLang] || I18N.es || {};
+    return dict[key] !== undefined ? dict[key] : ((I18N.es && I18N.es[key]) || key);
+  }
+
+  function applyLanguage(lang, notify = false) {
+    if (!I18N[lang]) lang = 'es';
+    currentLang = lang;
+    localStorage.setItem('luisBlogLang', lang);
+    const dict = I18N[lang];
+
+    if (dict._meta) {
+      document.documentElement.lang = dict._meta.htmlLang || lang;
+      if (dict._meta.pageTitle) document.title = dict._meta.pageTitle;
+    }
+
+    if (langSelector && langSelector.value !== lang) {
+      langSelector.value = lang;
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (k && dict[k] !== undefined) el.textContent = dict[k];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (k && dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (k && dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+    });
+
+    updateThemeLabel();
+    if (notify && dict.toast_lang) {
+      showToast(dict.toast_lang);
+    }
+  }
+
+  if (langSelector) {
+    langSelector.addEventListener('change', () => {
+      applyLanguage(langSelector.value, true);
+    });
+  }
+
+  /* ========================================================================
+     4. MODO CLARO ⇄ MODO OSCURO & TONO DEL RETRATO
      ======================================================================== */
   const btnToggleTheme = document.getElementById('btnToggleTheme');
   const themeToggleLabel = document.getElementById('themeToggleLabel');
+
+  function updateThemeLabel() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = isDark ? t('util_light') : t('util_dark');
+    }
+  }
 
   function applyTheme(theme) {
     const isDark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     localStorage.setItem('luisBlogTheme', isDark ? 'dark' : 'light');
-    if (themeToggleLabel) {
-      themeToggleLabel.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
-    }
+    updateThemeLabel();
   }
 
-  const savedTheme = localStorage.getItem('luisBlogTheme') || 'light';
-  applyTheme(savedTheme);
+  applyTheme(localStorage.getItem('luisBlogTheme') || 'light');
 
   if (btnToggleTheme) {
     btnToggleTheme.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(next === 'dark' ? 'Modo Oscuro · Petróleo activado' : 'Modo Claro · Blanco & Petróleo activado');
+      showToast(next === 'dark' ? t('util_dark') : t('util_light'));
     });
   }
 
-  /* Toggle Color (default) / B&N en el retrato del Hero */
   const portraitFrame = document.getElementById('portraitFrame');
   const btnTogglePhotoTone = document.getElementById('btnTogglePhotoTone');
   const photoToneLabel = document.getElementById('photoToneLabel');
@@ -179,7 +242,7 @@ docker compose up -d --remove-orphans</pre>
   }
 
   /* ========================================================================
-     4. NAVBAR, MENÚ MÓVIL, PROGRESO DE LECTURA Y BACK TO TOP
+     5. NAVBAR, MENÚ MÓVIL, PROGRESO DE LECTURA Y BACK TO TOP
      ======================================================================== */
   const navbar = document.getElementById('navbar');
   const menuToggle = document.getElementById('menuToggle');
@@ -187,7 +250,7 @@ docker compose up -d --remove-orphans</pre>
   const scrollBar = document.getElementById('scrollProgressBar');
   const backTopBtn = document.getElementById('backTopBtn');
   const navLinks = Array.from(document.querySelectorAll('.nav-menu .nav-link'));
-  const trackedSections = ['perfil', 'blog', 'proyectos', 'experiencia', 'stack', 'contacto']
+  const trackedSections = ['perfil', 'blog', 'herramientas', 'proyectos', 'experiencia', 'contacto']
     .map(id => document.getElementById(id))
     .filter(Boolean);
 
@@ -235,7 +298,52 @@ docker compose up -d --remove-orphans</pre>
   }
 
   /* ========================================================================
-     5. BLOG: FILTROS, BUSCADOR Y LECTOR EDITORIAL DE ARTÍCULOS
+     6. FILTROS Y BUSCADOR DE HERRAMIENTAS, LENGUAJES Y FRAMEWORKS
+     ======================================================================== */
+  let activeToolCat = 'all';
+  const toolFilterBtns = Array.from(document.querySelectorAll('#toolsFilterPills .filter-pill'));
+  const toolsSearchInput = document.getElementById('toolsSearchInput');
+  const toolCards = Array.from(document.querySelectorAll('#toolsGrid .tool-card'));
+  const toolsEmptyState = document.getElementById('toolsEmptyState');
+  const btnResetTools = document.getElementById('btnResetTools');
+
+  function applyToolsFilters() {
+    const q = (toolsSearchInput ? toolsSearchInput.value : '').trim().toLowerCase();
+    let visible = 0;
+
+    toolCards.forEach(card => {
+      const cat = card.getAttribute('data-tool-cat') || '';
+      const tags = (card.getAttribute('data-tool-tags') || '') + ' ' + (card.textContent || '');
+      const match = (activeToolCat === 'all' || cat === activeToolCat) && (!q || tags.toLowerCase().includes(q));
+      card.classList.toggle('is-hidden', !match);
+      if (match) visible++;
+    });
+
+    if (toolsEmptyState) {
+      toolsEmptyState.classList.toggle('visible', visible === 0);
+    }
+  }
+
+  toolFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeToolCat = btn.getAttribute('data-tool-cat') || 'all';
+      toolFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      applyToolsFilters();
+    });
+  });
+
+  if (toolsSearchInput) toolsSearchInput.addEventListener('input', applyToolsFilters);
+  if (btnResetTools) {
+    btnResetTools.addEventListener('click', () => {
+      activeToolCat = 'all';
+      if (toolsSearchInput) toolsSearchInput.value = '';
+      toolFilterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-tool-cat') === 'all'));
+      applyToolsFilters();
+    });
+  }
+
+  /* ========================================================================
+     7. BLOG: FILTROS, BUSCADOR Y LECTOR EDITORIAL DE ARTÍCULOS
      ======================================================================== */
   let activeBlogCat = 'all';
   const blogFilterBtns = Array.from(document.querySelectorAll('#blogFilterPills .filter-pill'));
@@ -269,10 +377,7 @@ docker compose up -d --remove-orphans</pre>
     });
   });
 
-  if (blogSearchInput) {
-    blogSearchInput.addEventListener('input', applyBlogFilters);
-  }
-
+  if (blogSearchInput) blogSearchInput.addEventListener('input', applyBlogFilters);
   if (btnResetBlog) {
     btnResetBlog.addEventListener('click', () => {
       activeBlogCat = 'all';
@@ -282,7 +387,6 @@ docker compose up -d --remove-orphans</pre>
     });
   }
 
-  // Lector Editorial Modal
   const readerBackdrop = document.getElementById('readerBackdrop');
   const readerMetaTop = document.getElementById('readerMetaTop');
   const readerCategory = document.getElementById('readerCategory');
@@ -301,11 +405,21 @@ docker compose up -d --remove-orphans</pre>
     activePostIdx = idx;
     const post = BLOG_POSTS[idx];
 
-    if (readerMetaTop) readerMetaTop.textContent = `ENSAYO 0${idx + 1} // ${post.readTime.toUpperCase()}`;
-    if (readerCategory) readerCategory.textContent = post.categoryLabel;
-    if (readerTitle) readerTitle.textContent = post.title;
-    if (readerBylineSub) readerBylineSub.textContent = `Ingeniería en Sistemas · UNAN-León · ${post.date} · ${post.readTime}`;
-    if (readerContent) readerContent.innerHTML = post.body;
+    const localizedTitle = t(post.titleKey);
+    const localizedDesc = t(post.descKey);
+    const localizedCat = t(post.catKey);
+
+    if (readerMetaTop) readerMetaTop.textContent = `0${idx + 1} // ${post.readTime.toUpperCase()}`;
+    if (readerCategory) readerCategory.textContent = localizedCat;
+    if (readerTitle) readerTitle.textContent = localizedTitle;
+    if (readerBylineSub) readerBylineSub.textContent = `UNAN-León · ${post.date} · ${post.readTime}`;
+
+    if (readerContent) {
+      const langSummaryBanner = currentLang !== 'es'
+        ? `<blockquote class="reader-quote">${localizedDesc}</blockquote>`
+        : '';
+      readerContent.innerHTML = langSummaryBanner + post.bodyEs;
+    }
 
     readerBackdrop.classList.add('open');
     readerBackdrop.setAttribute('aria-hidden', 'false');
@@ -356,28 +470,27 @@ docker compose up -d --remove-orphans</pre>
       const url = `${window.location.origin}${window.location.pathname}#post=${post.id}`;
       try {
         await navigator.clipboard.writeText(url);
-        showToast('Enlace del artículo copiado');
+        showToast(t('reader_copy_link'));
       } catch (err) {
-        showToast('Enlace listo en barra de direcciones');
+        showToast(url);
       }
     });
   }
 
-  // Abrir artículo si viene por hash #post=...
   if (window.location.hash.startsWith('#post=')) {
     const targetPost = window.location.hash.replace('#post=', '').trim();
     if (targetPost) openPost(targetPost);
   }
 
   /* ========================================================================
-     6. COPIAR AL PORTAPAPELES & DESCARGAR .VCF
+     8. COPIAR AL PORTAPAPELES & DESCARGAR .VCF
      ======================================================================== */
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const val = btn.getAttribute('data-copy') || '';
       try {
         await navigator.clipboard.writeText(val);
-        showToast(`Copiado: ${val}`);
+        showToast(`${t('btn_copy')}: ${val}`);
       } catch (err) {
         showToast(val);
       }
@@ -395,7 +508,7 @@ docker compose up -d --remove-orphans</pre>
       'EMAIL;TYPE=INTERNET:luisenrriquealvaressori@gmail.com',
       'ADR;TYPE=WORK:;;El Viejo;Chinandega;;;Nicaragua',
       'URL:https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b',
-      'NOTE:Full Stack (Kotlin, Flutter, C#/.NET, APIs RESTful), SQL Server, PostgreSQL, SQLite, Docker, Linux, IA.',
+      'NOTE:C#, Java, JavaScript, Kotlin, PHP, Dart, .NET, Flutter, Docker, Render, Neon, pgAdmin, DBeaver, Navicat, QGIS.',
       'END:VCARD'
     ].join('\r\n');
 
@@ -408,7 +521,7 @@ docker compose up -d --remove-orphans</pre>
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('Contacto .VCF descargado');
+    showToast('.VCF');
   }
 
   ['btnDownloadVcfTop', 'btnHeroSaveVcf', 'btnFooterSaveVcf'].forEach(id => {
@@ -417,7 +530,7 @@ docker compose up -d --remove-orphans</pre>
   });
 
   /* ========================================================================
-     7. FORMULARIO DE CONTACTO DIRECTO (WHATSAPP & CORREO)
+     9. FORMULARIO DE CONTACTO DIRECTO (WHATSAPP & CORREO)
      ======================================================================== */
   const contactForm = document.getElementById('contactDirectForm');
   const btnSendEmailForm = document.getElementById('btnSendEmailForm');
@@ -435,7 +548,7 @@ docker compose up -d --remove-orphans</pre>
       const { name, topic, msg } = getContactPayload();
       const text = `Hola Luis Enrique, soy ${name}.\nTema: ${topic}\n\n${msg}`;
       window.open(`https://wa.me/50577821952?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      showToast('Abriendo WhatsApp con tu mensaje');
+      showToast('WhatsApp');
     });
   }
 
@@ -443,17 +556,17 @@ docker compose up -d --remove-orphans</pre>
     btnSendEmailForm.addEventListener('click', () => {
       const { name, topic, msg } = getContactPayload();
       if (!name || !msg) {
-        showToast('Completa tu nombre y mensaje antes de enviar');
+        showToast(t('form_desc'));
         return;
       }
-      const subject = `[Portafolio] ${topic} — ${name}`;
+      const subject = `[Portfolio] ${topic} — ${name}`;
       const body = `Hola Luis Enrique,\n\nSoy ${name}.\nTema: ${topic}\n\n${msg}`;
       window.location.href = `mailto:luisenrriquealvaressori@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 
   /* ========================================================================
-     8. COMMAND PALETTE (CTRL+K)
+     10. COMMAND PALETTE (CTRL+K)
      ======================================================================== */
   const cmdBackdrop = document.getElementById('cmdBackdrop');
   const cmdInput = document.getElementById('cmdInput');
@@ -461,35 +574,38 @@ docker compose up -d --remove-orphans</pre>
   const btnOpenCmd = document.getElementById('btnOpenCmd');
   const btnCloseCmd = document.getElementById('btnCloseCmd');
 
-  const CMD_ITEMS = [
-    { title: 'Perfil Profesional y Visión', sub: 'Luis Enrique Albares Soriano · Software y Datos', tag: 'Sección', action: () => { window.location.hash = '#perfil'; } },
-    { title: 'Blog Profesional y Artículos Técnicos', sub: '5 ensayos sobre Kotlin, Flutter, .NET, IA y DevOps', tag: 'Blog', action: () => { window.location.hash = '#blog'; } },
-    { title: 'Proyectos Destacados', sub: 'Dashboard IA, Inventario Multiplataforma y App Offline-First', tag: 'Proyectos', action: () => { window.location.hash = '#proyectos'; } },
-    { title: 'Experiencia, Educación y Logros 2026', sub: 'Full Stack Freelance, Claro, UNAN-León, Hackathon & Rally', tag: 'Carrera', action: () => { window.location.hash = '#experiencia'; } },
-    { title: 'Stack Técnico Completo', sub: 'Kotlin, Flutter, C#/.NET, SQL Server, PostgreSQL, Docker, Linux', tag: 'Stack', action: () => { window.location.hash = '#stack'; } },
-    { title: 'Hoja de Vida / CV Imprimible en PDF', sub: 'Versión ejecutiva lista para imprimir o guardar en PDF', tag: 'CV PDF', action: () => { window.location.href = 'cv.html'; } },
-    { title: 'Descargar Tarjeta de Contacto (.VCF)', sub: '+505 7782-1952 · luisenrriquealvaressori@gmail.com', tag: 'Contacto', action: downloadVCard },
-    ...BLOG_POSTS.map(p => ({
-      title: p.title,
-      sub: `${p.categoryLabel} · ${p.readTime}`,
-      tag: 'Artículo',
-      action: () => openPost(p.id)
-    }))
-  ];
+  function getCmdItems() {
+    return [
+      { title: t('nav_profile'), sub: 'Luis Enrique Albares Soriano', tag: '00', action: () => { window.location.hash = '#perfil'; } },
+      { title: t('blog_title'), sub: t('blog_filter_all'), tag: t('nav_blog'), action: () => { window.location.hash = '#blog'; } },
+      { title: t('tools_title'), sub: 'C#, Java, JS, Kotlin, PHP, Docker, Render, Neon, pgAdmin, DBeaver, Navicat, QGIS', tag: t('nav_tools'), action: () => { window.location.hash = '#herramientas'; } },
+      { title: t('proj_title'), sub: 'IA · Flutter · Offline-First', tag: t('nav_projects'), action: () => { window.location.hash = '#proyectos'; } },
+      { title: t('exp_title'), sub: 'Full Stack · Claro · UNAN-León · Hackathon & Rally 2026', tag: t('nav_experience'), action: () => { window.location.hash = '#experiencia'; } },
+      { title: t('util_cv'), sub: 'cv.html', tag: 'PDF', action: () => { window.location.href = 'cv.html'; } },
+      { title: t('btn_dl_vcf'), sub: '+505 7782-1952 · luisenrriquealvaressori@gmail.com', tag: '.VCF', action: downloadVCard },
+      ...BLOG_POSTS.map(p => ({
+        title: t(p.titleKey),
+        sub: `${t(p.catKey)} · ${p.readTime}`,
+        tag: t('nav_blog'),
+        action: () => openPost(p.id)
+      }))
+    ];
+  }
 
-  let cmdFiltered = CMD_ITEMS.slice();
+  let cmdFiltered = [];
   let cmdActiveIdx = 0;
 
   function renderCmd(query = '') {
     if (!cmdList) return;
+    const allItems = getCmdItems();
     const q = query.trim().toLowerCase();
     cmdFiltered = q
-      ? CMD_ITEMS.filter(item => `${item.title} ${item.sub} ${item.tag}`.toLowerCase().includes(q))
-      : CMD_ITEMS.slice();
+      ? allItems.filter(item => `${item.title} ${item.sub} ${item.tag}`.toLowerCase().includes(q))
+      : allItems;
     cmdActiveIdx = 0;
 
     if (!cmdFiltered.length) {
-      cmdList.innerHTML = '<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.86rem;">Sin coincidencias.</div>';
+      cmdList.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.86rem;">${t('tools_empty')}</div>`;
       return;
     }
 
@@ -573,9 +689,19 @@ docker compose up -d --remove-orphans</pre>
   });
 
   /* ========================================================================
-     9. SCROLL REVEAL CALMO + PROTECCIÓN DE IMPRESIÓN
+     11. SCROLL REVEAL CALMO + PROTECCIÓN DE IMPRESIÓN + INIT IDIOMA
      ======================================================================== */
   const revealNodes = Array.from(document.querySelectorAll('.reveal'));
+  function revealInViewportNow() {
+    const vh = window.innerHeight || 900;
+    revealNodes.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh + 120) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
   if ('IntersectionObserver' in window && revealNodes.length) {
     const obs = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -584,13 +710,18 @@ docker compose up -d --remove-orphans</pre>
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.02, rootMargin: '80px 0px' });
     revealNodes.forEach(el => obs.observe(el));
 
+    revealInViewportNow();
+    window.addEventListener('hashchange', () => setTimeout(revealInViewportNow, 60));
+    window.addEventListener('scroll', revealInViewportNow, { passive: true });
     window.addEventListener('beforeprint', () => {
       revealNodes.forEach(el => el.classList.add('is-visible'));
     });
   } else {
     revealNodes.forEach(el => el.classList.add('is-visible'));
   }
+
+  applyLanguage(currentLang, false);
 });
