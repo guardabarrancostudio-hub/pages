@@ -8,7 +8,7 @@
   <!-- SEO & Enterprise Meta -->
   <meta name="description" content="Dossier de especificaciones técnicas, topologías cloud y blueprints de software de Dev Studio. Sistemas ERP con DGI, plataformas SaaS multi-tenant, apps offline-first, microservicios y telemetría IoT.">
   <meta name="keywords" content="blueprints software nicaragua, arquitectura cloud dotnet nextjs, erp dgi facturacion electronica, apps offline flutter, dev studio">
-  <meta name="theme-color" content="#07090F">
+  <meta name="theme-color" content="#FFFFFF">
   <meta property="og:title" content="Dossier de Arquitectura y Blueprints 2026 | Dev Studio">
   <meta property="og:description" content="Especificaciones de ingeniería, topologías de microservicios, selector interactivo de RFP y acuerdos SLA para juntas directivas y CTOs.">
   <meta property="og:image" content="assets/blueprints/erp-core.jpg">
@@ -31,21 +31,20 @@
 
   <style>
     /* =========================================================================
-       DEV STUDIO — WHITEPAPER & BLUEPRINTS DE ARQUITECTURA 2026
-       Paleta: Obsidian Precision & Electric Cobalt (#07090F · #0E1320 · #3B82F6 · #6366F1 · #22D3EE)
+       DEV STUDIO — DOSSIER DE IDEAS Y BLUEPRINTS 2026 (BLANCO BASE + NEGRO)
        ========================================================================= */
     body {
-      background: #07090F;
+      background: #FFFFFF;
+      color: #374151;
       padding-bottom: 92px;
     }
 
     .blueprint-hero {
       background:
-        radial-gradient(circle at 78% 12%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 14% 85%, rgba(99, 102, 241, 0.14) 0%, transparent 44%),
-        linear-gradient(180deg, #07090F 0%, #0B101B 100%);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      padding: 64px 0 54px;
+        radial-gradient(circle at 80% 10%, rgba(11, 13, 18, 0.04) 0%, transparent 48%),
+        #FFFFFF;
+      border-bottom: 1px solid #EAECEF;
+      padding: 52px 0 46px;
       position: relative;
       overflow: hidden;
     }
@@ -76,44 +75,48 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.08);
-      border: 1px solid rgba(59, 130, 246, 0.24);
-      color: #CBD5E1;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      color: #111827;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
     }
 
     .bp-meta-chip i {
-      color: #60A5FA;
+      color: #0B0D12;
     }
 
     .bp-standards-card {
-      background: rgba(14, 19, 32, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: #0B0D12;
+      border: 1px solid #1F2937;
       border-radius: 16px;
       padding: 24px 26px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      color: #E5E7EB;
+      box-shadow: 0 20px 44px rgba(11, 13, 18, 0.12);
     }
 
-    .bp-price-box {
-      text-align: left !important;
-      margin-top: 4px;
+    .bp-standards-card h4,
+    .bp-standards-card strong {
+      color: #FFFFFF !important;
     }
 
-    .bp-price-primary {
-      font-size: 1.02rem !important;
-      color: #7DD3FC !important;
+    .bp-standards-card li {
+      color: #D1D5DB !important;
     }
 
-    /* Sticky CTO Filter & RFP Toolbar */
+    .bp-standards-card i {
+      color: #34D399 !important;
+    }
+
+    /* Sticky Filter Toolbar */
     .bp-sticky-toolbar {
       position: sticky;
       top: 66px;
       z-index: 40;
-      background: rgba(7, 9, 15, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      border-bottom: 1px solid #E5E7EB;
       padding: 13px 0;
     }
 
@@ -134,9 +137,9 @@
 
     .bp-filter-btn {
       appearance: none;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: rgba(14, 19, 32, 0.8);
-      color: #CBD5E1;
+      border: 1px solid #E5E7EB;
+      background: #FFFFFF;
+      color: #374151;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -150,15 +153,15 @@
     }
 
     .bp-filter-btn:hover {
-      border-color: #3B82F6;
-      color: #FFFFFF;
+      border-color: #0B0D12;
+      color: #0B0D12;
     }
 
     .bp-filter-btn.active {
-      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      background: #0B0D12;
       color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+      border-color: #0B0D12;
+      box-shadow: none;
     }
 
     .bp-toolbar-right {
@@ -177,17 +180,17 @@
     .bp-search-wrap i {
       position: absolute;
       left: 12px;
-      color: #94A3B8;
+      color: #6B7280;
       font-size: 0.82rem;
       pointer-events: none;
     }
 
     .bp-search-input {
-      background: #0E1320;
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #F7F8FA;
+      border: 1px solid #D1D5DB;
       border-radius: 999px;
       padding: 7px 14px 7px 34px;
-      color: #F8FAFC;
+      color: #0B0D12;
       font-size: 0.8rem;
       width: 220px;
       font-family: 'JetBrains Mono', monospace;
@@ -196,46 +199,19 @@
 
     .bp-search-input:focus {
       outline: none;
-      border-color: #3B82F6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      background: #FFFFFF;
+      border-color: #0B0D12;
+      box-shadow: 0 0 0 3px rgba(11, 13, 18, 0.08);
     }
 
-    .bp-currency-switch {
-      display: inline-flex;
-      background: #0E1320;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      padding: 3px;
-      border-radius: 999px;
-      gap: 2px;
-    }
-
-    .bp-currency-switch button {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: #94A3B8;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .bp-currency-switch button.active {
-      background: #3B82F6;
-      color: #FFFFFF;
-    }
-
-    /* Tarjetas de Blueprint */
+    /* Tarjetas de Blueprint en Blanco Limpio */
     .blueprint-card {
-      background: #0E1320;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 20px;
-      margin-bottom: 42px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 18px;
+      margin-bottom: 36px;
       overflow: hidden;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 24px rgba(11, 13, 18, 0.04);
       transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
       display: grid;
       grid-template-columns: 420px 1fr;
@@ -248,14 +224,14 @@
     }
 
     .blueprint-card:hover {
-      border-color: rgba(59, 130, 246, 0.55);
-      box-shadow: 0 22px 54px rgba(59, 130, 246, 0.14);
+      border-color: #0B0D12;
+      box-shadow: 0 18px 42px rgba(11, 13, 18, 0.09);
       transform: translateY(-2px);
     }
 
     .blueprint-card.is-selected {
-      border-color: #3B82F6;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28), 0 24px 54px rgba(59, 130, 246, 0.18);
+      border-color: #0B0D12;
+      box-shadow: 0 0 0 2px rgba(11, 13, 18, 0.14), 0 20px 44px rgba(11, 13, 18, 0.1);
     }
 
     .blueprint-card.is-hidden {
@@ -264,8 +240,8 @@
 
     .blueprint-preview-box {
       position: relative;
-      background: #07090F;
-      border-right: 1px solid rgba(148, 163, 184, 0.14);
+      background: #0B0D12;
+      border-right: 1px solid #E5E7EB;
       overflow: hidden;
       min-height: 320px;
     }
@@ -273,7 +249,7 @@
     @media (max-width: 991px) {
       .blueprint-preview-box {
         border-right: none;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        border-bottom: 1px solid #E5E7EB;
       }
     }
 
@@ -293,14 +269,14 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(7, 9, 15, 0.9);
-      border: 1px solid rgba(59, 130, 246, 0.38);
+      background: rgba(11, 13, 18, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 5px 12px;
       border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       font-weight: 700;
-      color: #60A5FA;
+      color: #FFFFFF;
       backdrop-filter: blur(8px);
     }
 
@@ -308,7 +284,7 @@
       position: absolute;
       bottom: 14px;
       left: 14px;
-      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      background: #0B0D12;
       color: #FFFFFF;
       padding: 5px 12px;
       border-radius: 999px;
@@ -318,7 +294,7 @@
       display: none;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
     .blueprint-card.is-selected .bp-selected-badge {
@@ -332,6 +308,10 @@
       justify-content: space-between;
     }
 
+    .blueprint-body h3 {
+      color: #0B0D12 !important;
+    }
+
     @media (max-width: 640px) {
       .blueprint-body {
         padding: 22px 20px;
@@ -339,36 +319,36 @@
     }
 
     .bp-price-box {
-      text-align: right;
-    }
-
-    @media (max-width: 640px) {
-      .bp-price-box {
-        text-align: left;
-      }
+      text-align: left;
+      margin-top: 6px;
+      padding: 10px 14px;
+      background: #F7F8FA;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      width: 100%;
     }
 
     .bp-price-primary {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.42rem;
-      font-weight: 800;
-      color: #60A5FA;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0B0D12;
       display: block;
     }
 
     .bp-price-secondary {
       display: block;
-      font-size: 0.76rem;
-      color: #94A3B8;
-      margin-top: 3px;
+      font-size: 0.78rem;
+      color: #4B5563;
+      margin-top: 2px;
     }
 
     .blueprint-spec-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px 18px;
-      background: rgba(7, 9, 15, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: #F7F8FA;
+      border: 1px solid #E5E7EB;
       border-radius: 14px;
       padding: 18px 20px;
       margin: 18px 0;
@@ -383,7 +363,7 @@
     .spec-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      color: #94A3B8;
+      color: #6B7280;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -391,7 +371,7 @@
     .spec-val {
       font-size: 0.91rem;
       font-weight: 700;
-      color: #F8FAFC;
+      color: #0B0D12;
     }
 
     .stack-badges-wrap {
@@ -402,9 +382,9 @@
     }
 
     .stack-badge {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.22);
-      color: #DBEAFE;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      color: #111827;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       padding: 4px 10px;
@@ -413,9 +393,9 @@
 
     .btn-rfp-select {
       appearance: none;
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      background: rgba(59, 130, 246, 0.1);
-      color: #93C5FD;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      color: #0B0D12;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       font-weight: 700;
@@ -429,37 +409,40 @@
     }
 
     .btn-rfp-select:hover {
-      background: rgba(59, 130, 246, 0.24);
-      color: #FFFFFF;
+      background: #F3F4F6;
+      border-color: #0B0D12;
+      color: #0B0D12;
     }
 
     .btn-rfp-select.is-selected {
-      background: linear-gradient(135deg, #3B82F6, #6366F1);
+      background: #0B0D12;
       color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+      border-color: #0B0D12;
     }
 
-    /* Empty search state */
     .bp-empty-state {
       display: none;
       text-align: center;
       padding: 48px 24px;
-      background: #0E1320;
-      border: 1px dashed rgba(148, 163, 184, 0.28);
+      background: #F7F8FA;
+      border: 1px dashed #D1D5DB;
       border-radius: 18px;
       margin-bottom: 36px;
+    }
+
+    .bp-empty-state h4 {
+      color: #0B0D12 !important;
     }
 
     .bp-empty-state.visible {
       display: block;
     }
 
-    /* SLA Matrix */
+    /* SLA Matrix en Blanco y Negro */
     .sla-table-wrap {
       overflow-x: auto;
       border-radius: 16px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border: 1px solid #E5E7EB;
       margin-top: 22px;
     }
 
@@ -467,44 +450,42 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
-      background: #0E1320;
+      background: #FFFFFF;
     }
 
     .sla-table th {
-      background: #07090F;
-      color: #F8FAFC;
+      background: #0B0D12;
+      color: #FFFFFF;
       padding: 15px 18px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      border-bottom: 1px solid #1F2937;
       text-align: left;
     }
 
     .sla-table td {
       padding: 14px 18px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-      color: #CBD5E1;
+      border-bottom: 1px solid #EAECEF;
+      color: #374151;
     }
 
     .sla-table tr:hover td {
-      background: rgba(59, 130, 246, 0.06);
-      color: #FFFFFF;
+      background: #F7F8FA;
+      color: #0B0D12;
     }
 
-    /* Floating RFP Shortlist Bar */
+    /* Barra Flotante Negra de Contraste */
     .ds-rfp-bar {
       position: fixed;
       left: 50%;
       bottom: 20px;
       transform: translate(-50%, 140%);
       width: min(1060px, calc(100% - 28px));
-      background: rgba(7, 9, 15, 0.96);
-      border: 1px solid rgba(59, 130, 246, 0.45);
+      background: #0B0D12;
+      border: 1px solid #1F2937;
       border-radius: 18px;
       padding: 14px 20px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 22px 54px rgba(11, 13, 18, 0.28);
       z-index: 90;
       display: flex;
       flex-wrap: wrap;
@@ -532,21 +513,21 @@
     .ds-rfp-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: #60A5FA;
+      color: #9CA3AF;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
 
     .ds-rfp-total {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #FFFFFF;
     }
 
     .ds-rfp-list {
       font-size: 0.8rem;
-      color: #94A3B8;
+      color: #9CA3AF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -560,11 +541,17 @@
       align-items: center;
     }
 
+    .ds-rfp-actions .btn-silver {
+      background: #FFFFFF;
+      color: #0B0D12;
+      border-color: #FFFFFF;
+    }
+
     .ds-rfp-ghost {
       appearance: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E5E7EB;
       padding: 8px 13px;
       border-radius: 10px;
       font-family: 'JetBrains Mono', monospace;
@@ -578,8 +565,8 @@
     }
 
     .ds-rfp-ghost:hover {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: #3B82F6;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
       color: #FFFFFF;
     }
 
@@ -588,14 +575,14 @@
       top: 22px;
       right: 22px;
       z-index: 120;
-      background: #0E1320;
-      color: #F8FAFC;
-      border: 1px solid rgba(59, 130, 246, 0.5);
+      background: #0B0D12;
+      color: #FFFFFF;
+      border: 1px solid #374151;
       border-radius: 12px;
       padding: 12px 18px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 36px rgba(11, 13, 18, 0.24);
       display: flex;
       align-items: center;
       gap: 10px;

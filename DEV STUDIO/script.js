@@ -993,69 +993,69 @@ class OfflineDeltaSyncEngine {
           devModalContent.innerHTML = `
             ${data.image ? `<div class="dev-modal-hero-image"><img src="${data.image}" alt="${data.title}"></div>` : ''}
 
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--silver-border);">
-              <span style="background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 6px; font-size: 0.82rem; color: var(--silver-light); font-family: 'JetBrains Mono', monospace;">
-                <i class="bi bi-clock-history text-cyan me-1"></i> ${data.deploymentTime}
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #E5E7EB;">
+              <span style="background: #F3F4F6; border: 1px solid #E5E7EB; padding: 5px 12px; border-radius: 6px; font-size: 0.82rem; color: #111827; font-family: 'JetBrains Mono', monospace;">
+                <i class="bi bi-clock-history me-1"></i> ${data.deploymentTime}
               </span>
-              <span style="background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 6px; font-size: 0.82rem; color: var(--silver-light); font-family: 'JetBrains Mono', monospace;">
+              <span style="background: #F3F4F6; border: 1px solid #E5E7EB; padding: 5px 12px; border-radius: 6px; font-size: 0.82rem; color: #111827; font-family: 'JetBrains Mono', monospace;">
                 <i class="bi bi-shield-check text-green me-1"></i> SLA objetivo: ${data.sla}
               </span>
             </div>
 
-            <div style="background: rgba(125, 211, 252, 0.05); border: 1px solid rgba(125, 211, 252, 0.18); border-radius: 10px; padding: 15px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div style="background: #0B0D12; border: 1px solid #1F2937; border-radius: 10px; padding: 16px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
               <div>
-                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--silver-mid); font-family: 'JetBrains Mono', monospace; display: block;">Modalidad de Presupuesto</span>
-                <span style="font-size: 1.15rem; font-weight: 700; color: #FFFFFF;">Cotización a Medida Según Entrevista</span>
+                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9CA3AF; font-family: 'JetBrains Mono', monospace; display: block;">Modalidad de Presupuesto</span>
+                <span style="font-size: 1.12rem; font-weight: 700; color: #FFFFFF;">Cotización a Medida Según Entrevista</span>
               </div>
               <div class="text-end">
-                <span style="font-size: 0.85rem; color: var(--laser-cyan); font-weight: 600;">Diagnóstico gratuito (30 min · NDA)</span>
-                <span style="display: block; font-size: 0.74rem; color: var(--silver-dark);">Propiedad 100% transferida · Sin rentas</span>
+                <span style="font-size: 0.85rem; color: #E5E7EB; font-weight: 600;">Diagnóstico gratuito (30 min · NDA)</span>
+                <span style="display: block; font-size: 0.74rem; color: #9CA3AF;">Propiedad 100% transferida · Sin rentas</span>
               </div>
             </div>
 
             <div style="margin-bottom: 20px;">
-              <h5 style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-                <i class="bi bi-info-circle text-silver"></i> Descripción del Blueprint
+              <h5 style="font-size: 0.95rem; font-weight: 700; color: #0B0D12; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                <i class="bi bi-info-circle"></i> Descripción del Proyecto
               </h5>
-              <p style="font-size: 0.9rem; color: var(--silver-mid); line-height: 1.6; margin: 0;">${data.resumen}</p>
+              <p style="font-size: 0.9rem; color: #4B5563; line-height: 1.6; margin: 0;">${data.resumen}</p>
             </div>
 
             <div style="margin-bottom: 20px;">
-              <h5 style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
-                <i class="bi bi-stack text-cyan"></i> Stack Tecnológico Validado
+              <h5 style="font-size: 0.95rem; font-weight: 700; color: #0B0D12; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <i class="bi bi-stack"></i> Stack Tecnológico Validado
               </h5>
               <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                ${data.stack.map(st => `<span class="dev-blueprint-tag" style="background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.25); color: #FFFFFF;">${st}</span>`).join('')}
+                ${data.stack.map(st => `<span class="dev-blueprint-tag" style="background: #F3F4F6; border: 1px solid #E5E7EB; color: #0B0D12;">${st}</span>`).join('')}
               </div>
             </div>
 
             <div style="margin-bottom: 20px;">
-              <h5 style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
-                <i class="bi bi-diagram-3 text-silver"></i> Principios de Arquitectura
+              <h5 style="font-size: 0.95rem; font-weight: 700; color: #0B0D12; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <i class="bi bi-diagram-3"></i> Principios de Arquitectura
               </h5>
               <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
                 ${data.arquitectura.map(item => `
-                  <li style="font-size: 0.86rem; color: var(--silver-light); display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;">
-                    <i class="bi bi-check2 text-cyan" style="flex-shrink: 0; margin-top: 3px;"></i> <span>${item}</span>
+                  <li style="font-size: 0.86rem; color: #374151; display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;">
+                    <i class="bi bi-check2" style="flex-shrink: 0; margin-top: 3px; color: #0B0D12;"></i> <span>${item}</span>
                   </li>
                 `).join('')}
               </ul>
             </div>
 
             <div style="margin-bottom: 20px;">
-              <h5 style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+              <h5 style="font-size: 0.95rem; font-weight: 700; color: #0B0D12; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
                 <i class="bi bi-box-seam text-green"></i> Entregables Técnicos
               </h5>
               <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
                 ${data.entregables.map(item => `
-                  <li style="font-size: 0.86rem; color: var(--silver-light); display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;">
+                  <li style="font-size: 0.86rem; color: #374151; display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;">
                     <i class="bi bi-check-circle-fill text-green" style="flex-shrink: 0; margin-top: 3px;"></i> <span>${item}</span>
                   </li>
                 `).join('')}
               </ul>
             </div>
 
-            <div style="background: rgba(16, 185, 129, 0.06); border-left: 3px solid #10B981; padding: 12px 16px; border-radius: 4px; font-size: 0.85rem; color: var(--silver-light); margin-bottom: 25px;">
+            <div style="background: #ECFDF5; border-left: 3px solid #059669; padding: 12px 16px; border-radius: 6px; font-size: 0.85rem; color: #065F46; margin-bottom: 25px;">
               <strong><i class="bi bi-shield-check text-green me-1"></i> Garantía Dev Studio:</strong> ${data.garantia}
             </div>
 

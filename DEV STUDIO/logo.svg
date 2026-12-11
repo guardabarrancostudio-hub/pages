@@ -1,40 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 96" width="100%" height="100%" role="img" aria-label="Dev Studio">
   <defs>
-    <linearGradient id="dsCubeLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="50%" stop-color="#E2E8F0" />
-      <stop offset="100%" stop-color="#94A3B8" />
-    </linearGradient>
-    <linearGradient id="dsCubeMid" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="dsLightTop" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#334155" />
-      <stop offset="100%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0B0D12" />
     </linearGradient>
-    <linearGradient id="dsCubeSide" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#CBD5E1" />
-      <stop offset="100%" stop-color="#64748B" />
+    <linearGradient id="dsLightLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0D12" />
+      <stop offset="100%" stop-color="#050608" />
     </linearGradient>
-    <linearGradient id="dsIceBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#93C5FD" />
-      <stop offset="100%" stop-color="#38BDF8" />
+    <linearGradient id="dsLightRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748B" />
+      <stop offset="100%" stop-color="#1E293B" />
     </linearGradient>
   </defs>
 
-  <!-- Emblema Isométrico Minimalista -->
+  <!-- Emblema Isométrico Monocromo Blanco y Negro -->
   <g transform="translate(8, 6)">
-    <polygon points="42,4 76,23 76,61 42,80 8,61 8,23" fill="#0B101B" stroke="url(#dsCubeLight)" stroke-width="1.8" stroke-linejoin="round" />
-    <polygon points="42,10 70,26 42,42 14,26" fill="url(#dsCubeLight)" opacity="0.92" />
-    <polygon points="14,28 42,44 42,74 14,58" fill="url(#dsCubeMid)" />
-    <polygon points="42,44 70,28 70,58 42,74" fill="url(#dsCubeSide)" opacity="0.78" />
-    <!-- Símbolo </> preciso -->
+    <polygon points="42,4 76,23 76,61 42,80 8,61 8,23" fill="#FFFFFF" stroke="#0B0D12" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="42,10 70,26 42,42 14,26" fill="url(#dsLightTop)" />
+    <polygon points="14,28 42,44 42,74 14,58" fill="url(#dsLightLeft)" />
+    <polygon points="42,44 70,28 70,58 42,74" fill="url(#dsLightRight)" />
+    <!-- Símbolo </> blanco de alto contraste -->
     <path d="M 33 38 L 26 43 L 33 48" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
     <path d="M 51 38 L 58 43 L 51 48" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <line x1="45" y1="35.5" x2="39" y2="50.5" stroke="url(#dsIceBlue)" stroke-width="2.6" stroke-linecap="round" />
+    <line x1="45" y1="35.5" x2="39" y2="50.5" stroke="#E2E8F0" stroke-width="2.6" stroke-linecap="round" />
   </g>
 
-  <!-- Tipografía Limpia en un solo flujo <text>+<tspan> -->
+  <!-- Tipografía Limpia Blanco y Negro en un solo flujo -->
   <g transform="translate(102, 13)">
-    <text x="0" y="38" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">DEV<tspan font-weight="300" letter-spacing="3.5" fill="#CBD5E1"> STUDIO</tspan></text>
-    <rect x="2" y="52" width="32" height="2.8" rx="1.4" fill="url(#dsIceBlue)" />
-    <text x="44" y="59" font-family="'Consolas', 'Courier New', monospace" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#94A3B8">INGENIER&#205;A &#183; CLOUD &#183; APPS</text>
+    <text x="0" y="38" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="800" letter-spacing="1.2" fill="#0B0D12">DEV<tspan font-weight="300" letter-spacing="3.5" fill="#4B5563"> STUDIO</tspan></text>
+    <rect x="2" y="52" width="32" height="2.8" rx="1.4" fill="#0B0D12" />
+    <text x="44" y="59" font-family="'Consolas', 'Courier New', monospace" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#64748B">INGENIER&#205;A &#183; CLOUD &#183; APPS</text>
   </g>
 </svg>

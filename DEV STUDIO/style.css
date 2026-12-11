@@ -5984,6 +5984,1256 @@ body.dev-calc-bar-open .tech-fab-wsp {
   }
 }
 
+/* ==========================================================================
+   SWISS ARCHITECTURAL LIGHT THEME — BLANCO BASE (#FFFFFF) + NEGRO (#0B0D12)
+   Estética ultra limpia, minimalista y ejecutiva (Apple / Vercel Light)
+   ========================================================================== */
+:root {
+  --bg-deep: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F9FAFB;
+  --bg-elevated: #F3F4F6;
+  --bg-code: #0B0D12;
+
+  --cobalt-primary: #0B0D12;
+  --indigo-accent: #1F2937;
+  --cobalt-soft: rgba(11, 13, 18, 0.05);
+  --cobalt-border: rgba(11, 13, 18, 0.16);
+
+  --silver-white: #0B0D12;
+  --silver-bright: #111827;
+  --silver-light: #374151;
+  --silver-mid: #4B5563;
+  --silver-dark: #6B7280;
+  --silver-deep: #D1D5DB;
+  --silver-border: #E5E7EB;
+  --silver-border-glow: #0B0D12;
+
+  --laser-cyan: #0B0D12;
+  --laser-green: #059669;
+  --laser-silver: #4B5563;
+
+  --grad-silver-chrome: linear-gradient(135deg, #0B0D12 0%, #374151 100%);
+  --grad-silver-button: linear-gradient(180deg, #111318 0%, #0B0D12 100%);
+  --glow-subtle: 0 8px 24px rgba(11, 13, 18, 0.06);
+  --glow-strong: 0 18px 42px rgba(11, 13, 18, 0.1);
+  --shadow-dark: 0 12px 32px rgba(11, 13, 18, 0.08);
+}
+
+html,
+body {
+  background-color: #FFFFFF;
+  color: #374151;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0B0D12;
+}
+
+a {
+  color: #0B0D12;
+}
+
+a:hover {
+  color: #374151;
+}
+
+.text-cyan {
+  color: #0B0D12 !important;
+}
+
+.text-green {
+  color: #059669 !important;
+}
+
+.text-silver {
+  color: #4B5563 !important;
+}
+
+.text-danger {
+  color: #DC2626 !important;
+}
+
+/* Rejilla arquitectónica ultra sutil sobre blanco puro */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 18, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 18, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 6%, #000 15%, transparent 82%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 6%, #000 15%, transparent 82%);
+}
+
+/* Barra superior negra ultra sobria (contraste editorial Blanco + Negro) */
+.scroll-progress-bar {
+  background: #0B0D12;
+  height: 2.5px;
+}
+
+.telemetry-bar {
+  background: #0B0D12;
+  color: #E5E7EB;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.telemetry-bar a,
+.telemetry-hub-link {
+  color: #FFFFFF;
+}
+
+.telemetry-hub-link:hover {
+  color: #D1D5DB;
+}
+
+.telemetry-bar .cmd-trigger-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.telemetry-bar .cmd-trigger-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.telemetry-bar .cmd-trigger-btn i {
+  color: #FFFFFF !important;
+}
+
+.telemetry-bar .cmd-kbd-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #F3F4F6;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Navbar Blanca Cristalina */
+.navbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #EAECEF;
+  box-shadow: none;
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom-color: #E5E7EB;
+  box-shadow: 0 6px 24px rgba(11, 13, 18, 0.05);
+}
+
+.nav-menu .nav-link {
+  color: #4B5563;
+  font-weight: 500;
+}
+
+.nav-menu .nav-link:hover,
+.nav-menu .nav-link.active {
+  color: #0B0D12;
+  font-weight: 600;
+}
+
+.nav-menu .nav-link.active::after,
+.nav-menu .nav-link::after {
+  background: #0B0D12;
+}
+
+.menu-toggle {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D1D5DB;
+}
+
+@media (max-width: 991px) {
+  .nav-menu {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    box-shadow: 0 18px 40px rgba(11, 13, 18, 0.1);
+  }
+}
+
+/* Sistema de Botones Monocromo: Negro Primario + Blanco Secundario */
+.btn-silver {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border: 1px solid #0B0D12;
+  box-shadow: 0 2px 8px rgba(11, 13, 18, 0.14);
+}
+
+.btn-silver:hover {
+  background: #1F2937;
+  color: #FFFFFF;
+  border-color: #1F2937;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(11, 13, 18, 0.18);
+}
+
+.btn-outline-silver,
+.btn-secondary {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D1D5DB;
+  box-shadow: none;
+}
+
+.btn-outline-silver:hover,
+.btn-secondary:hover {
+  background: #F9FAFB;
+  color: #0B0D12;
+  border-color: #0B0D12;
+  transform: translateY(-1px);
+}
+
+/* Badges Minimalistas Blanco y Negro */
+.badge-system {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+  font-weight: 600;
+}
+
+.badge-tag,
+.badge-dark {
+  background: #F3F4F6;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+}
+
+/* HERO ARQUITECTÓNICO — Encaja limpio en 1366×768 y 1440×900 */
+.hero {
+  background: radial-gradient(ellipse 72% 48% at 50% -10%, rgba(11, 13, 18, 0.04) 0%, transparent 72%), #FFFFFF;
+  padding: 36px 0 54px;
+}
+
+.hero-content h1 {
+  color: #0B0D12;
+  font-size: clamp(2.15rem, 3.15vw, 2.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  margin-bottom: 16px;
+}
+
+.text-chrome,
+.text-silver-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: #4B5563;
+  color: #4B5563;
+  text-decoration: none;
+}
+
+.hero-lead {
+  color: #4B5563;
+  font-size: 0.99rem;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.hero-metrics {
+  border-top: 1px solid #E5E7EB;
+  padding-top: 18px;
+  margin-top: 24px;
+}
+
+.hero-metrics .metric-val {
+  color: #0B0D12;
+  font-size: 1.48rem;
+}
+
+.hero-metrics .metric-label {
+  color: #6B7280;
+  font-size: 0.76rem;
+}
+
+/* Showcase del Hero — Marco Blanco con Pestaña Activa Negra */
+.hero-showcase-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  box-shadow: 0 22px 52px rgba(11, 13, 18, 0.08);
+}
+
+.hero-showcase-tabs {
+  background: #F7F8FA;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.hero-showcase-tab {
+  color: #4B5563;
+}
+
+.hero-showcase-tab:hover {
+  color: #0B0D12;
+  background: rgba(11, 13, 18, 0.05);
+}
+
+.hero-showcase-tab.active {
+  background: #0B0D12;
+  border-color: #0B0D12;
+  color: #FFFFFF;
+}
+
+.hero-showcase-media {
+  background: #0B0D12;
+}
+
+.hero-showcase-badge {
+  background: rgba(11, 13, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.hero-showcase-badge i {
+  color: #34D399 !important;
+}
+
+.hero-showcase-caption {
+  background: #FFFFFF;
+}
+
+.hero-showcase-caption strong {
+  color: #0B0D12;
+}
+
+.hero-showcase-caption span {
+  color: #4B5563;
+}
+
+.hero-showcase-link {
+  color: #0B0D12;
+  border-bottom: 1px solid #0B0D12;
+  padding-bottom: 1px;
+}
+
+.hero-showcase-link:hover {
+  color: #4B5563;
+  border-color: #4B5563;
+}
+
+/* Consola CTO dentro del Showcase (intencionalmente negra para contraste técnico) */
+.terminal-window-embedded {
+  background: #0B0D12;
+  color: #E5E7EB;
+}
+
+.terminal-window-embedded .terminal-header {
+  background: #11141C;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-window-embedded .terminal-body {
+  background: #0B0D12;
+  color: #E5E7EB;
+}
+
+.terminal-window-embedded .terminal-line,
+.terminal-window-embedded .t-silver {
+  color: #CBD5E1;
+}
+
+.terminal-window-embedded .t-cmd,
+.terminal-window-embedded .t-prompt,
+.terminal-window-embedded .t-info {
+  color: #93C5FD;
+}
+
+.terminal-window-embedded .t-success {
+  color: #34D399;
+}
+
+.terminal-window-embedded .terminal-input {
+  color: #FFFFFF;
+}
+
+.terminal-window-embedded .term-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E5E7EB;
+}
+
+.terminal-window-embedded .term-chip:hover {
+  background: #FFFFFF;
+  color: #0B0D12;
+}
+
+/* Ritmo de Secciones: Blanco Puro y Alabastro (#F7F8FA) */
+.section {
+  padding: 84px 0;
+  background: #FFFFFF;
+}
+
+.section-alt {
+  background: #F7F8FA;
+  border-top: 1px solid #EAECEF;
+  border-bottom: 1px solid #EAECEF;
+}
+
+.section-header h2 {
+  color: #0B0D12;
+}
+
+.section-header p {
+  color: #4B5563;
+}
+
+/* Superficies Blancas Unificadas con Bordes Finos (#E5E7EB) */
+.bento-live-card,
+.sw-type-card,
+.industry-spotlight-card,
+.dev-catalog-card,
+.case-featured,
+.blueprint-card,
+.calc-box-master,
+.dev-governance-strip,
+.rfp-form-box,
+.faq-entry,
+.impact-pillar-card,
+.dev-more-ideas-strip,
+.dev-stack-compact-strip {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(11, 13, 18, 0.03);
+}
+
+.bento-live-card:hover,
+.sw-type-card:hover,
+.dev-catalog-card:hover,
+.blueprint-card:hover,
+.impact-pillar-card:hover {
+  background: #FFFFFF;
+  border-color: #111827;
+  box-shadow: 0 16px 36px rgba(11, 13, 18, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Bento Live Cards: Tarjeta Blanca + Pantalla Monitor Negra de Contraste */
+.bento-live-card h3,
+.sw-type-card h3,
+.dev-catalog-card h3,
+.case-featured h3,
+.blueprint-card h4,
+.dev-more-ideas-head h4,
+.rfp-form-box h4 {
+  color: #0B0D12 !important;
+}
+
+.bento-live-card p,
+.sw-type-card p,
+.dev-catalog-card p,
+.case-featured p,
+.blueprint-card p {
+  color: #4B5563 !important;
+}
+
+.service-num {
+  color: #6B7280;
+  font-weight: 700;
+}
+
+.live-ui-stage {
+  background: #0B0D12;
+  border: 1px solid #1F2937;
+  color: #E5E7EB;
+}
+
+.live-ui-stage .text-cyan {
+  color: #E5E7EB !important;
+}
+
+.live-ui-stage .text-silver {
+  color: #9CA3AF !important;
+}
+
+.live-ui-stage .text-green {
+  color: #34D399 !important;
+}
+
+.live-ui-stage .live-tx-row {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #F3F4F6;
+}
+
+.live-ui-stage .tx-status-ok {
+  color: #34D399;
+  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.live-ui-stage .sync-node-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.live-ui-stage .sync-node-box i {
+  color: #FFFFFF;
+}
+
+.live-ui-stage .sync-node-box small {
+  color: #9CA3AF !important;
+}
+
+.live-ui-stage div,
+.live-ui-stage strong {
+  color: #F3F4F6;
+}
+
+.live-ui-stage [style*="silver-light"] {
+  color: #F3F4F6 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.live-ui-stage [style*="silver-mid"] {
+  color: #9CA3AF !important;
+}
+
+/* Soluciones (4 Tarjetas) + Pills Monocromas */
+.sw-type-icon {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+.sw-type-code {
+  color: #4B5563;
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+}
+
+.sw-module-pill,
+.arch-tag,
+.dev-stack-strip-pills span {
+  background: #F7F8FA;
+  border: 1px solid #E5E7EB;
+  color: #1F2937;
+}
+
+.sw-type-footer {
+  border-top: 1px solid #EAECEF;
+}
+
+.btn-link-calc {
+  background: #F3F4F6;
+  color: #0B0D12;
+  border: 1px solid #E5E7EB;
+}
+
+.btn-link-calc:hover {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+/* Bloques de Acento Negro (#0B0D12) — Equilibrio Blanco + Negro */
+.section-bridge-bar,
+.sprint-zero-banner,
+.rfp-info-box,
+.calc-output-spec {
+  background: #0B0D12;
+  border: 1px solid #1F2937;
+  color: #F3F4F6;
+  box-shadow: 0 20px 48px rgba(11, 13, 18, 0.12);
+}
+
+.section-bridge-bar strong,
+.sprint-zero-banner h3,
+.rfp-info-box h3,
+.rfp-info-box strong,
+.calc-output-spec h4,
+.calc-output-spec strong,
+.calc-output-spec .spec-sprints {
+  color: #FFFFFF !important;
+}
+
+.section-bridge-bar span,
+.sprint-zero-banner p,
+.rfp-info-box p,
+.rfp-info-box span,
+.calc-output-spec .spec-list li > span,
+.calc-output-spec small {
+  color: #9CA3AF;
+}
+
+.section-bridge-bar .btn-silver,
+.sprint-zero-banner .btn-silver,
+.calc-output-spec .btn-silver,
+.footer .btn-silver {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border-color: #FFFFFF;
+}
+
+.section-bridge-bar .btn-silver:hover,
+.sprint-zero-banner .btn-silver:hover,
+.calc-output-spec .btn-silver:hover,
+.footer .btn-silver:hover {
+  background: #E5E7EB;
+  color: #0B0D12;
+  border-color: #E5E7EB;
+}
+
+.section-bridge-bar .btn-outline-silver,
+.footer .btn-outline-silver {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.section-bridge-bar .btn-outline-silver:hover,
+.footer .btn-outline-silver:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.sprint-zero-banner .badge-system,
+.calc-output-spec .badge-dark,
+.footer .badge-system {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #F3F4F6;
+}
+
+.calc-output-spec .sw-module-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #E5E7EB;
+}
+
+.calc-output-spec .spec-list li {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.calc-output-spec .spec-totals {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calc-output-spec .spec-investment {
+  color: #D1D5DB !important;
+}
+
+.calc-output-spec .spec-milestones-note {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #D1D5DB;
+}
+
+.calc-output-spec .spec-roi-anchor {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: #E5E7EB;
+}
+
+.calc-output-spec .spec-email-alt-link {
+  color: #D1D5DB;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.calc-output-spec .spec-email-alt-link:hover {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.calc-output-spec .spec-guarantees-strip span {
+  color: #9CA3AF;
+}
+
+/* Industrias: Pestañas 4x2 Blanco/Negro + Panel Spotlight Limpio */
+.industry-tab-btn,
+.dev-catalog-tab-btn {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+}
+
+.industry-tab-btn:hover,
+.dev-catalog-tab-btn:hover {
+  border-color: #0B0D12;
+  color: #0B0D12;
+  background: #F9FAFB;
+}
+
+.industry-tab-btn.active,
+.dev-catalog-tab-btn.active {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+.industry-tab-btn.active i,
+.dev-catalog-tab-btn.active i {
+  color: #FFFFFF !important;
+}
+
+.dev-blueprint-thumb .thumb-tag {
+  background: rgba(11, 13, 18, 0.88);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.dev-blueprint-thumb .thumb-tag i {
+  color: #FFFFFF !important;
+}
+
+.industry-spotlight-card h2,
+.industry-spotlight-card h3,
+.industry-spotlight-card h4 {
+  color: #0B0D12 !important;
+}
+
+.industry-spotlight-card p {
+  color: #4B5563 !important;
+}
+
+.ind-box-pain {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+}
+
+.ind-box-pain h5 {
+  color: #991B1B;
+}
+
+.ind-box-sol {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+}
+
+.ind-box-sol h5 {
+  color: #065F46;
+}
+
+.ind-list li {
+  color: #374151;
+}
+
+.industry-arch-panel {
+  background: #F7F8FA;
+  border: 1px solid #E5E7EB;
+}
+
+#indImpactMetric {
+  color: #0B0D12 !important;
+}
+
+/* Catálogo de Ideas de Software + Franja Otras Ideas */
+.dev-blueprint-badge {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+}
+
+.dev-blueprint-time {
+  color: #4B5563;
+}
+
+.dev-idea-scope-box {
+  background: #F7F8FA;
+  border: 1px solid #E5E7EB;
+}
+
+.dev-idea-scope-title {
+  color: #0B0D12;
+}
+
+.dev-idea-scope-title i {
+  color: #0B0D12;
+}
+
+.dev-idea-scope-sub {
+  color: #4B5563;
+}
+
+.dev-blueprint-features li {
+  color: #374151;
+}
+
+.dev-blueprint-features li i {
+  color: #0B0D12;
+}
+
+.dev-idea-chip {
+  background: #F7F8FA;
+  border: 1px solid #E5E7EB;
+}
+
+.dev-idea-chip:hover {
+  background: #FFFFFF;
+  border-color: #0B0D12;
+  box-shadow: 0 8px 20px rgba(11, 13, 18, 0.06);
+}
+
+.dev-idea-chip i {
+  color: #0B0D12;
+}
+
+.dev-idea-chip strong {
+  color: #0B0D12;
+}
+
+.dev-idea-chip span {
+  color: #4B5563;
+}
+
+/* Caso Real AgroStats: Contenedor Blanco + Simulador Oscuro de Contraste */
+.case-feature-list li {
+  color: #374151;
+}
+
+.case-feature-list li strong {
+  color: #0B0D12;
+}
+
+.case-feature-list li i {
+  color: #059669;
+}
+
+.agro-preview-box {
+  background: #0B0D12;
+  border: 1px solid #1F2937;
+  color: #F3F4F6;
+}
+
+.agro-preview-box .agro-tab-btn {
+  color: #D1D5DB;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.agro-preview-box .agro-tab-btn.active {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border-color: #FFFFFF;
+}
+
+.agro-preview-box .agro-tab-btn.active i {
+  color: #0B0D12 !important;
+}
+
+.agro-preview-box .agro-mock-header strong,
+.agro-preview-box .agro-mock-val,
+.agro-preview-box .agro-kpi-mini strong {
+  color: #FFFFFF;
+}
+
+.agro-preview-box .agro-mock-kicker,
+.agro-preview-box .agro-mock-label,
+.agro-preview-box .agro-kpi-mini small,
+.agro-preview-box .agro-mock-footer,
+.agro-preview-box .agro-mock-footer span,
+.agro-preview-box .agro-mock-val small {
+  color: #D1D5DB !important;
+}
+
+.agro-preview-box .agro-mock-item,
+.agro-preview-box .agro-kpi-mini {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.agro-preview-box .text-cyan {
+  color: #93C5FD !important;
+}
+
+.agro-preview-box .text-green {
+  color: #34D399 !important;
+}
+
+.agro-preview-box .text-silver {
+  color: #9CA3AF !important;
+}
+
+/* Metodología + Stack Compacto */
+.blueprint-num {
+  color: #0B0D12;
+  opacity: 0.22;
+}
+
+.dev-stack-strip-label {
+  color: #0B0D12;
+}
+
+/* Preparador de Entrevista (Izquierda Blanca + Derecha Negra) */
+.tech-step-idx {
+  background: #0B0D12;
+  color: #FFFFFF;
+}
+
+.calc-field-label {
+  color: #0B0D12;
+}
+
+.calc-option-tile {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+}
+
+.calc-option-tile h5 {
+  color: #0B0D12;
+}
+
+.calc-option-tile small {
+  color: #4B5563;
+}
+
+.calc-label-radio input:checked + .calc-option-tile {
+  background: #FFFFFF;
+  border-color: #0B0D12;
+  box-shadow: 0 0 0 1px #0B0D12, 0 8px 20px rgba(11, 13, 18, 0.07);
+}
+
+.calc-module-tag {
+  color: #0B0D12;
+  background: #F3F4F6;
+  border-color: #D1D5DB;
+}
+
+/* Gobernanza, FAQ y Formulario de Contacto */
+.dev-gov-item i {
+  color: #0B0D12;
+}
+
+.dev-gov-item strong {
+  color: #0B0D12;
+}
+
+.dev-gov-item span {
+  color: #4B5563;
+}
+
+.faq-trigger {
+  color: #0B0D12;
+}
+
+.faq-body p {
+  color: #4B5563;
+}
+
+.form-label {
+  color: #111827;
+}
+
+.form-control {
+  background: #FFFFFF !important;
+  color: #0B0D12 !important;
+  border: 1px solid #D1D5DB !important;
+}
+
+.form-control::placeholder {
+  color: #9CA3AF;
+}
+
+.form-control:focus {
+  border-color: #0B0D12 !important;
+  box-shadow: 0 0 0 3px rgba(11, 13, 18, 0.08) !important;
+}
+
+.rfp-points li i {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Footer Negro Arquitectónico + Logo con Insignia Blanca Nítida */
+.footer {
+  background: #0B0D12;
+  color: #9CA3AF;
+  border-top: 1px solid #1F2937;
+}
+
+.footer img[src="logo.svg"] {
+  background: #FFFFFF;
+  padding: 7px 13px;
+  border-radius: 10px;
+  height: 46px !important;
+  width: auto;
+}
+
+.footer h5 {
+  color: #FFFFFF;
+}
+
+.footer p,
+.footer-links a,
+.footer-bottom,
+.footer-bottom a {
+  color: #9CA3AF !important;
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+  color: #FFFFFF !important;
+}
+
+/* Modales, Command Palette (Ctrl+K), Speed-Dial y FAB en Blanco y Negro */
+.dev-modal-backdrop,
+.cmd-palette-backdrop {
+  background: rgba(11, 13, 18, 0.62);
+}
+
+.dev-modal-container,
+.cmd-palette-modal,
+.tech-widget-box {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  box-shadow: 0 28px 64px rgba(11, 13, 18, 0.22);
+}
+
+.dev-modal-header {
+  background: #F7F8FA;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.dev-modal-header h4 {
+  color: #0B0D12 !important;
+}
+
+.dev-modal-close {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D1D5DB;
+}
+
+.dev-modal-close:hover {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+.cmd-search-header,
+.cmd-palette-footer {
+  background: #F7F8FA;
+  border-color: #E5E7EB;
+  color: #4B5563;
+}
+
+.cmd-search-input {
+  color: #0B0D12;
+}
+
+.cmd-result-item {
+  border-color: transparent;
+}
+
+.cmd-result-item:hover,
+.cmd-result-item.active {
+  background: #F3F4F6;
+  border-color: #E5E7EB;
+}
+
+.cmd-item-icon {
+  background: #0B0D12;
+  color: #FFFFFF;
+}
+
+.cmd-item-title {
+  color: #0B0D12;
+}
+
+.cmd-item-sub {
+  color: #4B5563;
+}
+
+.cmd-item-tag {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #111827;
+}
+
+.tech-widget-header {
+  background: #0B0D12;
+  color: #FFFFFF;
+}
+
+.tech-widget-header h5 {
+  color: #FFFFFF;
+}
+
+.tech-widget-msg {
+  background: #F7F8FA;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+}
+
+.tech-widget-btn {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #E5E7EB;
+}
+
+.tech-widget-btn:hover {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+.tech-fab-wsp {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border: 1px solid #0B0D12;
+  box-shadow: 0 12px 28px rgba(11, 13, 18, 0.25);
+}
+
+.tech-fab-wsp:hover {
+  background: #1F2937;
+  color: #FFFFFF;
+}
+
+.dev-back-to-top {
+  background: #FFFFFF;
+  color: #0B0D12;
+  border: 1px solid #D1D5DB;
+  box-shadow: 0 6px 18px rgba(11, 13, 18, 0.1);
+}
+
+.dev-back-to-top:hover {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+.mobile-calc-sticky-bar {
+  background: #0B0D12;
+  border-top: 1px solid #1F2937;
+  color: #FFFFFF;
+}
+
+.mobile-calc-sticky-bar .btn-silver {
+  background: #FFFFFF;
+  color: #0B0D12;
+}
+
+/* Subpáginas (Soluciones, Industrias, Impacto y ROI) en Blanco y Negro */
+.subpage-hero {
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(11, 13, 18, 0.04) 0%, transparent 72%), #FFFFFF;
+  border-bottom: 1px solid #EAECEF;
+}
+
+.subpage-hero h1 {
+  color: #0B0D12 !important;
+}
+
+.subpage-hero p {
+  color: #4B5563 !important;
+}
+
+.breadcrumb-tech,
+.breadcrumb-tech a {
+  color: #6B7280;
+}
+
+.breadcrumb-tech a:hover {
+  color: #0B0D12;
+}
+
+.sticky-subpage-nav {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.subpage-jump-pill {
+  background: #F7F8FA;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+}
+
+.subpage-jump-pill:hover {
+  color: #0B0D12;
+  border-color: #0B0D12;
+}
+
+.subpage-jump-pill.active {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #0B0D12;
+}
+
+.impact-metric-tag {
+  background: #F3F4F6;
+  color: #0B0D12;
+  border: 1px solid #E5E7EB;
+}
+
+.impact-pillar-card h3 {
+  color: #0B0D12;
+}
+
+.impact-pillar-card p {
+  color: #4B5563;
+}
+
+.comp-table-wrap {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+}
+
+.comp-table th {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-bottom-color: #1F2937;
+}
+
+.comp-table td {
+  color: #374151;
+  border-bottom-color: #EAECEF;
+}
+
+.comp-table td.col-highlight {
+  background: #F7F8FA;
+  color: #0B0D12;
+  font-weight: 600;
+}
+
+.comp-table .check-pass {
+  color: #065F46;
+}
+
+.comp-table .check-fail {
+  color: #991B1B;
+}
+
+.roi-box,
+.diag-card,
+.roi-result-panel {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+}
+
+.roi-box h3,
+.roi-box h4,
+.diag-card h3,
+.diag-card h4 {
+  color: #0B0D12 !important;
+}
+
+.roi-result-panel {
+  background: #0B0D12;
+  color: #FFFFFF;
+  border-color: #1F2937;
+}
+
+.roi-result-panel h3,
+.roi-result-panel h4,
+.roi-result-panel strong {
+  color: #FFFFFF !important;
+}
+
+.roi-result-panel .btn-silver {
+  background: #FFFFFF;
+  color: #0B0D12;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 24px 0 38px;
+  }
+  .section {
+    padding: 58px 0;
+  }
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 60px 0;
