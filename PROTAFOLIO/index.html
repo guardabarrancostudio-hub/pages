@@ -475,9 +475,13 @@
             <button type="button" class="filter-pill" data-tool-cat="core" aria-pressed="false" data-i18n="tab_core">Stack Principal (8)</button>
             <button type="button" class="filter-pill" data-tool-cat="lenguaje" aria-pressed="false" data-i18n="tab_langs">Lenguajes (7)</button>
             <button type="button" class="filter-pill" data-tool-cat="framework" aria-pressed="false" data-i18n="tab_frameworks">Frameworks (4)</button>
-            <button type="button" class="filter-pill" data-tool-cat="ide-devops" aria-pressed="false" data-i18n="tab_ides">IDEs &amp; DevOps (6)</button>
-            <button type="button" class="filter-pill" data-tool-cat="db-cloud" aria-pressed="false" data-i18n="tab_dbcloud">Bases de Datos, Cloud &amp; GIS (7)</button>
+            <button type="button" class="filter-pill" data-tool-cat="ide-devops" aria-pressed="false" data-i18n="tab_ides">IDEs y DevOps (6)</button>
+            <button type="button" class="filter-pill" data-tool-cat="db-cloud" aria-pressed="false" data-i18n="tab_dbcloud">Datos, Nube y SIG (7)</button>
           </div>
+          <span class="tools-core-legend">
+            <span class="tool-core-dot" aria-hidden="true"></span>
+            <span data-i18n="tools_core_legend">Stack principal de uso diario</span>
+          </span>
         </div>
 
         <!-- Matriz de 4 columnas arquitectónicas (Modo Matriz) / Grilla filtrada (Modo Filtro) -->
@@ -560,10 +564,10 @@
           <div class="tools-layer-col" data-layer-group="framework">
             <h3 class="tools-layer-heading" data-i18n="layer_group_2">02 · Frameworks (4)</h3>
             <div class="tools-layer-list">
-              <button type="button" class="tool-card is-core-tool" data-tool-id="dotnet" data-tool-core="true" data-tool-cat="framework" data-tool-name=".NET &amp; ASP.NET Core" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_dotnet_rel" data-tool-desc-key="fw_dotnet_desc">
+              <button type="button" class="tool-card is-core-tool" data-tool-id="dotnet" data-tool-core="true" data-tool-cat="framework" data-tool-name=".NET y ASP.NET Core" data-tool-cat-key="cat_fw" data-tool-rel-key="fw_dotnet_rel" data-tool-desc-key="fw_dotnet_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box"><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i></span>
-                  <span class="tool-card-meta"><span class="tool-card-title">.NET / ASP.NET</span><span class="tool-cat-mini" data-i18n="tr_dotnet">REST APIs</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/dotnet.svg" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">.NET / ASP.NET</span><span class="tool-cat-mini" data-i18n="tr_dotnet">APIs RESTful</span></span>
                 </span>
                 <span class="tool-core-dot" aria-hidden="true"></span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
@@ -596,9 +600,9 @@
             </div>
           </div>
 
-          <!-- COLUMNA 3: IDEs & DEVOPS (6) -->
+          <!-- COLUMNA 3: IDEs Y DEVOPS (6) -->
           <div class="tools-layer-col" data-layer-group="ide-devops">
-            <h3 class="tools-layer-heading" data-i18n="layer_group_3">03 · IDEs &amp; DevOps (6)</h3>
+            <h3 class="tools-layer-heading" data-i18n="layer_group_3">03 · IDEs y DevOps (6)</h3>
             <div class="tools-layer-list">
               <button type="button" class="tool-card is-core-tool" data-tool-id="docker" data-tool-core="true" data-tool-cat="ide-devops" data-tool-name="Docker" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_docker_rel" data-tool-desc-key="tool_docker_desc">
                 <span class="tool-card-id">
@@ -609,10 +613,10 @@
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>
 
-              <button type="button" class="tool-card is-core-tool" data-tool-id="git" data-tool-core="true" data-tool-cat="ide-devops" data-tool-name="Git &amp; GitHub" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_git_rel" data-tool-desc-key="tool_git_desc">
+              <button type="button" class="tool-card is-core-tool" data-tool-id="git" data-tool-core="true" data-tool-cat="ide-devops" data-tool-name="Git y GitHub" data-tool-cat-key="cat_devops" data-tool-rel-key="tool_git_rel" data-tool-desc-key="tool_git_desc">
                 <span class="tool-card-id">
                   <span class="tool-logo-box"><i class="devicon-git-plain colored" aria-hidden="true"></i></span>
-                  <span class="tool-card-meta"><span class="tool-card-title">Git &amp; GitHub</span><span class="tool-cat-mini" data-i18n="tr_git">Versionado CI</span></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">Git y GitHub</span><span class="tool-cat-mini" data-i18n="tr_git">Control de versiones</span></span>
                 </span>
                 <span class="tool-core-dot" aria-hidden="true"></span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
@@ -652,20 +656,14 @@
             </div>
           </div>
 
-          <!-- COLUMNA 4: DATOS, CLOUD & GIS (7) -->
+          <!-- COLUMNA 4: DATOS, NUBE Y SIG (7) — LOGOS OFICIALES REALES -->
           <div class="tools-layer-col" data-layer-group="db-cloud">
-            <h3 class="tools-layer-heading" data-i18n="layer_group_4">04 · Datos, Cloud &amp; GIS (7)</h3>
+            <h3 class="tools-layer-heading" data-i18n="layer_group_4">04 · Datos, Nube y SIG (7)</h3>
             <div class="tools-layer-list">
               <button type="button" class="tool-card is-core-tool" data-tool-id="neon" data-tool-core="true" data-tool-cat="db-cloud" data-tool-name="Neon (PostgreSQL Cloud)" data-tool-cat-key="cat_cloud" data-tool-rel-key="tool_neon_rel" data-tool-desc-key="tool_neon_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                      <rect width="36" height="36" rx="8" fill="#0B1215"/>
-                      <rect x="4" y="4" width="28" height="28" rx="6" stroke="#00E599" stroke-width="2.4"/>
-                      <path d="M12 24.5V11.5L22 22V11.5H24.8V24.5H21.4L14.8 17.3V24.5H12Z" fill="#00E599"/>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title">Neon</span><span class="tool-cat-mini" data-i18n="tr_neon">Postgres Cloud</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/neon.svg" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">Neon</span><span class="tool-cat-mini" data-i18n="tr_neon">PostgreSQL en la nube</span></span>
                 </span>
                 <span class="tool-core-dot" aria-hidden="true"></span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
@@ -673,107 +671,48 @@
 
               <button type="button" class="tool-card" data-tool-id="render" data-tool-cat="db-cloud" data-tool-name="Render" data-tool-cat-key="cat_cloud" data-tool-rel-key="tool_render_rel" data-tool-desc-key="tool_render_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                      <rect width="36" height="36" rx="8" fill="#0A0D10"/>
-                      <path d="M24.5 8C20.2 8 16.8 11.4 16.8 15.7C16.8 16 16.8 16.2 16.8 16.5C16.5 18 15.2 19.2 13.6 19.2C12.3 19.2 11.3 18.5 10.7 17.5C10.5 17.3 10.1 17.4 10.1 17.7V27.8H16.8V23.3C16.8 21 18.7 19.2 20.9 19.2H24.5C27.6 19.2 30.1 16.6 30.1 13.6C30.1 10.5 27.6 8 24.5 8Z" fill="#46E3B7"/>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title">Render</span><span class="tool-cat-mini" data-i18n="tr_render">Cloud PaaS</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/render.svg" class="logo-invert-dark" alt="" width="22" height="22" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">Render</span><span class="tool-cat-mini" data-i18n="tr_render">Despliegue en la nube</span></span>
                 </span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>
 
               <button type="button" class="tool-card" data-tool-id="pgadmin" data-tool-cat="db-cloud" data-tool-name="pgAdmin 4" data-tool-cat-key="cat_db" data-tool-rel-key="tool_pgadmin_rel" data-tool-desc-key="tool_pgadmin_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                      <circle cx="32" cy="32" r="29" fill="#336791"/>
-                      <path d="M21 17C14 17 11 23 12 31C13 38 17 42 21 41C23 40 24 37 24 33" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
-                      <path d="M43 17C50 17 53 23 52 31C51 38 47 42 43 41C41 40 40 37 40 33" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
-                      <path d="M22 20C22 14 42 14 42 20C44 26 42 35 37 38C36 42 36 48 39 50C34 52 29 48 29 42C29 40 29 38 27 37C22 34 20 26 22 20Z" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
-                      <circle cx="27.5" cy="25.5" r="2" fill="#1E3A5F"/>
-                      <circle cx="36.5" cy="25.5" r="2" fill="#1E3A5F"/>
-                      <path d="M25 35C24 38 25.5 40 27 39" stroke="#336791" stroke-width="2" stroke-linecap="round"/>
-                      <path d="M39 35C40 38 38.5 40 37 39" stroke="#336791" stroke-width="2" stroke-linecap="round"/>
-                      <rect x="37" y="42" width="21" height="14" rx="4" fill="#0F4C5C" stroke="#FFFFFF" stroke-width="1.6"/>
-                      <text x="47.5" y="52" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9.5" font-weight="700">pg4</text>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title">pgAdmin 4</span><span class="tool-cat-mini" data-i18n="tr_pgadmin">Admin Postgres</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/pgadmin.svg" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">pgAdmin 4</span><span class="tool-cat-mini" data-i18n="tr_pgadmin">Gestión PostgreSQL</span></span>
                 </span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>
 
               <button type="button" class="tool-card" data-tool-id="dbeaver" data-tool-cat="db-cloud" data-tool-name="DBeaver" data-tool-cat-key="cat_db" data-tool-rel-key="tool_dbeaver_rel" data-tool-desc-key="tool_dbeaver_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                      <rect x="4" y="4" width="56" height="56" rx="14" fill="#4E342E"/>
-                      <circle cx="32" cy="34" r="19" fill="#8D6E63"/>
-                      <circle cx="19" cy="21" r="6" fill="#6D4C41"/>
-                      <circle cx="45" cy="21" r="6" fill="#6D4C41"/>
-                      <ellipse cx="32" cy="40" rx="11" ry="8" fill="#EFEBE9"/>
-                      <circle cx="25" cy="30" r="3" fill="#1C1917"/>
-                      <circle cx="39" cy="30" r="3" fill="#1C1917"/>
-                      <circle cx="26" cy="29" r="1" fill="#FFFFFF"/>
-                      <circle cx="40" cy="29" r="1" fill="#FFFFFF"/>
-                      <ellipse cx="32" cy="36.5" rx="4.2" ry="2.8" fill="#292524"/>
-                      <rect x="28.5" y="40.5" width="3.2" height="5.5" rx="1" fill="#FFFFFF" stroke="#4E342E" stroke-width="1"/>
-                      <rect x="32.3" y="40.5" width="3.2" height="5.5" rx="1" fill="#FFFFFF" stroke="#4E342E" stroke-width="1"/>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title">DBeaver</span><span class="tool-cat-mini" data-i18n="tr_dbeaver">SQL Multi-Motor</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/dbeaver.svg" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">DBeaver</span><span class="tool-cat-mini" data-i18n="tr_dbeaver">Cliente SQL multimotor</span></span>
                 </span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>
 
               <button type="button" class="tool-card" data-tool-id="navicat" data-tool-cat="db-cloud" data-tool-name="Navicat" data-tool-cat-key="cat_db" data-tool-rel-key="tool_navicat_rel" data-tool-desc-key="tool_navicat_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                      <rect x="4" y="4" width="56" height="56" rx="14" fill="#2E7D32"/>
-                      <ellipse cx="32" cy="18" rx="17" ry="6.5" fill="#81C784" stroke="#FFFFFF" stroke-width="2"/>
-                      <path d="M15 18V44C15 47.6 22.6 50.5 32 50.5C41.4 50.5 49 47.6 49 44V18" stroke="#FFFFFF" stroke-width="2.2" fill="#43A047"/>
-                      <path d="M15 27C15 30.6 22.6 33.5 32 33.5C41.4 33.5 49 30.6 49 27" stroke="#FFFFFF" stroke-width="2"/>
-                      <path d="M15 36C15 39.6 22.6 42.5 32 42.5C41.4 42.5 49 39.6 49 36" stroke="#FFFFFF" stroke-width="2"/>
-                      <path d="M35 20L27 33H33L29 45L39 30H33L35 20Z" fill="#FFFFFF"/>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title">Navicat</span><span class="tool-cat-mini" data-i18n="tr_navicat">Modelado ER</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/navicat.png" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">Navicat</span><span class="tool-cat-mini" data-i18n="tr_navicat">Modelado de datos</span></span>
                 </span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>
 
               <button type="button" class="tool-card" data-tool-id="qgis" data-tool-cat="db-cloud" data-tool-name="QGIS" data-tool-cat-key="cat_gis" data-tool-rel-key="tool_qgis_rel" data-tool-desc-key="tool_qgis_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                      <circle cx="31" cy="31" r="21" stroke="#589632" stroke-width="9"/>
-                      <circle cx="31" cy="31" r="21" stroke="#93B023" stroke-width="9" stroke-dasharray="66 132"/>
-                      <path d="M31 31L54 54L46 54L38 46L31 39V31Z" fill="#EE7913"/>
-                      <path d="M31 31L54 54L54 46L46 38L39 31H31Z" fill="#F0E64A"/>
-                      <polygon points="30,30 43,34 34,43" fill="#FFFFFF"/>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title">QGIS</span><span class="tool-cat-mini" data-i18n="tr_qgis">Mapas &amp; SIG</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/qgis.svg" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title">QGIS</span><span class="tool-cat-mini" data-i18n="tr_qgis">Análisis geoespacial</span></span>
                 </span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>
 
               <button type="button" class="tool-card" data-tool-id="excel" data-tool-cat="db-cloud" data-tool-name="Excel Avanzado" data-tool-name-key="tool_excel_name" data-tool-cat-key="cat_gis" data-tool-rel-key="tool_excel_rel" data-tool-desc-key="tool_excel_desc">
                 <span class="tool-card-id">
-                  <span class="tool-logo-box">
-                    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                      <rect x="18" y="8" width="38" height="48" rx="6" fill="#185C37"/>
-                      <rect x="34" y="8" width="22" height="16" rx="3" fill="#33C481"/>
-                      <rect x="34" y="24" width="22" height="16" fill="#21A366"/>
-                      <rect x="34" y="40" width="22" height="16" rx="3" fill="#107C41"/>
-                      <rect x="8" y="16" width="30" height="32" rx="6" fill="#107C41" stroke="#FFFFFF" stroke-width="2"/>
-                      <path d="M17 24L29 40M29 24L17 40" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
-                    </svg>
-                  </span>
-                  <span class="tool-card-meta"><span class="tool-card-title" data-i18n="tool_excel_name">Excel Avanzado</span><span class="tool-cat-mini" data-i18n="tr_excel">Reportes KPI</span></span>
+                  <span class="tool-logo-box"><img src="assets/logos/excel.svg" alt="" width="24" height="24" loading="lazy"></span>
+                  <span class="tool-card-meta"><span class="tool-card-title" data-i18n="tool_excel_name">Excel Avanzado</span><span class="tool-cat-mini" data-i18n="tr_excel">Analítica y reportes</span></span>
                 </span>
                 <i class="bi bi-arrow-up-right tool-open-arrow" aria-hidden="true"></i>
               </button>

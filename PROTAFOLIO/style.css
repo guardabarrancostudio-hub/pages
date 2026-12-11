@@ -2894,9 +2894,39 @@ textarea {
   border-radius: 8px;
 }
 
-.tools-matrix-wrap .tool-logo-box svg {
-  width: 21px;
-  height: 21px;
+.tools-matrix-wrap .tool-logo-box svg,
+.tools-matrix-wrap .tool-logo-box img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.tool-detail-logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+[data-theme="dark"] .logo-invert-dark {
+  filter: invert(1);
+}
+
+.tools-core-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.tools-core-legend .tool-core-dot {
+  margin-left: 0;
 }
 
 .tools-matrix-wrap .tool-card-title {
