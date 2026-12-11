@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 120" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 104" width="100%" height="100%" role="img" aria-label="Guardabarranco Studio">
   <defs>
-    <linearGradient id="birdTealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gbEmblemTeal" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#14B8A6" />
-      <stop offset="55%" stop-color="#006B5E" />
+      <stop offset="58%" stop-color="#006B5E" />
       <stop offset="100%" stop-color="#0B1318" />
     </linearGradient>
-    <linearGradient id="birdGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E8B96A" />
-      <stop offset="100%" stop-color="#C2451A" />
-    </linearGradient>
-    <linearGradient id="birdEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gbEmblemEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#2DD4BF" />
       <stop offset="100%" stop-color="#006B5E" />
     </linearGradient>
-    <linearGradient id="textBrandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0B1318" />
-      <stop offset="100%" stop-color="#006B5E" />
+    <linearGradient id="gbEmblemGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5BC74" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+    <linearGradient id="gbRingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFB973" />
+      <stop offset="100%" stop-color="#B88940" />
     </linearGradient>
   </defs>
 
-  <!-- Emblema Guardabarranco Tropical Noir -->
-  <g transform="translate(8, 8)">
-    <circle cx="52" cy="52" r="47" fill="#F7F5F0" stroke="#D4A359" stroke-width="2" />
-    <path d="M 20 82 L 42 56 L 56 68 L 74 48 L 88 82 Z" fill="#E2E8E5" opacity="0.65"/>
-    <path d="M 45 42 Q 58 56 50 78 Q 40 74 38 60 Z" fill="url(#birdGoldGrad)" />
-    <path d="M 42 36 Q 30 52 34 76 Q 42 66 45 42 Z" fill="url(#birdEmeraldGrad)" />
-    <path d="M 37 45 C 24 58 26 78 30 82 C 34 78 38 66 38 52 Z" fill="url(#birdTealGrad)" />
-    <path d="M 43 36 C 45 28 54 26 62 30 C 65 34 62 42 54 44 Z" fill="url(#birdEmeraldGrad)" />
-    <path d="M 48 30 Q 56 31 63 33" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" fill="none" />
-    <path d="M 52 34 Q 58 35 62 36 L 58 38 Z" fill="#0B1318" />
-    <circle cx="56" cy="34.5" r="1.5" fill="#FFFFFF" />
-    <path d="M 62 33 L 74 38 L 61 40 Z" fill="#0B1318" />
-    <path d="M 44 76 Q 46 91 48 99" stroke="#0B1318" stroke-width="1.6" fill="none" />
-    <ellipse cx="49" cy="101" rx="4.5" ry="6.2" fill="url(#birdTealGrad)" transform="rotate(12 49 101)" />
-    <circle cx="49" cy="102" r="2" fill="#0B1318" />
-    <path d="M 40 76 Q 39 91 36 97" stroke="#0B1318" stroke-width="1.6" fill="none" />
-    <ellipse cx="35" cy="100" rx="4.5" ry="6.2" fill="url(#birdEmeraldGrad)" transform="rotate(-15 35 100)" />
-    <circle cx="35" cy="101" r="2" fill="#0B1318" />
-    <path d="M 78 28 A 47 47 0 0 1 88 64" fill="none" stroke="#C2451A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 6" />
+  <!-- Emblema Editorial Guardabarranco -->
+  <g transform="translate(6, 4)">
+    <circle cx="48" cy="48" r="44" fill="#F8F6F1" stroke="url(#gbRingGold)" stroke-width="1.8" />
+    <circle cx="48" cy="48" r="39" fill="none" stroke="#006B5E" stroke-opacity="0.14" stroke-width="1" />
+
+    <!-- Silueta estilizada del Guardabarranco -->
+    <path d="M 43 38 Q 55 51 48 72 Q 39 68 37 55 Z" fill="url(#gbEmblemGold)" />
+    <path d="M 40 32 Q 29 48 33 70 Q 40 61 43 38 Z" fill="url(#gbEmblemEmerald)" />
+    <path d="M 35 42 C 23 54 25 71 29 75 C 33 71 36 60 36 47 Z" fill="url(#gbEmblemTeal)" />
+    <path d="M 41 32 C 43 24 52 22 60 26 C 63 30 60 38 52 40 Z" fill="url(#gbEmblemEmerald)" />
+    <path d="M 46 26 Q 54 27 61 29" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" fill="none" />
+    <path d="M 50 30 Q 56 31 60 32 L 56 34 Z" fill="#0B1318" />
+    <circle cx="54" cy="30.5" r="1.4" fill="#FFFFFF" />
+    <path d="M 60 29 L 71 34 L 59 36 Z" fill="#0B1318" />
+
+    <!-- Colas gemelas características -->
+    <path d="M 42 70 Q 44 83 46 90" stroke="#0B1318" stroke-width="1.6" fill="none" stroke-linecap="round" />
+    <ellipse cx="47" cy="92.5" rx="4.2" ry="5.6" fill="url(#gbEmblemTeal)" transform="rotate(12 47 92.5)" />
+    <circle cx="47" cy="93.5" r="1.8" fill="#0B1318" />
+
+    <path d="M 38 70 Q 37 82 34 88" stroke="#0B1318" stroke-width="1.6" fill="none" stroke-linecap="round" />
+    <ellipse cx="33" cy="91" rx="4.2" ry="5.6" fill="url(#gbEmblemEmerald)" transform="rotate(-15 33 91)" />
+    <circle cx="33" cy="92" r="1.8" fill="#0B1318" />
   </g>
 
-  <!-- Tipografía Limpia sin Solapamiento -->
-  <g transform="translate(124, 18)">
-    <text x="0" y="42" font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', sans-serif" font-size="32" font-weight="800" letter-spacing="0.6" fill="url(#textBrandGrad)">
-      GUARDABARRANCO
-    </text>
-    <text x="366" y="42" font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', sans-serif" font-size="32" font-weight="400" letter-spacing="2.2" fill="#006B5E">
-      STUDIO
-    </text>
-    <rect x="2" y="54" width="66" height="3.5" rx="1.75" fill="#D4A359" />
-    <text x="80" y="61" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.8" fill="#475569">
-      BRANDING &#8226; PRODUCCI&#211;N 4K &#8226; PERFORMANCE
-    </text>
-    <text x="2" y="84" font-family="'Inter', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#006B5E">
-      NICARAGUA &#8226; ALCANCE CENTROAMERICANO (CA-4)
-    </text>
+  <!-- Tipografía Editorial en un solo flujo <text>+<tspan> (Cero solapamiento) -->
+  <g transform="translate(116, 14)">
+    <text x="0" y="39" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="800" letter-spacing="0.4" fill="#0B1318">GUARDABARRANCO<tspan font-weight="400" letter-spacing="2" fill="#006B5E"> STUDIO</tspan></text>
+    <rect x="2" y="54" width="46" height="3.2" rx="1.6" fill="#C89B54" />
+    <text x="60" y="61" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="3.2" fill="#475569">BRANDING &#183; CINE 4K &#183; PAUTA</text>
   </g>
 </svg>

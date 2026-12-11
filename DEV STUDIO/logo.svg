@@ -1,53 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 120" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 96" width="100%" height="100%" role="img" aria-label="Dev Studio">
   <defs>
-    <linearGradient id="silverBright" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="dsCubeLight" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="35%" stop-color="#E2E8F0" />
-      <stop offset="70%" stop-color="#94A3B8" />
-      <stop offset="100%" stop-color="#CBD5E1" />
+      <stop offset="50%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
     </linearGradient>
-    <linearGradient id="silverDark" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#475569" />
-      <stop offset="50%" stop-color="#1E293B" />
+    <linearGradient id="dsCubeMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
       <stop offset="100%" stop-color="#0F172A" />
     </linearGradient>
-    <linearGradient id="chromeAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#60A5FA" />
-      <stop offset="50%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#94A3B8" />
+    <linearGradient id="dsCubeSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+    <linearGradient id="dsIceBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
   </defs>
 
-  <!-- Isometric Engineering Emblem -->
-  <g transform="translate(12, 12)">
-    <polygon points="48,4 84,24 84,72 48,92 12,72 12,24" fill="#090A0F" stroke="url(#silverBright)" stroke-width="2.5" />
-    <polygon points="48,12 80,30 48,48 16,30" fill="url(#silverBright)" opacity="0.9" />
-    <polygon points="16,32 48,50 48,84 16,66" fill="url(#silverDark)" />
-    <polygon points="48,50 80,32 80,66 48,84" fill="url(#silverBright)" opacity="0.75" />
-    <path d="M 38 42 L 30 48 L 38 54" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <path d="M 58 42 L 66 48 L 58 54" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <line x1="52" y1="40" x2="44" y2="56" stroke="url(#chromeAccent)" stroke-width="2.5" stroke-linecap="round" />
-    <circle cx="48" cy="4" r="2.5" fill="#FFFFFF" />
-    <circle cx="48" cy="92" r="2.5" fill="#60A5FA" />
+  <!-- Emblema Isométrico Minimalista -->
+  <g transform="translate(8, 6)">
+    <polygon points="42,4 76,23 76,61 42,80 8,61 8,23" fill="#0B101B" stroke="url(#dsCubeLight)" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="42,10 70,26 42,42 14,26" fill="url(#dsCubeLight)" opacity="0.92" />
+    <polygon points="14,28 42,44 42,74 14,58" fill="url(#dsCubeMid)" />
+    <polygon points="42,44 70,28 70,58 42,74" fill="url(#dsCubeSide)" opacity="0.78" />
+    <!-- Símbolo </> preciso -->
+    <path d="M 33 38 L 26 43 L 33 48" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M 51 38 L 58 43 L 51 48" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <line x1="45" y1="35.5" x2="39" y2="50.5" stroke="url(#dsIceBlue)" stroke-width="2.6" stroke-linecap="round" />
   </g>
 
-  <!-- Clean Unclipped Typography -->
-  <g transform="translate(122, 22)">
-    <text x="0" y="42" font-family="'Space Grotesk', 'Inter', -apple-system, sans-serif" font-size="38" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">
-      DEV
-    </text>
-    <text x="98" y="42" font-family="'Space Grotesk', 'Inter', -apple-system, sans-serif" font-size="38" font-weight="300" letter-spacing="3.5" fill="url(#silverBright)">
-      STUDIO
-    </text>
-    <text x="2" y="68" font-family="'JetBrains Mono', 'Inter', monospace" font-size="12" font-weight="600" letter-spacing="2.2" fill="#94A3B8">
-      CUSTOM SOFTWARE &#8226; CLOUD &#8226; MOBILE
-    </text>
-    <g transform="translate(2, 78)">
-      <rect x="0" y="0" width="218" height="19" rx="4" fill="#141822" stroke="#334155" stroke-width="1" />
-      <circle cx="10" cy="9.5" r="3.2" fill="#60A5FA" />
-      <text x="20" y="13.5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#E2E8F0">
-        ENTERPRISE ARCHITECTURE
-      </text>
-    </g>
+  <!-- Tipografía Limpia en un solo flujo <text>+<tspan> -->
+  <g transform="translate(102, 13)">
+    <text x="0" y="38" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="37" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">DEV<tspan font-weight="300" letter-spacing="3.5" fill="#CBD5E1"> STUDIO</tspan></text>
+    <rect x="2" y="52" width="32" height="2.8" rx="1.4" fill="url(#dsIceBlue)" />
+    <text x="44" y="59" font-family="'Consolas', 'Courier New', monospace" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#94A3B8">INGENIER&#205;A &#183; CLOUD &#183; APPS</text>
   </g>
 </svg>

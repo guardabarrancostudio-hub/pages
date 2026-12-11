@@ -4426,3 +4426,437 @@ body.gb-calc-bar-open .whatsapp-fab {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   EDITORIAL LUXURY REFINEMENT — DISEÑO MÁS LIMPIO, SERENO Y ELEGANTE
+   Paleta Tropical Noir Refinada: Marfil Galería, Tinta Obsidiana, Esmeralda,
+   Oro Champán (#C89B54) y Terracota Sobria (#B8431B)
+   ========================================================================== */
+:root {
+  --c-naranja-sol: #B8431B;
+  --c-oro-tropical: #C89B54;
+  --c-fondo-crema: #F8F6F1;
+  --c-gris-200: #E6E2DA;
+  --shadow-sm: 0 2px 8px rgba(11, 19, 24, 0.035);
+  --shadow-md: 0 10px 26px rgba(11, 19, 24, 0.06);
+  --shadow-lg: 0 18px 42px rgba(11, 19, 24, 0.09);
+  --shadow-color: 0 10px 24px rgba(11, 19, 24, 0.14);
+  --shadow-orange: 0 10px 24px rgba(184, 67, 27, 0.22);
+}
+
+/* Topbar y Navegación más sobrias y editoriales */
+.topbar {
+  background: #0B1318;
+  border-bottom: 1px solid rgba(200, 155, 84, 0.16);
+}
+
+.navbar {
+  background: rgba(248, 246, 241, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(11, 19, 24, 0.07);
+  box-shadow: none;
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 24px rgba(11, 19, 24, 0.05);
+}
+
+.nav-logo-img {
+  height: 44px;
+  width: auto;
+}
+
+.nav-menu .nav-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #2C353D;
+}
+
+.nav-menu .nav-link:hover,
+.nav-menu .nav-link.active {
+  color: #006B5E;
+}
+
+/* Botones de Agencia Creativa (sin halos chillones, proporciones finas) */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: #0B1318;
+  color: #FFFFFF;
+  border: 1px solid #0B1318;
+  box-shadow: 0 4px 14px rgba(11, 19, 24, 0.14);
+}
+
+.btn-primary:hover {
+  background: #006B5E;
+  border-color: #006B5E;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 107, 94, 0.22);
+}
+
+.btn-accent {
+  background: linear-gradient(180deg, #C84B20 0%, #B03D16 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(176, 61, 22, 0.9);
+  box-shadow: 0 6px 18px rgba(176, 61, 22, 0.22);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(180deg, #B54119 0%, #993310 100%);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(176, 61, 22, 0.28);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: #0B1318;
+  border: 1px solid rgba(11, 19, 24, 0.14);
+}
+
+.btn-secondary:hover {
+  background: #F8F6F1;
+  border-color: #0B1318;
+  color: #0B1318;
+  transform: translateY(-1px);
+}
+
+/* Etiquetas y Badges Editorial Minimal (cero ruido saturado) */
+.badge-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.badge-nica,
+.badge-teal {
+  background: rgba(0, 107, 94, 0.07);
+  color: #005B50;
+  border: 1px solid rgba(0, 107, 94, 0.18);
+}
+
+.badge-orange {
+  background: rgba(184, 67, 27, 0.07);
+  color: #9A3412;
+  border: 1px solid rgba(184, 67, 27, 0.18);
+}
+
+/* Hero con tipografía equilibrada (3 líneas limpias, sin huérfanos) */
+.hero {
+  background: radial-gradient(circle at 82% 18%, rgba(0, 107, 94, 0.055) 0%, transparent 48%), #F8F6F1;
+  padding: 58px 0 74px;
+}
+
+.hero-pattern {
+  opacity: 0.28;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.35rem, 3.65vw, 3.25rem);
+  line-height: 1.09;
+  letter-spacing: -0.028em;
+  color: #0B1318;
+  margin-bottom: 18px;
+}
+
+.hero-lead {
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: #475569;
+  max-width: 54ch;
+  margin-bottom: 28px;
+}
+
+.hero-metrics-3 {
+  border-top: 1px solid rgba(11, 19, 24, 0.09);
+  padding-top: 22px;
+  margin-top: 28px;
+}
+
+.hero-metrics-3 .metric-number {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0B1318;
+}
+
+.hero-metrics-3 .metric-number span {
+  color: #006B5E;
+}
+
+.hero-metrics-3 .metric-label {
+  color: #52606D;
+  font-size: 0.82rem;
+}
+
+/* Marco Editorial del Hero — Tropical Noir sereno */
+.hero-editorial-frame {
+  background: #0D151A;
+  border: 1px solid rgba(200, 155, 84, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 24px 54px rgba(11, 19, 24, 0.16);
+}
+
+.hero-editorial-tag {
+  background: rgba(11, 19, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.hero-editorial-head span {
+  color: #D6B06B;
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-mini-tile {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.hero-mini-tile span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 19, 24, 0.88) 100%);
+}
+
+/* Ritmo Editorial entre Secciones y Encabezados */
+.section {
+  padding: 88px 0;
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #0B1318;
+}
+
+.section-header p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #52606D;
+  max-width: 62ch;
+}
+
+/* Superficies Unificadas con Bordes Finos (Servicios, Portafolio, Paquetes, Proceso, FAQ) */
+.service-card,
+.portfolio-card,
+.catalog-card,
+.process-card,
+.coverage-strip-item,
+.calculator-card,
+.contact-form-card,
+.faq-item {
+  border: 1px solid rgba(11, 19, 24, 0.085);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.service-card:hover,
+.portfolio-card:hover,
+.catalog-card:hover,
+.process-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(0, 107, 94, 0.24);
+}
+
+.service-photo-pill,
+.thumb-tag {
+  background: rgba(11, 19, 24, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #F8F6F1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.service-deliverables li i,
+.catalog-features-list li i {
+  color: #006B5E;
+}
+
+.service-card-link {
+  color: #0B1318;
+  font-weight: 700;
+  border-top: 1px solid rgba(11, 19, 24, 0.07);
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.service-card-link:hover {
+  color: #006B5E;
+}
+
+/* Franja de Cobertura 3 Escalas más sobria */
+.coverage-strip-item {
+  background: #F8F6F1;
+  border-top: 2px solid #006B5E;
+  padding: 24px 22px;
+}
+
+.coverage-step-kicker {
+  color: #006B5E;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+/* Paquetes y Tarjeta Destacada — Lujo Contenido */
+.quickstart-offer-banner {
+  background: linear-gradient(135deg, #0D151A 0%, #122428 100%);
+  border: 1px solid rgba(200, 155, 84, 0.32);
+  border-radius: 16px;
+  color: #F8F6F1;
+  box-shadow: var(--shadow-md);
+}
+
+.quickstart-offer-banner h3 {
+  color: #FFFFFF;
+}
+
+.quickstart-offer-banner p {
+  color: #CBD5E1;
+}
+
+.quickstart-offer-banner p strong {
+  color: #E5BC74;
+}
+
+.quickstart-offer-banner .badge-orange {
+  background: rgba(200, 155, 84, 0.16);
+  color: #E5BC74;
+  border-color: rgba(200, 155, 84, 0.35);
+}
+
+.catalog-card-featured {
+  border: 1.5px solid #C89B54;
+  box-shadow: 0 18px 44px rgba(11, 19, 24, 0.1);
+}
+
+.catalog-tier-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+.catalog-price-main {
+  letter-spacing: -0.03em;
+  color: #0B1318;
+}
+
+.catalog-dossier-banner,
+.calc-summary-panel,
+.contact-info-card {
+  background: linear-gradient(145deg, #0B1318 0%, #102427 65%, #0D3A36 100%);
+  border: 1px solid rgba(200, 155, 84, 0.22);
+  box-shadow: 0 20px 44px rgba(11, 19, 24, 0.14);
+}
+
+.gb-governance-bar {
+  background: #F8F6F1;
+  border: 1px solid rgba(11, 19, 24, 0.085);
+  border-radius: 14px;
+}
+
+.gb-governance-bar i {
+  color: #006B5E;
+}
+
+/* Filtros y Cotizador más serenos */
+.filter-btn,
+.catalog-tab-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(11, 19, 24, 0.12);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.filter-btn.active,
+.catalog-tab-btn.active {
+  background: #0B1318;
+  border-color: #0B1318;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.pill-card {
+  border: 1px solid rgba(11, 19, 24, 0.1);
+  border-radius: 12px;
+  background: #FCFBF8;
+}
+
+.option-pill-label input:checked + .pill-card {
+  background: #FFFFFF;
+  border-color: #006B5E;
+  box-shadow: 0 0 0 1px #006B5E, 0 6px 16px rgba(0, 107, 94, 0.08);
+}
+
+.footer {
+  background: #0B1318;
+  border-top: 1px solid rgba(200, 155, 84, 0.2);
+}
+
+/* Contraste impecable para badges sobre fondos oscuros de Portafolio y métricas sin salto */
+.portfolio-thumb-content .badge-tag {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.portfolio-thumb-content .badge-orange {
+  background: rgba(200, 155, 84, 0.22);
+  color: #FDE6B8;
+  border-color: rgba(200, 155, 84, 0.45);
+}
+
+.portfolio-metric-box {
+  gap: 10px;
+}
+
+.portfolio-metric-box .metric-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+  .hero {
+    padding: 36px 0 48px;
+  }
+  .nav-logo-img {
+    height: 36px;
+  }
+}

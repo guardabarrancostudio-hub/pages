@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const caseStudiesData = {
     'concepto-cafe': {
       title: 'Concepto &bull; Café de altura con marca propia',
-      category: 'Branding, Empaque & Pauta',
+      category: 'Branding, Empaque y Pauta',
       client: 'Concepto ilustrativo: no corresponde a un cliente real',
       challenge: 'Un café de calidad que se vende a granel compite solo por precio y deja el margen en manos de los intermediarios.',
       solution: 'Una identidad visual que cuente el origen del café, un empaque con válvula desgasificadora y una campaña en redes que lleve los pedidos directo a WhatsApp.',
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'concepto-restaurante': {
       title: 'Concepto &bull; Restaurante con más mesas y más pedidos',
-      category: 'Pauta Local & Reels',
+      category: 'Pauta Local y Reels',
       client: 'Concepto ilustrativo: no corresponde a un cliente real',
       challenge: 'Poca afluencia entre semana y un servicio a domicilio que casi nadie conoce.',
       solution: 'Videos cortos en formato Reels con la preparación de platos típicos, y pauta geolocalizada en pocos kilómetros a la redonda con botón directo a WhatsApp para pedir.',
@@ -647,7 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Quiero conversar sobre este plan.'
       ].join('\n');
       const wspUrl = `https://wa.me/50585574484?text=${encodeURIComponent(msg)}`;
-      const detailBtnText = key === 'dev-studio' ? 'Ir a Dev Studio & Cotizador' : 'Ver detalles del paquete';
+      const detailBtnText = key === 'dev-studio' ? 'Ir a Dev Studio y Cotizador' : 'Ver detalles del paquete';
 
       quizBar.style.width = '100%';
       quizStage.hidden = true;
@@ -822,21 +822,21 @@ document.addEventListener('DOMContentLoaded', () => {
       wspText: 'Hola Guardabarranco Studio, deseo agendar una llamada ejecutiva sobre el Plan Expansión Centroamérica ($1,250/mes).'
     },
     'spot-dron': {
-      tier: 'Cinematografía & Dron 4K',
+      tier: 'Cinematografía y Dron 4K',
       badgeClass: 'tier-orange',
-      title: 'Spot Publicitario & Producción Dron 4K',
+      title: 'Spot Publicitario y Producción Dron 4K',
       image: 'assets/catalogo/spot-dron.jpg',
       priceUsd: '$350 USD / proyecto',
       priceNio: 'C$ 12,817 NIO / proyecto',
       timeline: 'Entrega final en 5 días hábiles',
       target: 'Constructoras, fincas agropecuarias, hoteles, naves industriales y eventos',
-      format: '1 Master 4K (60s) + 3 Versiones Reels 9:16 + Color Grading',
-      resumen: 'Producción audiovisual de primer nivel con cámaras de cine y drones 4K de última generación para capturar la majestuosidad de tus instalaciones, procesos agrícolas, obras civiles o eventos corporativos en cualquier parte de Nicaragua.',
+      format: '1 Spot Principal 4K (60 s) + 3 Reels 9:16 + Corrección de Color',
+      resumen: 'Producción audiovisual de primer nivel con cámaras de cine y drones 4K de última generación para capturar la magnitud de tus instalaciones, procesos agrícolas, obras civiles o eventos corporativos en cualquier parte de Nicaragua.',
       entregables: [
         'Jornada de filmación de hasta 4 horas con piloto certificado y equipo de estabilización profesional.',
-        '1 Spot comercial master de 60 segundos en resolución 4K (16:9 horizontal) para televisión, YouTube y salas de conferencias.',
-        '3 Versiones cortas verticales (9:16) con subtítulos dinámicos diseñadas específicamente para TikTok, Instagram Reels y WhatsApp Estados.',
-        'Color grading cinemático, edición de sonido envolvente y pista musical con licencia comercial internacional de por vida.',
+        '1 spot comercial principal de 60 segundos en resolución 4K (16:9 horizontal) para televisión, YouTube y salas de conferencias.',
+        '3 versiones cortas verticales (9:16) con subtítulos dinámicos diseñadas específicamente para TikTok, Instagram Reels y estados de WhatsApp.',
+        'Corrección de color cinematográfica, edición de sonido envolvente y pista musical con licencia comercial internacional permanente.',
         'Entrega en nube privada con acceso permanente y respaldo en doble soporte.'
       ],
       requisitos: [
@@ -849,7 +849,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'branding-pack': {
       tier: 'Identidad Corporativa',
       badgeClass: 'tier-green',
-      title: 'Branding & Packaging Comercial',
+      title: 'Branding y Empaque Comercial',
       image: 'assets/catalogo/branding-pack.jpg',
       priceUsd: '$450 USD / proyecto',
       priceNio: 'C$ 16,479 NIO / proyecto',
@@ -870,12 +870,12 @@ document.addEventListener('DOMContentLoaded', () => {
         'Medidas físicas y requerimientos técnicos de los empaques.'
       ],
       garantia: 'Garantía de satisfacción: si ninguna de las 3 primeras propuestas convence, se desarrolla una 4ta vía conceptual sin costo.',
-      wspText: 'Hola Guardabarranco Studio, deseo cotizar el desarrollo de Branding y Packaging ($450).'
+      wspText: 'Hola Guardabarranco Studio, deseo cotizar el desarrollo de Branding y Empaque Comercial ($450).'
     },
     'web-corp': {
       tier: 'Sinergia con Dev Studio',
       badgeClass: 'tier-blue',
-      title: 'Sitio Web Corporativo & Catálogo Digital',
+      title: 'Sitio Web Corporativo y Catálogo Digital',
       image: 'assets/catalogo/web-corp.jpg',
       priceUsd: '$490 USD / proyecto',
       priceNio: 'C$ 17,943 NIO / proyecto',
@@ -884,12 +884,12 @@ document.addEventListener('DOMContentLoaded', () => {
       format: 'Hasta 5 secciones + Catálogo interactivo + WhatsApp + Hosting 1 año',
       resumen: 'Sitio web moderno desarrollado en código limpio (HTML5/CSS3/JS puro) por los ingenieros de Dev Studio. Carga en menos de 1 segundo en redes móviles nicaragüenses, incluye catálogo de productos y cotizador directo a WhatsApp.',
       entregables: [
-        'Diseño 100% responsivo para teléfonos inteligentes, tablets y computadoras.',
+        'Diseño 100% adaptable a teléfonos inteligentes, tabletas y computadoras.',
         'Hasta 5 secciones completas (Inicio, Empresa, Catálogo de Productos o Servicios, Metodología y Contacto).',
-        'Módulo de Catálogo interactivo con buscador en vivo por palabras clave y filtros de categoría.',
-        'Botón flotante y Speed-Dial para atención inmediata de prospectos a WhatsApp.',
-        'Optimización técnica SEO Local (Google Search Console y Google Maps) para aparecer en búsquedas de Nicaragua.',
-        'Dominio .com o .net + Alojamiento en la nube de alta velocidad con certificado de seguridad SSL HTTPS por 1 año.',
+        'Módulo de catálogo interactivo con buscador en vivo por palabras clave y filtros de categoría.',
+        'Botón flotante y acceso rápido directo para atención inmediata de prospectos por WhatsApp.',
+        'Optimización técnica de SEO local (Google Search Console y Google Maps) para aparecer en búsquedas de Nicaragua.',
+        'Dominio .com o .net y alojamiento en la nube de alta velocidad con certificado SSL HTTPS por 1 año.',
         'Sesión de capacitación virtual para administración y actualización de contenidos.'
       ],
       requisitos: [
@@ -897,7 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Designación de una persona de contacto para aprobaciones intermedias.'
       ],
       garantia: 'Garantía técnica de 6 meses contra errores de código y 99.9% de tiempo de actividad del servidor.',
-      wspText: 'Hola Guardabarranco Studio, deseo contratar el Sitio Web Corporativo & Catálogo Digital ($490).'
+      wspText: 'Hola Guardabarranco Studio, deseo contratar el Sitio Web Corporativo y Catálogo Digital ($490).'
     }
   };
 
@@ -977,7 +977,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div style="margin-bottom: 20px;">
-              <h5 class="ficha-section-title"><i class="bi bi-check2-all text-success"></i> Entregables Específicos & Alcance</h5>
+              <h5 class="ficha-section-title"><i class="bi bi-check2-all text-success"></i> Entregables Específicos y Alcance</h5>
               <ul class="ficha-list">
                 ${data.entregables.map(item => `<li><i class="bi bi-check-circle-fill text-success"></i> <span>${item}</span></li>`).join('')}
               </ul>

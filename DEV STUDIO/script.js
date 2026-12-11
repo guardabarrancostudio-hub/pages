@@ -86,90 +86,90 @@ document.addEventListener('DOMContentLoaded', () => {
   if (terminalInput && terminalOutput) {
     const commands = {
       help: () => `
-        <div class="terminal-line t-silver">Available Dev Studio CLI Commands:</div>
-        <div class="terminal-line"><span class="t-cmd">types</span>        - Explore the 8 enterprise software types we build</div>
-        <div class="terminal-line"><span class="t-cmd">industries</span>   - Inspect our 8 industry verticals & sector solutions</div>
-        <div class="terminal-line"><span class="t-cmd">roi</span>          - Jump to the interactive operational savings & ROI simulator</div>
-        <div class="terminal-line"><span class="t-cmd">catalog</span>      - Explore our production-ready software blueprints</div>
-        <div class="terminal-line"><span class="t-cmd">stack</span>        - Inspect our enterprise technology matrix</div>
+        <div class="terminal-line t-silver">Comandos disponibles en la Consola Dev Studio:</div>
+        <div class="terminal-line"><span class="t-cmd">types</span>        - Explora las 8 familias de software empresarial</div>
+        <div class="terminal-line"><span class="t-cmd">industries</span>   - Revisa nuestras 8 verticales económicas</div>
+        <div class="terminal-line"><span class="t-cmd">roi</span>          - Abrir simulador de ahorro operativo y ROI</div>
+        <div class="terminal-line"><span class="t-cmd">catalog</span>      - Consultar sistemas base y precios de referencia</div>
+        <div class="terminal-line"><span class="t-cmd">stack</span>        - Ver tecnologías de producción</div>
         <div class="terminal-line"><span class="t-cmd">status</span>       - Disponibilidad del equipo y tiempos de respuesta</div>
         <div class="terminal-line"><span class="t-cmd">security</span>     - Prácticas de seguridad que aplicamos</div>
         <div class="terminal-line"><span class="t-cmd">cases</span>        - Ver el caso real: AgroStats</div>
-        <div class="terminal-line"><span class="t-cmd">quote</span>        - Jump to the interactive sprint & architecture estimator</div>
-        <div class="terminal-line"><span class="t-cmd">clear</span>        - Clear terminal output screen</div>
+        <div class="terminal-line"><span class="t-cmd">quote</span>        - Ir al estimador interactivo de inversión</div>
+        <div class="terminal-line"><span class="t-cmd">clear</span>        - Limpiar consola</div>
       `,
       types: () => `
-        <div class="terminal-line t-info">[SOFTWARE TAXONOMY] 8 Core Families We Engineer:</div>
-        <div class="terminal-line">01. ERP & Core Financiero-Contable (DGI Nicaragua)</div>
-        <div class="terminal-line">02. CRM Comercial, Preventa en Ruta (SFA) & Cobranza</div>
-        <div class="terminal-line">03. Apps Móviles Offline-First (Campo, Agro & Obras)</div>
-        <div class="terminal-line">04. WMS Bodegas Multi-Sucursal & Control de Flotas</div>
-        <div class="terminal-line">05. Plataformas SaaS Multi-Tenant & Portales B2B</div>
-        <div class="terminal-line">06. Sistemas Clínicos (HIS), Laboratorios & Veterinarias</div>
-        <div class="terminal-line">07. POS Punto de Venta & E-Commerce Headless Omnicanal</div>
-        <div class="terminal-line">08. Business Intelligence (BI), IoT & Copilotos IA (RAG)</div>
-        <div class="terminal-line t-silver">Explora más en <a href="soluciones-software.html" style="color:#38BDF8;text-decoration:underline;">soluciones-software.html</a></div>
+        <div class="terminal-line t-info">[SOLUCIONES] 8 Familias de Software Empresarial:</div>
+        <div class="terminal-line">01. ERP y Núcleo Financiero-Contable (DGI Nicaragua)</div>
+        <div class="terminal-line">02. CRM Comercial, Preventa en Ruta (SFA) y Cobranza</div>
+        <div class="terminal-line">03. Apps Móviles Sin Conexión (Campo, Agro y Obras)</div>
+        <div class="terminal-line">04. Bodegas Multisucursal (WMS) y Control de Flotas</div>
+        <div class="terminal-line">05. Plataformas SaaS y Portales Mayoristas B2B</div>
+        <div class="terminal-line">06. Sistemas Clínicos (HIS), Laboratorios y Veterinarias</div>
+        <div class="terminal-line">07. Punto de Venta (POS) y Tienda en Línea Omnicanal</div>
+        <div class="terminal-line">08. Inteligencia de Negocios (BI), IoT y Copilotos IA</div>
+        <div class="terminal-line t-silver">Explora más en <a href="soluciones-software.html" style="color:#7DD3FC;text-decoration:underline;">soluciones-software.html</a></div>
       `,
       industries: () => `
-        <div class="terminal-line t-success">[INDUSTRY VERTICALS] 8 Sectors We Transform:</div>
-        <div class="terminal-line">&bull; Agroindustria, Ingenios, Beneficios & Fincas</div>
-        <div class="terminal-line">&bull; Construcción, Ingeniería Civil & Bienes Raíces</div>
-        <div class="terminal-line">&bull; Distribución Mayorista, Ferreterías & Consumo Masivo</div>
-        <div class="terminal-line">&bull; Talleres Automotrices, Flotas Pesadas & Repuestos</div>
-        <div class="terminal-line">&bull; Salud, Clínicas Médicas, Laboratorios & Veterinarias</div>
-        <div class="terminal-line">&bull; Logística, Transporte de Carga & Aduanas CA-4</div>
-        <div class="terminal-line">&bull; Manufactura, Plantas Industriales & Zonas Francas</div>
-        <div class="terminal-line">&bull; Microfinancieras, Cooperativas & Retail Omnicanal</div>
-        <div class="terminal-line t-silver">Explora más en <a href="industrias.html" style="color:#38BDF8;text-decoration:underline;">industrias.html</a></div>
+        <div class="terminal-line t-success">[INDUSTRIAS] 8 Sectores Económicos:</div>
+        <div class="terminal-line">&bull; Agroindustria, Ingenios, Beneficios y Fincas</div>
+        <div class="terminal-line">&bull; Construcción, Ingeniería Civil y Bienes Raíces</div>
+        <div class="terminal-line">&bull; Distribución Mayorista, Ferreterías y Consumo Masivo</div>
+        <div class="terminal-line">&bull; Talleres Automotrices, Flotas Pesadas y Repuestos</div>
+        <div class="terminal-line">&bull; Salud, Clínicas Médicas, Laboratorios y Veterinarias</div>
+        <div class="terminal-line">&bull; Logística, Transporte de Carga y Aduanas CA-4</div>
+        <div class="terminal-line">&bull; Manufactura, Plantas Industriales y Zonas Francas</div>
+        <div class="terminal-line">&bull; Microfinancieras, Cooperativas y Retail Omnicanal</div>
+        <div class="terminal-line t-silver">Explora más en <a href="industrias.html" style="color:#7DD3FC;text-decoration:underline;">industrias.html</a></div>
       `,
       roi: () => {
         const roiEl = document.getElementById('simulador-roi') || document.getElementById('como-ayuda');
         if (roiEl) {
           roiEl.scrollIntoView({ behavior: 'smooth' });
-          return `<div class="terminal-line t-success">[NAVIGATION] Abriendo Simulador de Impacto Operativo &amp; ROI...</div>`;
+          return `<div class="terminal-line t-success">[NAVEGACIÓN] Abriendo Simulador de Impacto Operativo y ROI...</div>`;
         }
         setTimeout(() => { window.location.href = 'impacto-roi.html#simulador-roi'; }, 350);
-        return `<div class="terminal-line t-success">[NAVIGATION] Redirigiendo a <a href="impacto-roi.html#simulador-roi" style="color:#38BDF8;text-decoration:underline;">impacto-roi.html#simulador-roi</a>...</div>`;
+        return `<div class="terminal-line t-success">[NAVEGACIÓN] Redirigiendo a <a href="impacto-roi.html#simulador-roi" style="color:#7DD3FC;text-decoration:underline;">impacto-roi.html#simulador-roi</a>...</div>`;
       },
       catalog: () => `
-        <div class="terminal-line t-silver">[BLUEPRINTS CATALOG] Production-Ready Architectures:</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">ERP Cloud Core</span>: Nicaragua DGI Compliant ($1,850 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">SaaS Multi-Tenant</span>: High Concurrency ($3,200 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">App Móvil Offline</span>: Flutter / iOS & Android ($2,450 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">API Gateway</span>: Sub-15ms Go/Rust Microservices ($2,100 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">E-Commerce Headless</span>: Next.js + BAC / Banpro ($980 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">IoT Telemetría</span>: Industrial Timescale & MQTT ($2,800 USD)</div>
-        <div class="terminal-line t-info">Tip: Explora la sección interactiva en <a href="#catalogo" style="color:#38BDF8; text-decoration:underline;">#catalogo</a>.</div>
+        <div class="terminal-line t-silver">[BLUEPRINTS] Sistemas Base Listos para Adaptar:</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">ERP Cloud Core</span>: Normativa DGI Nicaragua ($1,850 USD)</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Portal B2B / SaaS</span>: Alta concurrencia ($3,200 USD)</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">App Móvil Sin Conexión</span>: Flutter iOS y Android ($2,450 USD)</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Integración APIs</span>: Microservicios .NET / Go ($2,100 USD)</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Tienda en Línea</span>: Next.js + BAC / WhatsApp ($980 USD)</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Telemetría IoT</span>: Sensores y básculas ($2,800 USD)</div>
+        <div class="terminal-line t-info">Consejo: explora la sección interactiva en <a href="#catalogo" style="color:#7DD3FC; text-decoration:underline;">#catalogo</a>.</div>
       `,
       security: () => `
-        <div class="terminal-line t-success">[SECURITY] Prácticas que aplicamos:</div>
+        <div class="terminal-line t-success">[SEGURIDAD] Prácticas que aplicamos:</div>
         <div class="terminal-line">&bull; Certificaciones (SOC 2 / ISO 27001): aún no; diseñamos para facilitarlas</div>
         <div class="terminal-line">&bull; OWASP Top 10: lista de revisión en cada entrega</div>
         <div class="terminal-line">&bull; Cifrado en tránsito: HTTPS / TLS en las APIs</div>
-        <div class="terminal-line">&bull; Accesos por roles con tokens firmados (JWT)</div>
-        <div class="terminal-line">&bull; IP Ownership: 100% Transfer of Copyright and Source Code to Client</div>
+        <div class="terminal-line">&bull; Accesos por cargo con tokens firmados (JWT)</div>
+        <div class="terminal-line">&bull; Propiedad intelectual: 100% transferencia de código fuente al cliente</div>
       `,
       blueprints: () => `
-        <div class="terminal-line t-info">[BLUEPRINTS] Available System Topologies:</div>
-        <div class="terminal-line">&bull; SYS-ARCH-01: ERP Cloud Core & DGI XML Invoicing</div>
-        <div class="terminal-line">&bull; SYS-ARCH-02: SaaS Multi-Tenant Platform on Kubernetes</div>
-        <div class="terminal-line">&bull; SYS-ARCH-03: Field Logistics Offline-First Mobile App</div>
-        <div class="terminal-line">&bull; SYS-ARCH-04: High-Throughput API Gateway (18.4k req/s)</div>
-        <div class="terminal-line">&bull; SYS-ARCH-05: Headless E-Commerce & Transactional Portal</div>
-        <div class="terminal-line">&bull; SYS-ARCH-06: Industrial Telemetry & SCADA IoT</div>
-        <div class="terminal-line t-cyan">> Type 'catalog' to inspect or scroll to #catalogo</div>
+        <div class="terminal-line t-info">[BLUEPRINTS] Arquitecturas Disponibles:</div>
+        <div class="terminal-line">&bull; SYS-ARCH-01: ERP Cloud Core y Facturación DGI</div>
+        <div class="terminal-line">&bull; SYS-ARCH-02: Portal B2B y Plataforma SaaS</div>
+        <div class="terminal-line">&bull; SYS-ARCH-03: App Móvil Sin Conexión para Campo y Rutas</div>
+        <div class="terminal-line">&bull; SYS-ARCH-04: Conexión Automática Entre Sistemas (APIs)</div>
+        <div class="terminal-line">&bull; SYS-ARCH-05: Tienda en Línea y Portal Transaccional</div>
+        <div class="terminal-line">&bull; SYS-ARCH-06: Telemetría IoT y Control Industrial</div>
+        <div class="terminal-line t-cyan">> Escribe 'catalog' para consultar tarifas o baja a #catalogo</div>
       `,
       stack: () => `
-        <div class="terminal-line t-info">[STACK] Primary Production Technology Matrix:</div>
+        <div class="terminal-line t-info">[STACK] Tecnologías Principales de Producción:</div>
         <div class="terminal-line">&bull; Backend: .NET 9 (C#), Node.js (NestJS), Go, Python FastAPI</div>
-        <div class="terminal-line">&bull; Frontend: Next.js, React 19, TypeScript, Clean CSS</div>
-        <div class="terminal-line">&bull; Mobile: Flutter (Dart), Swift (iOS Native), Kotlin</div>
-        <div class="terminal-line">&bull; Cloud & DevOps: AWS, Azure, GCP, Docker, Kubernetes, Terraform</div>
-        <div class="terminal-line">&bull; Storage & Cache: PostgreSQL, SQL Server, Redis, MongoDB</div>
-        <div class="terminal-line">&bull; AI Integration: Gemini / OpenAI API, LangChain, Vector Embeddings</div>
+        <div class="terminal-line">&bull; Frontend: Next.js, React 19, TypeScript, CSS moderno</div>
+        <div class="terminal-line">&bull; Móvil: Flutter (Dart), Swift (iOS), Kotlin (Android)</div>
+        <div class="terminal-line">&bull; Nube y DevOps: AWS, Azure, GCP, Docker, Linux</div>
+        <div class="terminal-line">&bull; Datos y Caché: PostgreSQL, SQL Server, SQLite, Redis</div>
+        <div class="terminal-line">&bull; Integración IA: APIs generativas, asistentes privados (RAG)</div>
       `,
       status: () => `
-        <div class="terminal-line t-success">[STUDIO STATUS] Disponibilidad del equipo:</div>
+        <div class="terminal-line t-success">[ESTADO] Disponibilidad del equipo:</div>
         <div class="terminal-line">&bull; Recibiendo proyectos nuevos: sí</div>
         <div class="terminal-line">&bull; Respuesta a consultas: menos de 24 horas hábiles</div>
         <div class="terminal-line">&bull; Metodología: sprints de 2 semanas con demo funcional</div>
@@ -177,40 +177,40 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="terminal-line">&bull; Propiedad del código: 100% del cliente</div>
       `,
       services: () => `
-        <div class="terminal-line t-silver">[CAPABILITIES] Software Solutions:</div>
-        <div class="terminal-line">1. Bespoke Enterprise Core & SaaS Platforms</div>
-        <div class="terminal-line">2. High-Performance iOS / Android & Web Applications</div>
-        <div class="terminal-line">3. Distributed Microservices & Low-Latency APIs</div>
-        <div class="terminal-line">4. Zero-Downtime Legacy Modernization</div>
-        <div class="terminal-line">5. Rigorous Security Auditing & QA Automation</div>
-        <div class="terminal-line">6. Dedicated Agile Squads (Staff Augmentation)</div>
+        <div class="terminal-line t-silver">[CAPACIDADES] Soluciones de Software:</div>
+        <div class="terminal-line">1. Sistemas ERP empresariales y plataformas SaaS a medida</div>
+        <div class="terminal-line">2. Apps móviles iOS/Android sin conexión y portales web</div>
+        <div class="terminal-line">3. Integración entre sistemas y APIs de baja latencia</div>
+        <div class="terminal-line">4. Modernización de sistemas heredados sin detener operación</div>
+        <div class="terminal-line">5. Auditoría de seguridad, calidad y pruebas automatizadas</div>
+        <div class="terminal-line">6. Equipos dedicados de ingeniería por sprints</div>
       `,
       cases: () => `
         <div class="terminal-line t-info">[CASO REAL] AgroStats:</div>
         <div class="terminal-line">&bull; App móvil Flutter que captura datos de campo sin internet</div>
         <div class="terminal-line">&bull; API .NET 9 que sincroniza con SQL Server y PostgreSQL</div>
         <div class="terminal-line">&bull; Panel web ASP.NET Core MVC con reportes, usuarios y roles</div>
-        <div class="terminal-line t-info">Detalles en <a href="#casos" style="color:#38BDF8; text-decoration:underline;">#casos</a>.</div>
+        <div class="terminal-line t-info">Detalles en <a href="#casos" style="color:#7DD3FC; text-decoration:underline;">#casos</a>.</div>
       `,
       quote: () => {
         const estimatorSection = document.getElementById('estimador');
         if (estimatorSection) {
           estimatorSection.scrollIntoView({ behavior: 'smooth' });
         }
-        return `<div class="terminal-line t-success">[REDIRECT] Desplazando hacia la Calculadora de Arquitectura & Sprints...</div>`;
+        return `<div class="terminal-line t-success">[NAVEGACIÓN] Desplazando hacia la Calculadora de Inversión...</div>`;
       },
       contact: () => `
-        <div class="terminal-line t-silver">[COMMUNICATION PROTOCOL] Direct Connection:</div>
+        <div class="terminal-line t-silver">[CONTACTO DIRECTO] Mesa de Ingeniería:</div>
         <div class="terminal-line">&bull; WhatsApp: +505 8557 4484</div>
-        <div class="terminal-line">&bull; Ubicación: Nicaragua / Centroamérica</div>
+        <div class="terminal-line">&bull; Cobertura: Nicaragua y Centroamérica</div>
       `,
       hub: () => `
         <div class="terminal-line t-info">[ECOSISTEMA DIGITAL] Red de Negocios y Plataformas:</div>
-        <div class="terminal-line">&bull; <a href="../index.html" style="color:#38BDF8; text-decoration:underline;">Portal Hub Maestro</a> (Directorio y Búsqueda Global)</div>
-        <div class="terminal-line">&bull; <a href="../GUARDABARRANCO%20STUDIO/index.html" style="color:#38BDF8; text-decoration:underline;">Guardabarranco Studio</a> (Marketing 360°, Dron 4K & Branding)</div>
-        <div class="terminal-line">&bull; <a href="../CONSTRUCTORA%20RS/index.html" style="color:#38BDF8; text-decoration:underline;">Construcciones R&amp;S</a> (Obras Civiles, Estructuras & Techos)</div>
-        <div class="terminal-line">&bull; <a href="../TALLER%20DON%20CHUNGO/index.html" style="color:#38BDF8; text-decoration:underline;">Taller Don Chungo</a> (Mecánica de Motos Especializada)</div>
-        <div class="terminal-line">&bull; <a href="../VETERINARIA%20LA%20VIRGEN/index.html" style="color:#38BDF8; text-decoration:underline;">Veterinaria La Virgen</a> (Salud Animal & Ganadería)</div>
+        <div class="terminal-line">&bull; <a href="../index.html" style="color:#7DD3FC; text-decoration:underline;">Portal Hub Maestro</a> (Directorio y Búsqueda Global)</div>
+        <div class="terminal-line">&bull; <a href="../GUARDABARRANCO%20STUDIO/index.html" style="color:#7DD3FC; text-decoration:underline;">Guardabarranco Studio</a> (Marketing 360°, Dron 4K y Branding)</div>
+        <div class="terminal-line">&bull; <a href="../CONSTRUCTORA%20RS/index.html" style="color:#7DD3FC; text-decoration:underline;">Construcciones R&amp;S</a> (Obras Civiles, Estructuras y Techos)</div>
+        <div class="terminal-line">&bull; <a href="../TALLER%20DON%20CHUNGO/index.html" style="color:#7DD3FC; text-decoration:underline;">Taller Don Chungo</a> (Mecánica de Motos Especializada)</div>
+        <div class="terminal-line">&bull; <a href="../VETERINARIA%20LA%20VIRGEN/index.html" style="color:#7DD3FC; text-decoration:underline;">Veterinaria La Virgen</a> (Salud Animal y Ganadería)</div>
       `
     };
 
@@ -318,18 +318,18 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const pillsPresets = {
-    erp: ['Kardex Multi-Bodega', 'Retenciones IR/IVA DGI', 'Contabilidad NIO/USD', 'Cuentas por Cobrar/Pagar'],
-    mobile: ['Base Local SQLite', 'Delta Sync sin Señal', 'Captura en Finca/Obra', 'GPS & Fotos Offline'],
+    erp: ['Kardex Multibodega', 'Retenciones IR/IVA DGI', 'Contabilidad NIO/USD', 'Cuentas por Cobrar y Pagar'],
+    mobile: ['Base Local SQLite', 'Sincronización Sin Señal', 'Captura en Finca/Obra', 'GPS y Fotos Offline'],
     rutas: ['App Preventa GPS', 'Impresión Bluetooth ESC/POS', 'Límite de Crédito CxC', 'Liquidación de Rutas'],
-    pos: ['POS Rápido Mostrador', 'Arqueo de Caja Ciego', 'Catálogo E-Commerce', 'Pasarela BAC / WhatsApp'],
+    pos: ['POS Rápido Mostrador', 'Arqueo de Caja Ciego', 'Catálogo en Línea', 'Pasarela BAC / WhatsApp'],
     clinica: ['Expediente Digital HIS/Vet', 'Recordatorios WhatsApp', 'Control Caducidad FEFO', 'Órdenes de Trabajo'],
-    suite: ['ERP + Apps Móviles', 'Dashboards Gerenciales BI', 'Copiloto IA Privado', 'Telemetría & APIs']
+    suite: ['ERP + Apps Móviles', 'Tableros Gerenciales BI', 'Copiloto IA Privado', 'Telemetría y APIs']
   };
 
   function calculateArchitecture() {
     let baseWeeks = 4;
     let basePrice = 1850;
-    let platformName = 'ERP Cloud Core & Facturación DGI';
+    let platformName = 'ERP Cloud Core y Facturación DGI';
     let platformKey = 'erp';
 
     techTypeRadios.forEach(radio => {

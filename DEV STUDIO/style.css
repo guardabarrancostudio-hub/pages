@@ -5478,3 +5478,376 @@ body.dev-calc-bar-open .tech-fab-wsp {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   ENTERPRISE MINIMALIST ELEGANCE — PRECISIÓN OBSIDIANA (LINEAR / VERCEL)
+   Sin halos neón, bordes hairline 1px, paleta 2-tonos Platino + Azul Acero
+   ========================================================================== */
+:root {
+  --bg-deep: #07090F;
+  --bg-card: #0C101A;
+  --bg-card-hover: #111726;
+  --bg-elevated: #151C2D;
+  --silver-border: rgba(148, 163, 184, 0.13);
+  --silver-border-glow: rgba(148, 163, 184, 0.28);
+  --laser-cyan: #7DD3FC;
+  --cobalt-primary: #60A5FA;
+  --grad-silver-chrome: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 48%, #7DD3FC 100%);
+  --glow-subtle: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --glow-strong: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+/* Fondo sereno: eliminar manchas difusas y atenuar la rejilla con máscara radial */
+.ambient-light-orb {
+  display: none !important;
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 10%, #000 10%, transparent 85%);
+  mask-image: radial-gradient(ellipse 75% 55% at 50% 10%, #000 10%, transparent 85%);
+}
+
+/* Topbar y Navbar Cristalino Sobrio */
+.telemetry-bar {
+  background: #05070C;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.navbar {
+  background: rgba(7, 9, 15, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: none;
+}
+
+.navbar.scrolled {
+  background: rgba(7, 9, 15, 0.94);
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.nav-logo-img {
+  height: 42px;
+  width: auto;
+}
+
+.nav-menu .nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #94A3B8;
+  letter-spacing: -0.005em;
+}
+
+.nav-menu .nav-link:hover,
+.nav-menu .nav-link.active {
+  color: #FFFFFF;
+}
+
+/* Botones Satinados Enterprise (Cero Halo Neón) */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn-silver {
+  background: #F8FAFC;
+  color: #07090F;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-silver:hover {
+  background: #FFFFFF;
+  color: #07090F;
+  border-color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(125, 211, 252, 0.14);
+}
+
+.btn-outline-silver,
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: #E2E8F0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: none;
+}
+
+.btn-outline-silver:hover,
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  border-color: rgba(226, 232, 240, 0.36);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+/* Badges Minimalistas de Alta Precisión */
+.badge-system {
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #CBD5E1;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 6px 13px;
+  box-shadow: none;
+}
+
+/* Hero con Jerarquía Serena y Gradiente Armónico */
+.hero {
+  background: radial-gradient(ellipse 68% 48% at 50% -6%, rgba(96, 165, 250, 0.09) 0%, transparent 72%);
+  padding: 58px 0 74px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.2rem, 3.25vw, 3.05rem);
+  line-height: 1.09;
+  letter-spacing: -0.028em;
+  margin-bottom: 20px;
+}
+
+.hero-lead {
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: #94A3B8;
+  max-width: 56ch;
+}
+
+.hero-metrics {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding-top: 22px;
+  margin-top: 30px;
+}
+
+.hero-metrics .metric-val {
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.hero-metrics .metric-label {
+  color: #8A99AE;
+  font-size: 0.8rem;
+}
+
+/* Tarjeta Showcase del Hero */
+.hero-showcase-card {
+  background: #0B101A;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.hero-showcase-tabs {
+  background: #070A11;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.hero-showcase-tab.active {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #FFFFFF;
+}
+
+.hero-showcase-badge {
+  background: rgba(7, 9, 15, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #E2E8F0;
+}
+
+.hero-showcase-badge i {
+  color: #7DD3FC;
+}
+
+/* Ritmo Editorial entre Secciones */
+.section {
+  padding: 88px 0;
+}
+
+.section-alt {
+  background: rgba(12, 16, 26, 0.55);
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.9rem, 2.9vw, 2.55rem);
+  letter-spacing: -0.028em;
+  line-height: 1.14;
+  color: #FFFFFF;
+}
+
+.section-header p {
+  color: #94A3B8;
+  font-size: 1rem;
+  line-height: 1.66;
+  max-width: 64ch;
+}
+
+/* Superficies Hairline Unificadas (Bento, Soluciones, Industrias, Blueprints, Calculadora, Gobernanza) */
+.bento-live-card,
+.sw-type-card,
+.industry-spotlight-card,
+.dev-catalog-card,
+.case-featured,
+.blueprint-card,
+.calc-box-master,
+.dev-governance-strip,
+.rfp-info-box,
+.rfp-form-box,
+.faq-entry,
+.section-bridge-bar,
+.sprint-zero-banner,
+.impact-pillar-card {
+  background: #0C101A;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.24s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.24s ease;
+}
+
+.bento-live-card:hover,
+.sw-type-card:hover,
+.dev-catalog-card:hover,
+.blueprint-card:hover,
+.impact-pillar-card:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* Escenarios Internos del Bento Más Sobrios y Legibles */
+.live-ui-stage {
+  background: #070A11;
+  border: 1px solid rgba(148, 163, 184, 0.11);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.live-tx-row {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.service-num {
+  color: #7DD3FC;
+  letter-spacing: 0.09em;
+  font-size: 0.7rem;
+}
+
+/* Pills y Pestañas Refinadas */
+.sw-module-pill,
+.arch-tag,
+.dev-stack-strip-pills span {
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #CBD5E1;
+  font-size: 0.75rem;
+}
+
+.industry-tab-btn,
+.dev-catalog-tab-btn {
+  background: rgba(12, 16, 26, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #94A3B8;
+  border-radius: 999px;
+}
+
+.industry-tab-btn:hover,
+.dev-catalog-tab-btn:hover {
+  color: #FFFFFF;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.industry-tab-btn.active,
+.dev-catalog-tab-btn.active {
+  background: #F8FAFC;
+  color: #07090F;
+  border-color: #F8FAFC;
+  box-shadow: none;
+}
+
+/* Tarjetas Blueprint y Calculadora Ejecutiva */
+.dev-blueprint-thumb .thumb-tag {
+  background: rgba(7, 9, 15, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #E2E8F0;
+}
+
+.dev-blueprint-badge {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #CBD5E1;
+}
+
+.calc-option-tile {
+  background: #080C14;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+}
+
+.calc-label-radio input:checked + .calc-option-tile {
+  background: #111827;
+  border-color: #7DD3FC;
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.45);
+}
+
+.calc-output-spec {
+  background: #070A11;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+}
+
+.dev-stack-compact-strip {
+  background: #0B101A;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.dev-stack-strip-label {
+  color: #7DD3FC;
+}
+
+.industry-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 980px;
+  margin: 0 auto 28px;
+}
+
+.industry-tab-btn {
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .industry-tabs-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.footer {
+  background: #05070C;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+  .hero {
+    padding: 32px 0 46px;
+  }
+  .nav-logo-img {
+    height: 36px;
+  }
+}
