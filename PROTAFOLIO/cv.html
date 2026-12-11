@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currículum Vitae | Luis Enrique Albares Soriano — Desarrollo de Software y Análisis de Datos</title>
+  <title>Currículum Vitae | Luis Enrique Albares Soriano — Ingeniero de Software Full Stack</title>
+  <meta name="description" content="Hoja de vida en formato ejecutivo y modo ATS (1 columna, ES/EN) de Luis Enrique Albares Soriano, Ingeniero de Software Full Stack (.NET, Flutter, Kotlin, SQL, Docker).">
+  <link rel="canonical" href="https://guardabarrancostudio-hub.github.io/pages/PROTAFOLIO/cv.html">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +14,7 @@
   <style>
     :root {
       --ink: #0A0D10;
-      --ink-2: #374151;
+      --ink-2: #334155;
       --muted: #64748B;
       --petrol: #0F4C5C;
       --petrol-bright: #38BDF8;
@@ -21,6 +23,11 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--petrol);
+      outline-offset: 2px;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -31,12 +38,12 @@
     }
 
     .toolbar {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto 18px;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 12px 18px;
+      border-radius: 12px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -57,7 +64,7 @@
       gap: 7px;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -74,6 +81,12 @@
       background: var(--surface);
     }
 
+    .t-btn.active-mode {
+      background: var(--surface);
+      border-color: var(--petrol);
+      color: var(--petrol);
+    }
+
     .t-btn.primary {
       background: var(--petrol);
       border-color: var(--petrol);
@@ -86,68 +99,93 @@
       color: #FFFFFF;
     }
 
-    /* Hoja Editorial Blanco · Negro · Azul Petróleo */
+    .t-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--petrol);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .t-select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hoja Editorial Ejecutiva Blanco · Negro · Azul Petróleo */
     .cv-sheet {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 275px 1fr;
+      grid-template-columns: 276px 1fr;
     }
 
     .cv-sidebar {
       background: linear-gradient(180deg, #0A0D10 0%, #0D232B 100%);
       color: #FFFFFF;
-      padding: 32px 24px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 14px;
       border-right: 3px solid var(--petrol);
     }
 
     .cv-photo-wrap {
-      width: 120px;
-      height: 120px;
+      width: 98px;
+      height: 98px;
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid #228BA6;
-      margin-bottom: 4px;
+      background: #0A0D10;
     }
 
     .cv-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 22%;
+      transform: scale(1.16);
+      transform-origin: 50% 30%;
       display: block;
     }
 
     .side-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: #7DD3FC;
       border-bottom: 1px solid rgba(125, 211, 252, 0.25);
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      padding-bottom: 5px;
+      margin-bottom: 9px;
     }
 
     .contact-stack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.78rem;
+      gap: 7px;
+      font-size: 0.77rem;
     }
 
     .contact-stack span.lbl {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.63rem;
+      font-size: 0.61rem;
       color: #94A3B8;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -160,56 +198,103 @@
       word-break: break-word;
     }
 
+    .contact-stack a:hover {
+      color: #7DD3FC;
+      text-decoration: underline;
+    }
+
     .side-group {
-      margin-bottom: 9px;
-      font-size: 0.78rem;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
       color: #E2E8F0;
-      line-height: 1.46;
+      line-height: 1.44;
+    }
+
+    .side-group:last-child {
+      margin-bottom: 0;
     }
 
     .side-group strong {
       color: #7DD3FC;
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .side-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.78rem;
+      gap: 5px;
+      font-size: 0.76rem;
       color: #E2E8F0;
     }
 
     .side-list li {
       padding-left: 12px;
       position: relative;
+      line-height: 1.38;
     }
 
     .side-list li::before {
       content: '▸';
       position: absolute;
       left: 0;
-      color: #38BDF8;
+      color: var(--petrol-bright);
+    }
+
+    .cv-qr-block {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(125, 211, 252, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .cv-qr-box {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .cv-qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cv-qr-text {
+      font-size: 0.7rem;
+      color: #CBD5E1;
+      line-height: 1.35;
+    }
+
+    .cv-qr-text strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      margin-bottom: 2px;
     }
 
     /* Columna Principal Blanca */
     .cv-main {
-      padding: 34px 36px;
+      padding: 32px 34px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .cv-name-block {
       border-bottom: 2.5px solid var(--petrol);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
     }
 
     .cv-name-block h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.98rem;
+      font-size: 1.92rem;
       line-height: 1.06;
       letter-spacing: -0.025em;
       text-transform: uppercase;
@@ -218,31 +303,44 @@
     }
 
     .cv-name-block p {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--petrol);
+    }
+
+    .ats-contact-bar {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .ats-contact-bar a {
+      color: var(--petrol);
+      text-decoration: none;
     }
 
     .main-section-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       color: var(--petrol);
       border-bottom: 1px solid var(--border);
       padding-bottom: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .main-prose {
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       color: var(--ink-2);
-      line-height: 1.6;
+      line-height: 1.58;
     }
 
     .exp-item {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .exp-item:last-child {
@@ -259,7 +357,7 @@
 
     .exp-head h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -272,21 +370,25 @@
     }
 
     .exp-org {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: block;
+    }
+
+    .exp-org-tight {
+      margin-bottom: 0;
     }
 
     .exp-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.84rem;
+      gap: 5px;
+      font-size: 0.83rem;
       color: var(--ink-2);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .exp-bullets li {
@@ -303,10 +405,10 @@
     }
 
     .proj-item {
-      margin-bottom: 9px;
-      font-size: 0.84rem;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
       color: var(--ink-2);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .proj-item:last-child {
@@ -317,12 +419,94 @@
       color: var(--ink);
     }
 
+    .cv-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .main-ach-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    .main-ach-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .main-ach-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--petrol);
+      font-weight: 700;
+    }
+
+    .ats-only-sections {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ========================================================================
+       MODO ATS (1 COLUMNA · SIN FOTO · FONDO BLANCO · ÓPTIMO PARA PARSERS HR)
+       ======================================================================== */
+    body.ats-mode .cv-sheet {
+      grid-template-columns: 1fr;
+    }
+
+    body.ats-mode .cv-sidebar {
+      display: none;
+    }
+
+    body.ats-mode .ats-contact-bar {
+      display: block;
+    }
+
+    body.ats-mode .ats-only-sections {
+      display: flex;
+    }
+
+    body.ats-mode .cv-main {
+      padding: 34px 42px;
+      gap: 15px;
+    }
+
+    .cv-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #0A0D10;
+      color: #FFFFFF;
+      border: 1px solid #48B5CE;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .cv-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media (max-width: 780px) {
-      .cv-sheet {
+      .cv-sheet,
+      .cv-bottom-grid {
         grid-template-columns: 1fr;
       }
       .cv-main {
-        padding: 26px 22px;
+        padding: 24px 20px;
       }
     }
 
@@ -339,7 +523,8 @@
         print-color-adjust: exact !important;
       }
 
-      .toolbar {
+      .toolbar,
+      .cv-toast {
         display: none !important;
       }
 
@@ -347,85 +532,66 @@
         max-width: 100% !important;
         border: none !important;
         border-radius: 0 !important;
-        grid-template-columns: 228px 1fr !important;
+        grid-template-columns: 224px 1fr !important;
+      }
+
+      body.ats-mode .cv-sheet {
+        grid-template-columns: 1fr !important;
+      }
+
+      body.ats-mode .cv-main {
+        padding: 14px 18px !important;
+        gap: 10px !important;
       }
 
       .cv-sidebar {
         background: linear-gradient(180deg, #0A0D10 0%, #0D232B 100%) !important;
         color: #FFFFFF !important;
-        padding: 18px 16px !important;
-        gap: 13px !important;
-      }
-
-      .cv-photo-wrap {
-        width: 96px !important;
-        height: 96px !important;
-      }
-
-      .side-title {
-        margin-bottom: 7px !important;
-        padding-bottom: 4px !important;
-      }
-
-      .contact-stack {
-        gap: 6px !important;
-      }
-
-      .side-group {
-        margin-bottom: 7px !important;
-        line-height: 1.38 !important;
-      }
-
-      .side-list {
-        gap: 5px !important;
-      }
-
-      .cv-main {
-        padding: 18px 22px !important;
+        padding: 16px 15px !important;
         gap: 12px !important;
       }
 
+      .cv-photo-wrap {
+        width: 88px !important;
+        height: 88px !important;
+      }
+
+      .cv-qr-box {
+        width: 58px !important;
+        height: 58px !important;
+      }
+
+      .cv-main {
+        padding: 16px 20px !important;
+        gap: 11px !important;
+      }
+
       .cv-name-block {
-        padding-bottom: 10px !important;
+        padding-bottom: 8px !important;
       }
 
       .cv-name-block h1 {
-        font-size: 16pt !important;
-        margin-bottom: 3px !important;
+        font-size: 15.5pt !important;
+        margin-bottom: 2px !important;
       }
 
       .cv-name-block p {
-        font-size: 9pt !important;
-      }
-
-      .main-section-title {
-        margin-bottom: 7px !important;
-        padding-bottom: 3px !important;
-      }
-
-      .exp-item {
-        margin-bottom: 10px !important;
-      }
-
-      .exp-bullets {
-        gap: 4px !important;
-      }
-
-      .proj-item {
-        margin-bottom: 7px !important;
+        font-size: 8.8pt !important;
       }
 
       .main-prose,
       .exp-bullets,
-      .proj-item {
-        font-size: 8pt !important;
-        line-height: 1.4 !important;
+      .proj-item,
+      .main-ach-list {
+        font-size: 7.9pt !important;
+        line-height: 1.38 !important;
       }
 
       .contact-stack,
       .side-group,
-      .side-list {
-        font-size: 7.2pt !important;
+      .side-list,
+      .cv-qr-text {
+        font-size: 7pt !important;
       }
     }
   </style>
@@ -434,128 +600,312 @@
 
   <div class="toolbar">
     <div class="t-group">
-      <a href="index.html" class="t-btn"><i class="bi bi-arrow-left"></i> Volver al Portafolio &amp; Blog</a>
+      <a href="index.html" class="t-btn" id="cvBackLink">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span data-i18n="cv_back">Volver al Portafolio</span>
+      </a>
+      <label class="t-select-wrap" for="cvLangSelect">
+        <i class="bi bi-translate" aria-hidden="true"></i>
+        <select id="cvLangSelect" class="t-select" aria-label="Idioma del CV">
+          <option value="es">ES · Español</option>
+          <option value="en">EN · English</option>
+          <option value="fr">FR · Français</option>
+          <option value="de">DE · Deutsch</option>
+          <option value="ru">RU · Русский</option>
+          <option value="zh">ZH · 中文</option>
+        </select>
+      </label>
     </div>
+
     <div class="t-group">
-      <a href="tel:+50577821952" class="t-btn"><i class="bi bi-telephone-fill" style="color:#0F4C5C;"></i> +505 7782-1952</a>
-      <button type="button" onclick="window.print()" class="t-btn primary"><i class="bi bi-printer-fill"></i> Imprimir / Guardar PDF</button>
+      <button type="button" id="btnToggleAts" class="t-btn">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+        <span id="btnToggleAtsLbl" data-i18n="cv_mode_ats">Modo ATS (1 Columna)</span>
+      </button>
+      <button type="button" id="btnCopyCvEmail" class="t-btn">
+        <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+        <span data-i18n="cv_copy_mail">Copiar Correo</span>
+      </button>
+      <button type="button" onclick="window.print()" class="t-btn primary">
+        <i class="bi bi-printer-fill" aria-hidden="true"></i>
+        <span data-i18n="cv_print">Imprimir / Guardar PDF</span>
+      </button>
     </div>
   </div>
 
   <article class="cv-sheet">
-    <!-- Columna Lateral Negro + Azul Petróleo -->
+    <!-- Columna Lateral Ejecutiva Negro + Azul Petróleo (se oculta en Modo ATS) -->
     <aside class="cv-sidebar">
       <div>
         <div class="cv-photo-wrap">
-          <img src="assets/luis-albares.jpg" alt="Luis Enrique Albares Soriano" loading="eager">
+          <img src="assets/luis-albares.jpg" alt="Luis Enrique Albares Soriano" width="112" height="112" loading="eager">
         </div>
       </div>
 
       <div>
-        <h2 class="side-title">Contacto</h2>
+        <h2 class="side-title" data-i18n="cv_sec_contact">Contacto</h2>
         <div class="contact-stack">
-          <div><span class="lbl">Ubicación</span><span class="val">El Viejo, Chinandega, Nicaragua</span></div>
-          <div><span class="lbl">Teléfono</span><a href="tel:+50577821952">+505 7782-1952</a></div>
-          <div><span class="lbl">Correo</span><a href="mailto:luisenrriquealvaressori@gmail.com">luisenrriquealvaressori@gmail.com</a></div>
-          <div><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener">linkedin.com/in/luis-enrrique-albares-soriano-55396628b</a></div>
+          <div><span class="lbl" data-i18n="lbl_location">Ubicación</span><span class="val" data-i18n="lbl_location_val">El Viejo, Chinandega, Nicaragua (UTC-6)</span></div>
+          <div><span class="lbl" data-i18n="lbl_phone">Teléfono / WhatsApp</span><a href="tel:+50577821952">+505 7782-1952</a></div>
+          <div><span class="lbl" data-i18n="lbl_email">Correo Electrónico</span><a href="mailto:luisenrriquealvaressori@gmail.com">luisenrriquealvaressori@gmail.com</a></div>
+          <div><span class="lbl" data-i18n="cv_lbl_web">Portafolio Web</span><a href="https://guardabarrancostudio-hub.github.io/pages/PROTAFOLIO/" target="_blank" rel="noopener">guardabarrancostudio-hub.github.io/pages/PROTAFOLIO/</a></div>
+          <div><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener">/in/luis-enrrique-albares-soriano</a></div>
           <div><span class="lbl">GitHub</span><a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener">github.com/luisenrriquealvaressori-cmyk</a></div>
         </div>
       </div>
 
       <div>
-        <h2 class="side-title">Stack Técnico</h2>
-        <div class="side-group"><strong>Lenguajes</strong>C#, Java, JavaScript, Kotlin, PHP, Dart, SQL.</div>
-        <div class="side-group"><strong>Frameworks</strong>.NET, ASP.NET Core, Flutter, Android SDK, Bootstrap 5, APIs RESTful.</div>
-        <div class="side-group"><strong>Datos &amp; SIG</strong>SQL Server, PostgreSQL, SQLite, pgAdmin, DBeaver, Navicat, QGIS, Excel Avanzado.</div>
-        <div class="side-group"><strong>IDEs, Cloud &amp; IA</strong>Visual Studio, VS Code, Android Studio, Docker, Render, Neon, Linux, Git, IA.</div>
-        <div class="side-group"><strong>Producto &amp; Diseño</strong>Scrum, Project Ownership, Diseño UX, Canva.</div>
+        <h2 class="side-title" data-i18n="cv_sec_stack">Stack Técnico</h2>
+        <div class="side-group"><strong data-i18n="cv_stack_lang">Lenguajes</strong>C#, Kotlin, Dart, SQL, Java, JavaScript, PHP.</div>
+        <div class="side-group"><strong data-i18n="cv_stack_fw">Frameworks &amp; APIs</strong>.NET, ASP.NET Core, Flutter, Android SDK, Bootstrap 5, REST APIs.</div>
+        <div class="side-group"><strong data-i18n="cv_stack_data">Datos &amp; SIG</strong>SQL Server, PostgreSQL, SQLite, pgAdmin, DBeaver, Navicat, QGIS, Excel.</div>
+        <div class="side-group"><strong data-i18n="cv_stack_devops">IDEs, Cloud &amp; DevOps</strong>Docker, Linux, Render, Neon, Git/GitHub, Visual Studio, VS Code, Android Studio.</div>
+        <div class="side-group"><strong data-i18n="cv_stack_prod">Producto &amp; Metodología</strong><span data-i18n="cv_stack_prod_val">Scrum, Product Ownership, Diseño UX.</span></div>
       </div>
 
       <div>
-        <h2 class="side-title">Certificaciones (6)</h2>
+        <h2 class="side-title" data-i18n="cv_sec_certs">Certificaciones (6)</h2>
         <ul class="side-list">
-          <li>Scrum Product Owner — INATEC (40h)</li>
-          <li>Experiencia de Usuario (UX) — INATEC (40h)</li>
-          <li>Git y GitHub — INATEC (60h)</li>
-          <li>Cybersecurity, Redes &amp; IoT — Cisco NetAcad (3)</li>
-          <li>Excel Avanzado &amp; Inglés Nivel B2 (A1–B2)</li>
+          <li data-i18n="cert_inatec_scrum">Scrum Product Owner (40h) — INATEC</li>
+          <li data-i18n="cert_inatec_git">Control de Versiones Git y GitHub (60h) — INATEC</li>
+          <li data-i18n="cert_inatec_ux">Experiencia de Usuario — UX (40h) — INATEC</li>
+          <li>Introduction to Cybersecurity — Cisco NetAcad</li>
+          <li data-i18n="cert_cisco_net">Exploración de Redes — Cisco Packet Tracer</li>
+          <li data-i18n="cert_cisco_iot">Exploración de IoT — Cisco Packet Tracer</li>
         </ul>
       </div>
 
       <div>
-        <h2 class="side-title">Logros</h2>
+        <h2 class="side-title" data-i18n="cv_sec_langs">Idiomas y Competencias</h2>
         <ul class="side-list">
-          <li>Participante — Hackathon 2026</li>
-          <li>Participante — Rally Nacional 2026</li>
+          <li data-i18n="lang_native">Español Nativo</li>
+          <li data-i18n="cert_5">Inglés Nivel B2 (A1–B2 completados)</li>
+          <li data-i18n="cert_4">Excel Avanzado</li>
         </ul>
+      </div>
+
+      <div class="cv-qr-block">
+        <div class="cv-qr-box">
+          <img src="assets/qr-portafolio.svg" alt="QR Portafolio" width="60" height="60">
+        </div>
+        <div class="cv-qr-text">
+          <strong data-i18n="cv_sec_qr">Portafolio Interactivo</strong>
+          <span data-i18n="cv_qr_caption">Escanea para ver arquitectura y los 6 certificados verificables.</span>
+        </div>
       </div>
     </aside>
 
-    <!-- Columna Principal Blanca -->
+    <!-- Columna Principal Blanca (y contenido lineal completo en Modo ATS) -->
     <main class="cv-main">
       <header class="cv-name-block">
         <h1>Luis Enrique Albares Soriano</h1>
-        <p>Desarrollo de Software y Análisis de Datos</p>
+        <p data-i18n="hero_subtitle">Ingeniero de Software Full Stack · .NET, Flutter/Kotlin &amp; SQL</p>
+        <div class="ats-contact-bar">
+          <span data-i18n="lbl_location_val">El Viejo, Chinandega, Nicaragua (UTC-6)</span> &bull;
+          <a href="tel:+50577821952">+505 7782-1952</a> &bull;
+          <a href="mailto:luisenrriquealvaressori@gmail.com">luisenrriquealvaressori@gmail.com</a><br>
+          <a href="https://guardabarrancostudio-hub.github.io/pages/PROTAFOLIO/">Portfolio</a> &bull;
+          <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b">LinkedIn</a> &bull;
+          <a href="https://github.com/luisenrriquealvaressori-cmyk">GitHub</a>
+        </div>
       </header>
 
       <section>
-        <h2 class="main-section-title">Perfil Profesional y Visión</h2>
-        <p class="main-prose">
-          Ingeniero en Sistemas con un año de experiencia diseñando y desarrollando ecosistemas digitales escalables para plataformas móviles (Kotlin, Flutter) y web (C#, .NET, APIs RESTful). Convencido de que los datos constituyen el activo estratégico más valioso de toda organización, concibo arquitecturas orientadas a capturar, estructurar y analizar información clave que respalde decisiones oportunas y precisas. Con una visión orientada al futuro de la ingeniería de software, integro flujos asistidos por Inteligencia Artificial, prácticas DevOps y bases de datos relacionales para entregar soluciones resilientes, eficientes y preparadas para evolucionar.
+        <h2 class="main-section-title" data-i18n="cv_sec_profile">Perfil Profesional</h2>
+        <p class="main-prose" data-i18n="cv_profile_text">
+          Ingeniero en Sistemas (UNAN-León) con 1 año de experiencia desarrollando aplicaciones móviles (Flutter, Kotlin), APIs RESTful (C#, .NET) y arquitecturas relacionales en SQL Server, PostgreSQL y SQLite. Orientado a la integridad de datos, entregas reproducibles con Docker/Linux y colaboración ágil bajo Scrum. Inglés B2 · Remoto (UTC-6) o presencial.
         </p>
       </section>
 
+      <!-- Stack lineal exclusivo del Modo ATS -->
+      <div class="ats-only-sections">
+        <section>
+          <h2 class="main-section-title" data-i18n="cv_sec_stack">Stack Técnico</h2>
+          <p class="proj-item"><strong data-i18n="cv_stack_lang">Lenguajes</strong>: C#, Kotlin, Dart, SQL, Java, JavaScript, PHP.</p>
+          <p class="proj-item"><strong data-i18n="cv_stack_fw">Frameworks &amp; APIs</strong>: .NET, ASP.NET Core, Flutter, Android SDK, Bootstrap 5, REST APIs.</p>
+          <p class="proj-item"><strong data-i18n="cv_stack_data">Datos &amp; SIG</strong>: SQL Server, PostgreSQL, SQLite, pgAdmin, DBeaver, Navicat, QGIS, Excel.</p>
+          <p class="proj-item"><strong data-i18n="cv_stack_devops">IDEs, Cloud &amp; DevOps</strong>: Docker, Linux, Render, Neon, Git/GitHub, Visual Studio, VS Code, Android Studio.</p>
+          <p class="proj-item"><strong data-i18n="cv_stack_prod">Producto &amp; Metodología</strong>: <span data-i18n="cv_stack_prod_val">Scrum, Product Ownership, Diseño UX.</span></p>
+        </section>
+      </div>
+
       <section>
-        <h2 class="main-section-title">Experiencia Profesional</h2>
+        <h2 class="main-section-title" data-i18n="cv_sec_exp">Experiencia Profesional</h2>
 
         <div class="exp-item">
           <div class="exp-head">
-            <h3>Desarrollador de Software Full Stack</h3>
-            <span class="exp-date">Actualidad (1 año)</span>
+            <h3 data-i18n="exp1_role">Desarrollador de Software Full Stack</h3>
+            <span class="exp-date" data-i18n="exp1_period">Actualidad · 1 año</span>
           </div>
-          <span class="exp-org">Consultor y Desarrollador Freelance · Arquitectura de Soluciones · Chinandega, Nicaragua</span>
+          <span class="exp-org" data-i18n="exp1_org">Consultor y Desarrollador Freelance · Arquitectura de Soluciones · Chinandega, Nicaragua</span>
           <ul class="exp-bullets">
-            <li><strong>Móvil y Web:</strong> Diseño y evolución de aplicaciones móviles (Kotlin, Flutter) y APIs RESTful (.NET / C#), optimizando tiempos de entrega mediante flujos de ingeniería asistidos por Inteligencia Artificial.</li>
-            <li><strong>Ingeniería de Datos:</strong> Arquitectura, administración y análisis en SQL Server, PostgreSQL y SQLite, transformando registros operativos en información estructurada, íntegra y accionable.</li>
-            <li><strong>DevOps y Nube:</strong> Despliegue continuo con contenedores Docker, PostgreSQL serverless (Neon), Render y administración de servidores Linux.</li>
+            <li data-i18n="exp1_b1">Móvil y Web: Desarrollo de apps en Kotlin/Flutter y APIs RESTful en C#/.NET, optimizando entregas con flujos de ingeniería asistidos por IA.</li>
+            <li data-i18n="exp1_b2">Ingeniería de Datos: Arquitectura, administración y análisis en SQL Server, PostgreSQL y SQLite para decisiones oportunas y trazables.</li>
+            <li data-i18n="exp1_b3">DevOps y Nube: Despliegue continuo con contenedores Docker, PostgreSQL serverless en Neon, Render y administración de servidores Linux.</li>
           </ul>
         </div>
 
         <div class="exp-item">
           <div class="exp-head">
-            <h3>Ejecutivo de Ventas</h3>
-            <span class="exp-date">Periodo vacacional (2 meses)</span>
+            <h3 data-i18n="exp2_role">Ejecutivo de Ventas</h3>
+            <span class="exp-date" data-i18n="exp2_period">Periodo vacacional · 2 meses</span>
           </div>
-          <span class="exp-org">Claro Nicaragua</span>
+          <span class="exp-org" data-i18n="exp2_org">Claro Nicaragua</span>
           <ul class="exp-bullets">
-            <li>Gestión integral de operaciones comerciales, atención consultiva al cliente y resolución ágil de incidencias de cuenta, consolidando habilidades de comunicación efectiva y orientación a resultados.</li>
+            <li data-i18n="exp2_b1">Gestión integral de operaciones comerciales, atención consultiva al cliente y resolución ágil de incidencias de cuenta, fortaleciendo habilidades de comunicación efectiva y orientación a resultados.</li>
           </ul>
         </div>
       </section>
 
       <section>
-        <h2 class="main-section-title">Proyectos Destacados</h2>
+        <h2 class="main-section-title" data-i18n="cv_sec_proj">Proyectos Destacados</h2>
         <p class="proj-item">
-          <strong>Dashboard Interno con Analítica Predictiva (IA):</strong> Plataforma centralizada para supervisar el estado operativo de los sistemas en tiempo real. Incorpora una capa analítica predictiva que transforma registros históricos en alertas tempranas orientadas al mantenimiento proactivo.
+          <strong data-i18n="proj1_title">Dashboard Operativo &amp; Alertas Tempranas (SQL + .NET)</strong>:
+          <span data-i18n="proj1_desc">Plataforma centralizada de monitoreo en tiempo real sobre históricos de SQL Server y PostgreSQL con detección estadística de desviaciones para mantenimiento proactivo.</span>
         </p>
         <p class="proj-item">
-          <strong>Gestor de Inventario Multiplataforma:</strong> Solución móvil en Flutter integrada con una interfaz web mediante APIs RESTful, que sincroniza existencias multialmacén en tiempo real y asegura trazabilidad e integridad de los datos operativos.
+          <strong data-i18n="proj2_title">Gestor de Inventario Multialmacén (Flutter + .NET)</strong>:
+          <span data-i18n="proj2_desc">App móvil Flutter sincronizada con consola web vía ASP.NET Core REST APIs sobre un kardex transaccional que asegura trazabilidad por bodega.</span>
         </p>
         <p class="proj-item">
-          <strong>Arquitectura Móvil Offline-First de Captura de Datos:</strong> Ecosistema diseñado para operar en entornos de baja conectividad con Kotlin y Flutter sobre persistencia local (SQLite), sincronizado automáticamente con servicios en la nube (.NET, SQL Server y PostgreSQL) para garantizar cero pérdida de información en campo.
+          <strong data-i18n="proj3_title">Captura Móvil Offline-First (Kotlin / Flutter + SQLite)</strong>:
+          <span data-i18n="proj3_desc">Ecosistema de campo para zonas sin señal: persistencia local SQLite en Android/Flutter con cola de sincronización idempotente hacia servicios .NET en la nube.</span>
         </p>
       </section>
 
-      <section>
-        <h2 class="main-section-title">Educación</h2>
-        <div class="exp-head">
-          <h3>Ingeniería en Sistemas de Información</h3>
-          <span class="exp-date">UNAN-León</span>
-        </div>
-        <span class="exp-org" style="margin-bottom:0;">Universidad Nacional Autónoma de Nicaragua (UNAN-León)</span>
-      </section>
+      <div class="cv-bottom-grid">
+        <section>
+          <h2 class="main-section-title" data-i18n="cv_sec_edu">Educación</h2>
+          <div class="exp-head">
+            <h3 data-i18n="edu_role">Ingeniería en Sistemas de Información</h3>
+            <span class="exp-date">UNAN-León</span>
+          </div>
+          <span class="exp-org exp-org-tight" data-i18n="edu_org">Universidad Nacional Autónoma de Nicaragua (UNAN-León)</span>
+        </section>
+
+        <section>
+          <h2 class="main-section-title" data-i18n="cv_sec_ach">Logros 2026</h2>
+          <ul class="main-ach-list">
+            <li data-i18n="ach_1_title">Participante — Hackathon 2026</li>
+            <li data-i18n="ach_2_title">Participante — Rally Nacional 2026</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Certificaciones e Idiomas lineales exclusivos del Modo ATS -->
+      <div class="ats-only-sections">
+        <section>
+          <h2 class="main-section-title" data-i18n="cv_sec_certs">Certificaciones (6)</h2>
+          <ul class="exp-bullets">
+            <li><span data-i18n="cert_inatec_scrum">Scrum Product Owner (40h)</span> — INATEC (<span data-i18n="cert_date_jun26">Jun 2026</span>)</li>
+            <li><span data-i18n="cert_inatec_git">Control de Versiones y Colaboración Git y GitHub (60h)</span> — INATEC (<span data-i18n="cert_date_jun26">Jun 2026</span>)</li>
+            <li><span data-i18n="cert_inatec_ux">Experiencia de Usuario — UX (40h)</span> — INATEC (<span data-i18n="cert_date_jun26">Jun 2026</span>)</li>
+            <li>Introduction to Cybersecurity — Cisco Networking Academy (<span data-i18n="cert_date_14sep26">14 Sep 2026</span>)</li>
+            <li><span data-i18n="cert_cisco_net">Exploración de Redes con Cisco Packet Tracer</span> — Cisco Networking Academy (<span data-i18n="cert_date_13sep26">13 Sep 2026</span>)</li>
+            <li><span data-i18n="cert_cisco_iot">Exploración de IoT con Cisco Packet Tracer</span> — Cisco Networking Academy (<span data-i18n="cert_date_13sep26">13 Sep 2026</span>)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="main-section-title" data-i18n="cv_sec_langs">Idiomas y Competencias</h2>
+          <p class="main-prose">
+            <span data-i18n="lang_native">Español Nativo</span> &bull;
+            <span data-i18n="cert_5">Inglés Nivel B2 (A1–B2 completados)</span> &bull;
+            <span data-i18n="cert_4">Excel Avanzado</span>
+          </p>
+        </section>
+      </div>
     </main>
   </article>
 
+  <div class="cv-toast" id="cvToast" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script>
+    (function () {
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+      const I18N = window.PORTFOLIO_I18N || {};
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').toLowerCase();
+      let lang = I18N[urlLang] ? urlLang : (safeGet('luisBlogLang') || 'es');
+      if (!I18N[lang]) lang = 'es';
+
+      const langSelect = document.getElementById('cvLangSelect');
+      const backLink = document.getElementById('cvBackLink');
+      const btnToggleAts = document.getElementById('btnToggleAts');
+      const btnToggleAtsLbl = document.getElementById('btnToggleAtsLbl');
+      const btnCopyEmail = document.getElementById('btnCopyCvEmail');
+      const toastEl = document.getElementById('cvToast');
+      let toastTimer = null;
+
+      function t(k) {
+        const d = I18N[lang] || I18N.es || {};
+        return d[k] !== undefined ? d[k] : ((I18N.es && I18N.es[k]) || k);
+      }
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function syncAtsLabel() {
+        const isAts = document.body.classList.contains('ats-mode');
+        if (btnToggleAts) btnToggleAts.classList.toggle('active-mode', isAts);
+        if (btnToggleAtsLbl) btnToggleAtsLbl.textContent = isAts ? t('cv_mode_visual') : t('cv_mode_ats');
+      }
+
+      function applyCvLang(nextLang, persist) {
+        if (!I18N[nextLang]) nextLang = 'es';
+        lang = nextLang;
+        if (persist) safeSet('luisBlogLang', lang);
+        const dict = I18N[lang];
+        if (dict._meta) {
+          document.documentElement.lang = dict._meta.htmlLang || lang;
+          document.title = `${t('util_cv')} | Luis Enrique Albares Soriano`;
+        }
+        if (langSelect) langSelect.value = lang;
+        if (backLink) backLink.href = `index.html?lang=${lang}`;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (k && dict[k] !== undefined) el.textContent = dict[k];
+        });
+        syncAtsLabel();
+      }
+
+      if (params.get('mode') === 'ats') {
+        document.body.classList.add('ats-mode');
+      }
+
+      if (langSelect) {
+        langSelect.addEventListener('change', () => applyCvLang(langSelect.value, true));
+      }
+
+      if (btnToggleAts) {
+        btnToggleAts.addEventListener('click', () => {
+          document.body.classList.toggle('ats-mode');
+          syncAtsLabel();
+        });
+      }
+
+      if (btnCopyEmail) {
+        btnCopyEmail.addEventListener('click', async () => {
+          const email = 'luisenrriquealvaressori@gmail.com';
+          try {
+            await navigator.clipboard.writeText(email);
+            showToast(`${t('toast_copied')}: ${email}`);
+          } catch (e) {
+            showToast(email);
+          }
+        });
+      }
+
+      applyCvLang(lang, false);
+    })();
+  </script>
 </body>
 </html>
