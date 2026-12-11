@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const estHref = document.getElementById('estimador') ? '#estimador' : 'index.html#estimador';
       const mobileCtaLi = document.createElement('li');
       mobileCtaLi.className = 'nav-mobile-cta-item';
-      mobileCtaLi.innerHTML = `<a href="${estHref}" class="btn btn-silver"><i class="bi bi-calculator me-2"></i> Cotizar Proyecto</a>`;
+      mobileCtaLi.innerHTML = `<a href="${estHref}" class="btn btn-silver"><i class="bi bi-calendar2-check me-2"></i> Agendar Entrevista</a>`;
       navMenu.appendChild(mobileCtaLi);
     }
 
@@ -90,12 +90,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="terminal-line"><span class="t-cmd">types</span>        - Explora las 8 familias de software empresarial</div>
         <div class="terminal-line"><span class="t-cmd">industries</span>   - Revisa nuestras 8 verticales económicas</div>
         <div class="terminal-line"><span class="t-cmd">roi</span>          - Abrir simulador de ahorro operativo y ROI</div>
-        <div class="terminal-line"><span class="t-cmd">catalog</span>      - Consultar sistemas base y precios de referencia</div>
+        <div class="terminal-line"><span class="t-cmd">catalog</span>      - Consultar ideas de software y arquitecturas base</div>
         <div class="terminal-line"><span class="t-cmd">stack</span>        - Ver tecnologías de producción</div>
         <div class="terminal-line"><span class="t-cmd">status</span>       - Disponibilidad del equipo y tiempos de respuesta</div>
         <div class="terminal-line"><span class="t-cmd">security</span>     - Prácticas de seguridad que aplicamos</div>
         <div class="terminal-line"><span class="t-cmd">cases</span>        - Ver el caso real: AgroStats</div>
-        <div class="terminal-line"><span class="t-cmd">quote</span>        - Ir al estimador interactivo de inversión</div>
+        <div class="terminal-line"><span class="t-cmd">quote</span>        - Ir al preparador de entrevista y cotización a medida</div>
         <div class="terminal-line"><span class="t-cmd">clear</span>        - Limpiar consola</div>
       `,
       types: () => `
@@ -132,14 +132,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<div class="terminal-line t-success">[NAVEGACIÓN] Redirigiendo a <a href="impacto-roi.html#simulador-roi" style="color:#7DD3FC;text-decoration:underline;">impacto-roi.html#simulador-roi</a>...</div>`;
       },
       catalog: () => `
-        <div class="terminal-line t-silver">[BLUEPRINTS] Sistemas Base Listos para Adaptar:</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">ERP Cloud Core</span>: Normativa DGI Nicaragua ($1,850 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">Portal B2B / SaaS</span>: Alta concurrencia ($3,200 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">App Móvil Sin Conexión</span>: Flutter iOS y Android ($2,450 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">Integración APIs</span>: Microservicios .NET / Go ($2,100 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">Tienda en Línea</span>: Next.js + BAC / WhatsApp ($980 USD)</div>
-        <div class="terminal-line">&bull; <span class="t-cmd">Telemetría IoT</span>: Sensores y básculas ($2,800 USD)</div>
-        <div class="terminal-line t-info">Consejo: explora la sección interactiva en <a href="#catalogo" style="color:#7DD3FC; text-decoration:underline;">#catalogo</a>.</div>
+        <div class="terminal-line t-silver">[IDEAS DE SOFTWARE] Arquitecturas Base (Cotización Según Entrevista):</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">ERP Cloud Core</span>: Normativa DGI Nicaragua y kardex multibodega</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Portal B2B / SaaS</span>: Cuentas privadas y cobros recurrentes</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">App Móvil Sin Conexión</span>: Flutter iOS y Android para campo/rutas</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Integración APIs</span>: Conexión automática entre tus sistemas</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Tienda en Línea</span>: Next.js conectada a bodega y WhatsApp</div>
+        <div class="terminal-line">&bull; <span class="t-cmd">Telemetría IoT</span>: Sensores, cuartos fríos y básculas</div>
+        <div class="terminal-line t-info">Consejo: explora las ideas en <a href="#catalogo" style="color:#7DD3FC; text-decoration:underline;">#catalogo</a> o agenda entrevista en <a href="#estimador" style="color:#7DD3FC; text-decoration:underline;">#estimador</a>.</div>
       `,
       security: () => `
         <div class="terminal-line t-success">[SEGURIDAD] Prácticas que aplicamos:</div>
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="terminal-line">&bull; SYS-ARCH-04: Conexión Automática Entre Sistemas (APIs)</div>
         <div class="terminal-line">&bull; SYS-ARCH-05: Tienda en Línea y Portal Transaccional</div>
         <div class="terminal-line">&bull; SYS-ARCH-06: Telemetría IoT y Control Industrial</div>
-        <div class="terminal-line t-cyan">> Escribe 'catalog' para consultar tarifas o baja a #catalogo</div>
+        <div class="terminal-line t-cyan">> Escribe 'catalog' para ver las ideas o baja a #catalogo</div>
       `,
       stack: () => `
         <div class="terminal-line t-info">[STACK] Tecnologías Principales de Producción:</div>
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (estimatorSection) {
           estimatorSection.scrollIntoView({ behavior: 'smooth' });
         }
-        return `<div class="terminal-line t-success">[NAVEGACIÓN] Desplazando hacia la Calculadora de Inversión...</div>`;
+        return `<div class="terminal-line t-success">[NAVEGACIÓN] Desplazando hacia la Agenda de Entrevista y Cotización a Medida...</div>`;
       },
       contact: () => `
         <div class="terminal-line t-silver">[CONTACTO DIRECTO] Mesa de Ingeniería:</div>
@@ -327,48 +327,31 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function calculateArchitecture() {
-    let baseWeeks = 4;
-    let basePrice = 1850;
     let platformName = 'ERP Cloud Core y Facturación DGI';
     let platformKey = 'erp';
 
     techTypeRadios.forEach(radio => {
       if (radio.checked) {
-        baseWeeks = parseInt(radio.dataset.weeks, 10);
-        basePrice = parseFloat(radio.dataset.price);
         platformName = radio.dataset.name;
         platformKey = radio.value;
       }
     });
 
-    let scaleMultiplier = 1.0;
     let scaleName = '1 Sede / PyME (1-10 usuarios)';
     techScaleRadios.forEach(radio => {
       if (radio.checked) {
-        scaleMultiplier = parseFloat(radio.dataset.multiplier);
         scaleName = radio.dataset.name;
       }
     });
 
-    let extraWeeks = 0;
-    let extraPrice = 0;
     let modulesList = [];
     techModuleCheckboxes.forEach(cb => {
       if (cb.checked) {
-        extraWeeks += parseInt(cb.dataset.weeks, 10);
-        extraPrice += parseFloat(cb.dataset.price);
         modulesList.push(cb.dataset.name);
       }
     });
 
-    const totalWeeksMin = Math.round((baseWeeks * scaleMultiplier) + extraWeeks);
-    const totalWeeksMax = Math.round(totalWeeksMin * 1.25);
-    const totalSprints = Math.ceil(totalWeeksMax / 2);
-
-    const priceMin = Math.round(((basePrice * scaleMultiplier) + extraPrice) / 50) * 50;
-    const priceMax = Math.round((priceMin * 1.2) / 50) * 50;
-
-    // Update UI elements
+    // Actualizar panel de resumen para entrevista (sin precios públicos)
     if (specPlatformName) specPlatformName.textContent = platformName;
     if (specScaleName) specScaleName.textContent = scaleName;
     if (specStack) specStack.textContent = stackPresets[platformKey] || '.NET 9 + TypeScript';
@@ -389,48 +372,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (specDurationText) {
-      specDurationText.textContent = `${totalWeeksMin} - ${totalWeeksMax} Semanas (~${totalSprints} Sprints)`;
+      specDurationText.textContent = 'Cotización a Medida Según Alcance';
     }
 
-    const nioMin = Math.round(priceMin * 36.62);
-    const nioMax = Math.round(priceMax * 36.62);
-    const milestone40Usd = Math.round(priceMin * 0.4);
-    const milestone40Nio = Math.round(milestone40Usd * 36.62);
-    const activeCurr = localStorage.getItem('devStudioCurrency') || 'USD';
-
     if (specInvestmentText) {
-      if (activeCurr === 'NIO') {
-        specInvestmentText.textContent = `C$ ${nioMin.toLocaleString()} - C$ ${nioMax.toLocaleString()} NIO (~$${priceMin.toLocaleString()} - $${priceMax.toLocaleString()} USD)`;
-      } else {
-        specInvestmentText.textContent = `$${priceMin.toLocaleString()} - $${priceMax.toLocaleString()} USD (~C$ ${nioMin.toLocaleString()} - C$ ${nioMax.toLocaleString()} NIO)`;
-      }
+      specInvestmentText.textContent = 'Evaluado contigo en entrevista gratuita de 30 min';
     }
 
     if (specMilestonesText) {
-      if (activeCurr === 'NIO') {
-        specMilestonesText.textContent = `Pago por hitos 40 / 30 / 30: Inicias Fase 1 con C$ ${milestone40Nio.toLocaleString()} NIO (~$${milestone40Usd.toLocaleString()} USD), 30% en demo de avance y 30% al entregar código.`;
-      } else {
-        specMilestonesText.textContent = `Pago por hitos 40 / 30 / 30: Inicias Fase 1 con $${milestone40Usd.toLocaleString()} USD (~C$ ${milestone40Nio.toLocaleString()} NIO), 30% en demo de avance y 30% al entregar código.`;
-      }
+      specMilestonesText.textContent = '1) Escuchamos tus procesos bajo NDA • 2) Definimos módulos y plazos • 3) Recibes tu propuesta formal por etapas en menos de 24h.';
     }
 
     const mobileCalcValEl = document.getElementById('devMobileCalcValue');
     if (mobileCalcValEl) {
-      mobileCalcValEl.textContent = activeCurr === 'NIO'
-        ? `Desde C$ ${nioMin.toLocaleString()} NIO`
-        : `Desde $${priceMin.toLocaleString()} USD`;
+      mobileCalcValEl.textContent = platformName;
     }
 
-    // Dynamic WhatsApp & Email Actions
-    const specPayload = `*SOLICITUD DE PROPUESTA TÉCNICA - DEV STUDIO*\n\n` +
-      `💻 *Solución:* ${platformName}\n` +
-      `📈 *Escala:* ${scaleName}\n` +
-      `⚙️ *Stack Base:* ${stackPresets[platformKey] || '.NET 9 + PostgreSQL'}\n` +
-      (modulesList.length > 0 ? `🧩 *Módulos Adicionales:* ${modulesList.join(', ')}\n` : '') +
-      `⏱ *Tiempo Estimado:* ${totalWeeksMin}-${totalWeeksMax} semanas (${totalSprints} sprints)\n` +
-      `💼 *Inversión Orientativa:* $${priceMin.toLocaleString()} - $${priceMax.toLocaleString()} USD (~C$ ${nioMin.toLocaleString()} - C$ ${nioMax.toLocaleString()} NIO)\n` +
-      `💳 *Esquema 40/30/30:* Arranque Fase 1 desde $${milestone40Usd.toLocaleString()} USD\n\n` +
-      `Deseo agendar una sesión de diagnóstico con un Arquitecto de Software.`;
+    // Mensajes dinámicos para agendar entrevista y cotización según trabajo requerido
+    const specPayload = `*SOLICITUD DE ENTREVISTA Y COTIZACIÓN A MEDIDA - DEV STUDIO*\n\n` +
+      `💡 *Idea de Proyecto:* ${platformName}\n` +
+      `📈 *Tamaño de Operación:* ${scaleName}\n` +
+      `⚙️ *Stack Sugerido:* ${stackPresets[platformKey] || '.NET 9 + PostgreSQL'}\n` +
+      (modulesList.length > 0 ? `🧩 *Módulos a Evaluar:* ${modulesList.join(', ')}\n` : '') +
+      `📋 *Modalidad:* Cotización personalizada según el trabajo requerido\n\n` +
+      `Quisiera agendar una entrevista gratuita de diagnóstico (bajo NDA) para revisar el alcance y recibir mi propuesta formal.`;
 
     if (btnExportSpecWsp) {
       btnExportSpecWsp.onclick = () => {
@@ -439,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (btnExportSpecEmail) {
-      const emailSubject = `Propuesta Técnica Dev Studio — ${platformName} (${scaleName})`;
+      const emailSubject = `Solicitud de Entrevista Dev Studio — ${platformName} (${scaleName})`;
       const emailBody = specPayload.replace(/\*/g, '');
       btnExportSpecEmail.href = `mailto:contacto@guardabarrancostudio.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
     }
@@ -826,11 +791,9 @@ class OfflineDeltaSyncEngine {
     'erp-core': {
       badge: 'Core Empresarial Nicaragua',
       badgeClass: 'badge-cyan',
-      title: 'ERP Cloud Core & Facturación DGI',
+      title: 'ERP Cloud Core y Facturación DGI',
       image: 'assets/blueprints/erp-core.jpg',
-      priceUsd: '$1,850 USD base',
-      priceNio: 'C$ 67,747 NIO aprox.',
-      deploymentTime: '3 a 4 semanas',
+      deploymentTime: 'Plazo definido en entrevista',
       sla: '99.95% de disponibilidad',
       stack: ['.NET 9 C# Web API', 'PostgreSQL 16', 'React 18 / TypeScript', 'Docker', 'Redis Cache'],
       resumen: 'Solución empresarial modular para distribuidoras, comercios, talleres y constructoras de Nicaragua. Incluye cumplimiento fiscal de la DGI (retenciones de IR del 2% y 10%, IVA 15%, pie de imprenta fiscal y reportes contables oficiales).',
@@ -848,16 +811,14 @@ class OfflineDeltaSyncEngine {
         'Entorno de Staging (pruebas) y Producción configurados con respaldos automatizados diarios.'
       ],
       garantia: '6 meses de garantía técnica ante fallos de software, esquema por hitos 40/30/30 y soporte prioritario en horario laboral.',
-      wspText: 'Hola Dev Studio, deseo coordinar una demostración del Blueprint ERP Cloud Core Nicaragua ($1,850 USD).'
+      wspText: 'Hola Dev Studio, deseo agendar una entrevista para evaluar un proyecto ERP Cloud Core con Facturación DGI a la medida.'
     },
     'saas-platform': {
       badge: 'Escalabilidad Global',
       badgeClass: 'badge-green',
-      title: 'Plataforma SaaS B2B Multi-Tenant',
+      title: 'Portal Mayorista B2B y Plataforma SaaS',
       image: 'assets/blueprints/saas-platform.jpg',
-      priceUsd: '$3,200 USD base',
-      priceNio: 'C$ 117,184 NIO aprox.',
-      deploymentTime: '6 a 8 semanas',
+      deploymentTime: 'Plazo definido en entrevista',
       sla: '99.95% de disponibilidad',
       stack: ['.NET 9 C# / NestJS', 'Next.js 15 App Router', 'PostgreSQL (Multi-Tenant)', 'Stripe / PixelPay', 'Cloud Containers'],
       resumen: 'Blueprint cloud-native diseñado para fundadores y empresas que buscan lanzar un producto digital por suscripción mensual o anual. Resuelve desde el día uno el aislamiento de datos entre clientes y la facturación recurrente.',
@@ -875,16 +836,14 @@ class OfflineDeltaSyncEngine {
         'Pipelines de CI/CD automatizados en GitHub Actions para despliegue con cero tiempo de inactividad.'
       ],
       garantia: '6 meses de soporte ante fallos y capacitación técnica de transferencia para el equipo de desarrollo interno.',
-      wspText: 'Hola Dev Studio, deseo evaluar el Blueprint Plataforma SaaS Multi-Tenant Cloud-Native ($3,200 USD).'
+      wspText: 'Hola Dev Studio, deseo agendar una entrevista para evaluar una Plataforma SaaS o Portal Mayorista B2B a la medida.'
     },
     'app-mobile': {
       badge: 'iOS + Android Nativo',
       badgeClass: 'badge-cyan',
-      title: 'App Móvil Offline-First de Campo',
+      title: 'App Móvil Sin Conexión para Campo y Rutas',
       image: 'assets/blueprints/app-mobile.jpg',
-      priceUsd: '$2,450 USD base',
-      priceNio: 'C$ 89,719 NIO aprox.',
-      deploymentTime: '4 a 6 semanas',
+      deploymentTime: 'Plazo definido en entrevista',
       sla: 'Funcionalidad offline 100%',
       stack: ['Flutter 3.x / Dart', 'SQLite / Drift ORM', '.NET 9 / Express API', 'Firebase Cloud Messaging', 'OpenStreetMap / Google Maps'],
       resumen: 'Aplicación para teléfonos y tabletas orientada a agentes de venta ruteros, cuadrillas de construcción o inspectores en zonas rurales con conectividad intermitente en Nicaragua y Centroamérica.',
@@ -902,17 +861,15 @@ class OfflineDeltaSyncEngine {
         'Pruebas exhaustivas en dispositivos de gama media y baja comúnmente utilizados en Nicaragua.'
       ],
       garantia: 'Acompañamiento en el proceso de publicación en las tiendas oficiales y 6 meses de soporte técnico.',
-      wspText: 'Hola Dev Studio, deseo cotizar el Blueprint de App Móvil Offline-First de Campo ($2,450 USD).'
+      wspText: 'Hola Dev Studio, deseo agendar una entrevista para evaluar una App Móvil Sin Conexión para campo o rutas.'
     },
     'api-gateway': {
       badge: 'Ultra Concurrencia',
       badgeClass: 'badge-green',
-      title: 'Enterprise API Gateway & Microservicios',
+      title: 'Conexión Automática Entre Sistemas (APIs y Microservicios)',
       image: 'assets/blueprints/api-gateway.jpg',
-      priceUsd: '$2,100 USD base',
-      priceNio: 'C$ 76,902 NIO aprox.',
-      deploymentTime: '3 a 5 semanas',
-      sla: '99.99% & latencia < 15ms',
+      deploymentTime: 'Plazo definido en entrevista',
+      sla: '99.99% y latencia < 15ms',
       stack: ['Golang 1.22 / Rust', 'Redis Cluster', 'Docker / Kubernetes', 'Prometheus & Grafana', 'OpenAPI 3.1'],
       resumen: 'Infraestructura de alta concurrencia diseñada para bancos, cooperativas, pasarelas de pago y consorcios que necesitan conectar sistemas legados con nuevos canales digitales procesando miles de peticiones por segundo sin saturar sus bases de datos.',
       arquitectura: [
@@ -929,16 +886,14 @@ class OfflineDeltaSyncEngine {
         'Guía de instalación con manifiestos de Kubernetes (K8s) o Docker Compose listos para producción.'
       ],
       garantia: 'Auditoría de estrés con carga simulada de +10,000 req/sec previo a la entrega y garantía de 6 meses.',
-      wspText: 'Hola Dev Studio, deseo evaluar el Blueprint Enterprise API Gateway & Microservicios ($2,100 USD).'
+      wspText: 'Hola Dev Studio, deseo agendar una entrevista para conectar nuestros sistemas actuales mediante APIs y microservicios.'
     },
     'web-transaccional': {
       badge: 'PageSpeed 99/100',
       badgeClass: 'badge-cyan',
-      title: 'E-Commerce Headless & Portal Web Transaccional',
+      title: 'Tienda en Línea Conectada a Bodega y Portal Web',
       image: 'assets/blueprints/web-transaccional.jpg',
-      priceUsd: '$980 USD base',
-      priceNio: 'C$ 35,888 NIO aprox.',
-      deploymentTime: '2 a 3 semanas',
+      deploymentTime: 'Plazo definido en entrevista',
       sla: '99.9% de disponibilidad',
       stack: ['Next.js 14 / TypeScript', 'Tailwind & Vanilla CSS', 'BAC Credomatic / PixelPay API', 'Cloudflare Edge CDN', 'PostgreSQL'],
       resumen: 'Plataforma web para empresas que no se conforman con plantillas lentas de WordPress. Carga en 0.6 segundos en redes celulares Claro o Tigo en Nicaragua, integra pasarelas bancarias locales y maximiza la tasa de conversión.',
@@ -956,16 +911,14 @@ class OfflineDeltaSyncEngine {
         'Alojamiento cloud configurado por 1 año con certificado de seguridad SSL HTTPS grado bancario.'
       ],
       garantia: '6 meses de soporte técnico y mantenimiento de código incluido.',
-      wspText: 'Hola Dev Studio, deseo contratar el Blueprint E-Commerce Headless & Portal Web ($980 USD).'
+      wspText: 'Hola Dev Studio, deseo agendar una entrevista para evaluar una Tienda en Línea conectada a inventario y WhatsApp.'
     },
     'iot-industrial': {
-      badge: 'Industria & Agro',
+      badge: 'Industria y Agro',
       badgeClass: 'badge-green',
-      title: 'Telemetría IoT & Control Industrial',
+      title: 'Telemetría IoT y Control Industrial',
       image: 'assets/blueprints/iot-industrial.jpg',
-      priceUsd: '$2,800 USD base',
-      priceNio: 'C$ 102,536 NIO aprox.',
-      deploymentTime: '4 a 6 semanas',
+      deploymentTime: 'Plazo definido en entrevista',
       sla: '99.9% de ingesta continua',
       stack: ['MQTT Broker (EMQX)', 'TimescaleDB / InfluxDB', 'Golang / Python', 'React & WebSockets', 'Grafana Enterprise'],
       resumen: 'Sistema de supervisión industrial en tiempo real para plantas procesadoras, ingenios, fincas ganaderas y empresas de transporte en el occidente de Nicaragua. Captura y alerta sobre variables operativas críticas.',
@@ -983,7 +936,7 @@ class OfflineDeltaSyncEngine {
         'Capacitación presencial o virtual para los ingenieros y jefes de planta.'
       ],
       garantia: 'Garantía de integridad de datos y soporte técnico por 6 meses.',
-      wspText: 'Hola Dev Studio, deseo agendar una consultoría para el Blueprint Telemetría IoT & Control Industrial ($2,800 USD).'
+      wspText: 'Hola Dev Studio, deseo agendar una entrevista para evaluar un sistema de Telemetría IoT y Control Industrial a la medida.'
     }
   };
 
@@ -1049,14 +1002,14 @@ class OfflineDeltaSyncEngine {
               </span>
             </div>
 
-            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--silver-border); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div style="background: rgba(125, 211, 252, 0.05); border: 1px solid rgba(125, 211, 252, 0.18); border-radius: 10px; padding: 15px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
               <div>
-                <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--silver-mid); font-family: 'JetBrains Mono', monospace; display: block;">Inversión Base Estimada</span>
-                <span style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF; font-family: 'JetBrains Mono', monospace;">${data.priceUsd}</span>
+                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--silver-mid); font-family: 'JetBrains Mono', monospace; display: block;">Modalidad de Presupuesto</span>
+                <span style="font-size: 1.15rem; font-weight: 700; color: #FFFFFF;">Cotización a Medida Según Entrevista</span>
               </div>
               <div class="text-end">
-                <span style="font-size: 0.9rem; color: var(--laser-cyan); font-weight: 600;">${data.priceNio}</span>
-                <span style="display: block; font-size: 0.75rem; color: var(--silver-dark);">Propiedad 100% transferida</span>
+                <span style="font-size: 0.85rem; color: var(--laser-cyan); font-weight: 600;">Diagnóstico gratuito (30 min · NDA)</span>
+                <span style="display: block; font-size: 0.74rem; color: var(--silver-dark);">Propiedad 100% transferida · Sin rentas</span>
               </div>
             </div>
 
@@ -1108,10 +1061,10 @@ class OfflineDeltaSyncEngine {
 
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
               <a href="https://wa.me/50585574484?text=${encodeURIComponent(data.wspText)}" target="_blank" rel="noopener" class="btn btn-silver" style="flex: 1; justify-content: center;">
-                <i class="bi bi-whatsapp me-2"></i> Cotizar este Blueprint por WhatsApp
+                <i class="bi bi-whatsapp me-2"></i> Agendar Entrevista por WhatsApp
               </a>
               <button type="button" class="btn btn-outline-silver" id="btnModalSimularCalc" data-sim-calc="${({ 'erp-core': 'erp', 'saas-platform': 'suite', 'app-mobile': 'mobile', 'api-gateway': 'suite', 'web-transaccional': 'pos', 'iot-industrial': 'suite' })[fichaKey] || 'erp'}">
-                <i class="bi bi-calculator me-2"></i> Simular en Calculadora
+                <i class="bi bi-calendar2-check me-2"></i> Preparar Entrevista
               </button>
               <button type="button" class="btn btn-secondary" id="btnCerrarDevModalInterno">
                 <i class="bi bi-x-lg me-1"></i> Cerrar
@@ -1131,7 +1084,7 @@ class OfflineDeltaSyncEngine {
                 const calcSec = document.getElementById('estimador');
                 if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth' });
                 if (typeof showDevToast === 'function') {
-                  showDevToast(`Blueprint "${data.title}" cargado en la Calculadora`);
+                  showDevToast(`Idea "${data.title}" cargada para tu entrevista`);
                 }
               } else {
                 window.location.href = `index.html?blueprint=${encodeURIComponent(targetCalc)}#estimador`;
@@ -1681,13 +1634,10 @@ class OfflineDeltaSyncEngine {
       wizRecPills.innerHTML = item.pills.map(p => `<span class="sw-module-pill">${p}</span>`).join('');
     }
     if (wizRecPrice) {
-      const prefCurr = localStorage.getItem('devStudioCurrency') || 'USD';
-      wizRecPrice.textContent = prefCurr === 'NIO'
-        ? `C$ ${nio.toLocaleString()} NIO (~$${usd.toLocaleString()} USD)`
-        : `$${usd.toLocaleString()} USD (~C$ ${nio.toLocaleString()} NIO)`;
+      wizRecPrice.textContent = 'Cotización a medida según entrevista';
     }
     if (btnWizWsp) {
-      const msg = `Hola Dev Studio, usé el Asesor Inteligente y me interesa: ${item.title} (${sc.label}) - Inversión base aprox. $${usd.toLocaleString()} USD`;
+      const msg = `Hola Dev Studio, deseo agendar una entrevista para evaluar: ${item.title} (${sc.label}) y recibir una cotización según el trabajo requerido.`;
       btnWizWsp.href = `https://wa.me/50585574484?text=${encodeURIComponent(msg)}`;
     }
     if (wizardResultCard) {
@@ -1727,22 +1677,16 @@ class OfflineDeltaSyncEngine {
 
       const calcSec = document.getElementById('estimador');
       if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth' });
-      showDevToast(`Arquitectura "${item.title}" cargada en la Calculadora`);
+      showDevToast(`Idea "${item.title}" cargada para tu entrevista`);
     });
   }
 
-  // 17.4 Inyección de Herramientas UX en la Barra Superior (Buscador Ctrl+K + Moneda USD/NIO)
+  // 17.4 Inyección de Herramienta UX en la Barra Superior (Buscador Ctrl+K — sin selector de precios)
   const subnavInner = document.querySelector('.telemetry-utils-slot') || document.querySelector('.site-subnav-inner');
   if (subnavInner) {
     const uxGroup = document.createElement('div');
     uxGroup.className = 'ux-toolbar-group no-print';
-    const savedCurr = localStorage.getItem('devStudioCurrency') || 'USD';
-
     uxGroup.innerHTML = `
-      <div class="currency-toggle-btn" id="globalCurrencyToggle" title="Cambiar moneda principal (USD / Córdobas NIO)">
-        <span class="currency-opt ${savedCurr === 'USD' ? 'active' : ''}" data-curr="USD">USD $</span>
-        <span class="currency-opt ${savedCurr === 'NIO' ? 'active' : ''}" data-curr="NIO">NIO C$</span>
-      </div>
       <button type="button" class="cmd-trigger-btn" id="openCmdPaletteBtn" aria-label="Abrir buscador rápido">
         <i class="bi bi-search text-cyan"></i>
         <span>Buscar</span>
@@ -1752,45 +1696,7 @@ class OfflineDeltaSyncEngine {
     subnavInner.appendChild(uxGroup);
   }
 
-  // Conversor Global de Moneda (USD ⇄ NIO)
-  function applyGlobalCurrency(curr) {
-    localStorage.setItem('devStudioCurrency', curr);
-    document.querySelectorAll('#globalCurrencyToggle .currency-opt').forEach(opt => {
-      opt.classList.toggle('active', opt.getAttribute('data-curr') === curr);
-    });
-    updateWizardAdvisor();
-    if (typeof calculateArchitecture === 'function') calculateArchitecture();
-
-    // Update Blueprint cards primary/secondary price display if present
-    const catalogPrices = [
-      { usd: '$1,850', nio: 'C$ 67,747', period: 'base', subUsd: '~$1,850 USD', subNio: '~C$ 67,747 NIO' },
-      { usd: '$3,200', nio: 'C$ 117,184', period: 'base', subUsd: '~$3,200 USD', subNio: '~C$ 117,184 NIO' },
-      { usd: '$2,450', nio: 'C$ 89,719', period: 'base', subUsd: '~$2,450 USD', subNio: '~C$ 89,719 NIO' },
-      { usd: '$2,100', nio: 'C$ 76,902', period: 'base', subUsd: '~$2,100 USD', subNio: '~C$ 76,902 NIO' },
-      { usd: '$980', nio: 'C$ 35,888', period: 'base', subUsd: '~$980 USD', subNio: '~C$ 35,888 NIO' },
-      { usd: '$2,800', nio: 'C$ 102,536', period: 'base', subUsd: '~$2,800 USD', subNio: '~C$ 102,536 NIO' }
-    ];
-    const cards = document.querySelectorAll('#devCatalogGrid .dev-catalog-card');
-    cards.forEach((card, idx) => {
-      const info = catalogPrices[idx];
-      if (!info) return;
-      const mainEl = card.querySelector('.dev-price-main');
-      const subEl = card.querySelector('.dev-price-sub');
-      if (mainEl && subEl) {
-        if (curr === 'NIO') {
-          mainEl.innerHTML = `${info.nio} <span class="dev-price-period">NIO ${info.period}</span>`;
-          subEl.textContent = `${info.subUsd} • Hitos 40/30/30`;
-        } else {
-          mainEl.innerHTML = `${info.usd} <span class="dev-price-period">USD ${info.period}</span>`;
-          subEl.textContent = `${info.subNio} • Hitos 40/30/30`;
-        }
-      }
-    });
-
-    window.dispatchEvent(new CustomEvent('devStudioCurrencyChange', { detail: { curr } }));
-  }
-
-  // Botones rápidos "Cotizar en Configurador" + Deep-Link ?blueprint= + Barra Móvil + Tel Desktop
+  // Botones rápidos "Evaluar en Entrevista" + Deep-Link ?blueprint= + Barra Móvil
   function preloadCalculator(targetVal, scaleVal = null, toastMsg = null, shouldScroll = true) {
     const radio = document.querySelector(`input[name="techType"][value="${targetVal}"]`);
     if (!radio) return false;
@@ -1812,17 +1718,17 @@ class OfflineDeltaSyncEngine {
   preloadCalcBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetVal = btn.getAttribute('data-preload-calc');
-      preloadCalculator(targetVal, null, 'Solución cargada en el Configurador de Proyecto', true);
+      preloadCalculator(targetVal, null, 'Idea de proyecto cargada para tu entrevista', true);
     });
   });
 
   // Precarga vía URL (?blueprint=erp|mobile|rutas|pos|clinica|suite)
   const bpParam = new URLSearchParams(window.location.search).get('blueprint');
   if (bpParam) {
-    preloadCalculator(bpParam, null, 'Arquitectura preseleccionada en tu configurador', window.location.hash === '#estimador');
+    preloadCalculator(bpParam, null, 'Idea preseleccionada para tu entrevista', window.location.hash === '#estimador');
   }
 
-  // Barra sticky móvil mientras el usuario configura su proyecto dentro de #estimador
+  // Barra sticky móvil mientras el usuario prepara su entrevista dentro de #estimador
   const estimadorSection = document.getElementById('estimador');
   const calcSpecBox = estimadorSection ? estimadorSection.querySelector('.calc-output-spec') : null;
   if (estimadorSection && calcSpecBox && 'IntersectionObserver' in window) {
@@ -1831,11 +1737,11 @@ class OfflineDeltaSyncEngine {
     mobileBar.id = 'devMobileCalcBar';
     mobileBar.innerHTML = `
       <div class="mobile-calc-meta">
-        <span class="mobile-calc-kicker">Inversión estimada</span>
-        <strong class="mobile-calc-val" id="devMobileCalcValue">Desde $1,850 USD</strong>
+        <span class="mobile-calc-kicker">Cotización a medida</span>
+        <strong class="mobile-calc-val" id="devMobileCalcValue">ERP Cloud Core y Facturación DGI</strong>
       </div>
       <button type="button" class="btn btn-sm btn-silver" id="devMobileCalcJumpBtn">
-        Ver Resumen <i class="bi bi-arrow-down-short"></i>
+        Agendar <i class="bi bi-arrow-down-short"></i>
       </button>
     `;
     document.body.appendChild(mobileBar);
@@ -1935,46 +1841,32 @@ class OfflineDeltaSyncEngine {
     }
   }
 
-  const globalCurrencyToggle = document.getElementById('globalCurrencyToggle');
-  if (globalCurrencyToggle) {
-    globalCurrencyToggle.addEventListener('click', (e) => {
-      const targetOpt = e.target.closest('.currency-opt');
-      const current = localStorage.getItem('devStudioCurrency') || 'USD';
-      const next = targetOpt ? targetOpt.getAttribute('data-curr') : (current === 'USD' ? 'NIO' : 'USD');
-      applyGlobalCurrency(next);
-      showDevToast(next === 'NIO' ? 'Moneda principal: Córdobas (C$ NIO)' : 'Moneda principal: Dólares ($ USD)');
-    });
-    if ((localStorage.getItem('devStudioCurrency') || 'USD') === 'NIO') {
-      applyGlobalCurrency('NIO');
-    }
-  }
-
-  // 17.5 Command Palette (Ctrl+K) — Buscador Instantáneo de Industrias, Sistemas y Herramientas
+  // 17.5 Command Palette (Ctrl+K) — Buscador Instantáneo de Ideas, Industrias y Entrevista
   const cmdItems = [
-    { title: 'Sistemas ERP & Facturación Fiscal DGI', sub: 'Inventario multi-bodega, compras, CxC y contabilidad NIO/USD', tag: 'Tipo de Software', icon: 'bi-building-gear', url: 'soluciones-software.html#sw-erp' },
-    { title: 'CRM Comercial, Preventa en Ruta & Cobranza', sub: 'App para vendedores ruteros con GPS e impresora Bluetooth', tag: 'Tipo de Software', icon: 'bi-people-fill', url: 'soluciones-software.html#sw-crm' },
-    { title: 'Apps Móviles Offline-First (Sin Señal)', sub: 'Captura de datos en fincas, obras y rutas con SQLite local', tag: 'Tipo de Software', icon: 'bi-wifi-off', url: 'soluciones-software.html#sw-offline' },
-    { title: 'Sistemas WMS de Bodega & Control de Flotas', sub: 'Almacenes por ubicación, diésel, llantas y aduanas CA-4', tag: 'Tipo de Software', icon: 'bi-truck', url: 'soluciones-software.html#sw-wms' },
-    { title: 'Sistemas Clínicos (HIS), Laboratorios & Veterinarias', sub: 'Expediente electrónico, citas WhatsApp y farmacia FEFO', tag: 'Tipo de Software', icon: 'bi-heart-pulse-fill', url: 'soluciones-software.html#sw-his' },
-    { title: 'POS Punto de Venta Multi-Sucursal & E-Commerce', sub: 'Caja rápida, arqueo ciego y tienda online sincronizada', tag: 'Tipo de Software', icon: 'bi-shop-window', url: 'soluciones-software.html#sw-pos' },
-    { title: 'Industria: Agroindustria, Ingenios & Fincas', sub: 'Caña, café, maní, banano, ganadería y caso real AgroStats', tag: 'Industria', icon: 'bi-tree-fill', url: 'industrias.html#sec-agro' },
-    { title: 'Industria: Construcción, Ingeniería Civil & Obras', sub: 'Presupuestos APU, curva S, bodega de obra y subcontratos', tag: 'Industria', icon: 'bi-cone-striped', url: 'industrias.html#sec-construccion' },
-    { title: 'Industria: Distribución Mayorista & Ferreterías', sub: 'Preventa rutera, listas de precios, bonificados y crédito', tag: 'Industria', icon: 'bi-box-seam-fill', url: 'industrias.html#sec-distribucion' },
-    { title: 'Industria: Talleres Automotrices & Repuestos', sub: 'Órdenes de trabajo, inspección por placa/VIN y mecánicos', tag: 'Industria', icon: 'bi-wrench-adjustable-circle-fill', url: 'industrias.html#sec-talleres' },
-    { title: 'Simulador de Ahorro Operativo & ROI', sub: 'Calcula cuánto dinero y horas-hombre ahorra tu empresa al año', tag: 'Herramienta', icon: 'bi-graph-up-arrow', url: 'impacto-roi.html#simulador-roi' },
-    { title: 'Calculadora Interactiva de Sprints y Costos', sub: 'Cotiza tu sistema de software en tiempo real (USD y NIO)', tag: 'Calculadora', icon: 'bi-calculator-fill', url: 'index.html#estimador' },
-    { title: 'Dossier de Blueprints & Matriz SLA (PDF)', sub: 'Especificaciones de arquitectura listas para imprimir en PDF', tag: 'Whitepaper', icon: 'bi-file-earmark-code-fill', url: 'blueprints.html' },
-    { title: 'Hablar con un Arquitecto de Software por WhatsApp', sub: 'Respuesta directa en menos de 24h hábiles bajo acuerdo NDA', tag: 'Contacto Directo', icon: 'bi-whatsapp', url: 'https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20consultar%20un%20proyecto%20de%20software' }
+    { title: 'Sistemas ERP y Facturación Fiscal DGI', sub: 'Inventario multibodega, compras, CxC y contabilidad NIO/USD', tag: 'Idea de Software', icon: 'bi-building-gear', url: 'soluciones-software.html#sw-erp' },
+    { title: 'CRM Comercial, Preventa en Ruta y Cobranza', sub: 'App para vendedores ruteros con GPS e impresora Bluetooth', tag: 'Idea de Software', icon: 'bi-people-fill', url: 'soluciones-software.html#sw-crm' },
+    { title: 'Apps Móviles Sin Conexión (Campo y Obras)', sub: 'Captura de datos en fincas, obras y rutas con SQLite local', tag: 'Idea de Software', icon: 'bi-wifi-off', url: 'soluciones-software.html#sw-offline' },
+    { title: 'Sistemas WMS de Bodega y Control de Flotas', sub: 'Almacenes por ubicación, diésel, llantas y aduanas CA-4', tag: 'Idea de Software', icon: 'bi-truck', url: 'soluciones-software.html#sw-wms' },
+    { title: 'Sistemas Clínicos (HIS), Laboratorios y Veterinarias', sub: 'Expediente electrónico, citas WhatsApp y farmacia FEFO', tag: 'Idea de Software', icon: 'bi-heart-pulse-fill', url: 'soluciones-software.html#sw-his' },
+    { title: 'POS Punto de Venta Multisucursal y Tienda en Línea', sub: 'Caja rápida, arqueo ciego y tienda web sincronizada', tag: 'Idea de Software', icon: 'bi-shop-window', url: 'soluciones-software.html#sw-pos' },
+    { title: 'Industria: Agroindustria, Ingenios y Fincas', sub: 'Caña, café, maní, banano, ganadería y caso real AgroStats', tag: 'Industria', icon: 'bi-tree-fill', url: 'industrias.html#sec-agro' },
+    { title: 'Industria: Construcción, Ingeniería Civil y Obras', sub: 'Presupuestos APU, curva S, bodega de obra y subcontratos', tag: 'Industria', icon: 'bi-cone-striped', url: 'industrias.html#sec-construccion' },
+    { title: 'Industria: Distribución Mayorista y Ferreterías', sub: 'Preventa rutera, listas de clientes, bonificados y crédito', tag: 'Industria', icon: 'bi-box-seam-fill', url: 'industrias.html#sec-distribucion' },
+    { title: 'Industria: Talleres Automotrices y Repuestos', sub: 'Órdenes de trabajo, inspección por placa/VIN y mecánicos', tag: 'Industria', icon: 'bi-wrench-adjustable-circle-fill', url: 'industrias.html#sec-talleres' },
+    { title: 'Simulador de Ahorro Operativo y ROI', sub: 'Calcula cuánto dinero y horas-hombre ahorra tu empresa al año', tag: 'Herramienta', icon: 'bi-graph-up-arrow', url: 'impacto-roi.html#simulador-roi' },
+    { title: 'Agendar Entrevista y Cotización a Medida', sub: 'Prepara tu idea de software y recibe propuesta según alcance real', tag: 'Entrevista', icon: 'bi-calendar2-check-fill', url: 'index.html#estimador' },
+    { title: 'Dossier de Ideas y Arquitecturas SLA (PDF)', sub: 'Especificaciones de arquitectura listas para imprimir en PDF', tag: 'Dossier PDF', icon: 'bi-file-earmark-code-fill', url: 'blueprints.html' },
+    { title: 'Hablar con un Arquitecto de Software por WhatsApp', sub: 'Respuesta directa en menos de 24h hábiles bajo acuerdo NDA', tag: 'Contacto Directo', icon: 'bi-whatsapp', url: 'https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20deseo%20agendar%20una%20entrevista%20para%20un%20proyecto%20de%20software' }
   ];
 
   const cmdBackdrop = document.createElement('div');
   cmdBackdrop.className = 'cmd-palette-backdrop no-print';
   cmdBackdrop.id = 'cmdPaletteBackdrop';
   cmdBackdrop.innerHTML = `
-    <div class="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Buscador rápido de soluciones e industrias">
+    <div class="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Buscador rápido de ideas e industrias">
       <div class="cmd-search-header">
         <i class="bi bi-search"></i>
-        <input type="text" class="cmd-search-input" id="cmdSearchInput" placeholder="Busca un tipo de software, industria (ej. agro, taller, ERP, DGI, precios)..." autocomplete="off">
+        <input type="text" class="cmd-search-input" id="cmdSearchInput" placeholder="Busca una idea de software o industria (ej. agro, taller, ERP, DGI, entrevista)..." autocomplete="off">
         <button type="button" id="closeCmdPaletteBtn" class="cmd-kbd-badge" style="cursor:pointer;">ESC</button>
       </div>
       <div class="cmd-results-list" id="cmdResultsList"></div>

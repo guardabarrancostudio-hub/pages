@@ -5807,6 +5807,19 @@ body.dev-calc-bar-open .tech-fab-wsp {
   border-radius: 14px;
 }
 
+.calc-output-spec .spec-sprints {
+  font-size: 1.24rem;
+  line-height: 1.26;
+  margin-bottom: 6px;
+}
+
+.calc-output-spec .spec-investment {
+  font-size: 0.88rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #7DD3FC;
+  font-weight: 600;
+}
+
 .dev-stack-compact-strip {
   background: #0B101A;
   border: 1px solid rgba(148, 163, 184, 0.14);
@@ -5838,6 +5851,137 @@ body.dev-calc-bar-open .tech-fab-wsp {
 .footer {
   background: #05070C;
   border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* Cajas de Alcance a Medida y Franja de Más Ideas de Software (Sin precios públicos) */
+.dev-idea-scope-box {
+  background: rgba(125, 211, 252, 0.05);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin: 12px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dev-idea-scope-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dev-idea-scope-title i {
+  color: #7DD3FC;
+}
+
+.dev-idea-scope-sub {
+  font-size: 0.78rem;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+
+.dev-more-ideas-strip {
+  margin-top: 32px;
+  padding: 26px;
+  background: #0B101A;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+}
+
+.dev-more-ideas-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.dev-more-ideas-head h4 {
+  color: #FFFFFF;
+  font-size: 1.18rem;
+  margin: 6px 0 0;
+}
+
+.dev-more-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dev-idea-chip {
+  appearance: none;
+  text-align: left;
+  background: #070A11;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.dev-idea-chip:hover {
+  border-color: rgba(125, 211, 252, 0.35);
+  background: #0E1525;
+  transform: translateY(-2px);
+}
+
+.dev-idea-chip i {
+  font-size: 1.15rem;
+  color: #7DD3FC;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dev-idea-chip strong {
+  display: block;
+  color: #F8FAFC;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.dev-idea-chip span {
+  display: block;
+  color: #94A3B8;
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.calc-module-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7DD3FC;
+  background: rgba(125, 211, 252, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+@media (max-width: 960px) {
+  .dev-more-ideas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dev-more-ideas-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dev-more-ideas-strip {
+    padding: 20px 16px;
+  }
 }
 
 @media (max-width: 768px) {
