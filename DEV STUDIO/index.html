@@ -13,7 +13,7 @@
     content="desarrollo de software a medida, arquitectura cloud, consultoria de software, aplicaciones moviles flutter, microservicios dotnet nodejs, desarrollo enterprise">
   <meta name="author" content="Dev Studio Engineering">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="canonical" href="https://guardabarrancostudio-hub.github.io/pages/DEV%20STUDIO/index.html">
+  <link rel="canonical" href="https://devstudio.ni/">
 
   <!-- Open Graph / Vista previa al compartir por WhatsApp y redes -->
   <meta property="og:type" content="website">
@@ -22,23 +22,62 @@
   <meta property="og:title" content="Dev Studio | Software a Medida, Apps sin Conexión y Plataformas en la Nube">
   <meta property="og:description"
     content="Sistemas, apps y plataformas a medida para empresas de Nicaragua y Centroamérica. Sprints de 2 semanas con demo, código y propiedad intelectual 100% tuyos.">
-  <meta property="og:url" content="https://guardabarrancostudio-hub.github.io/pages/DEV%20STUDIO/index.html">
+  <meta property="og:url" content="https://devstudio.ni/">
   <meta property="og:image"
-    content="https://guardabarrancostudio-hub.github.io/pages/DEV%20STUDIO/assets/blueprints/saas-platform.jpg">
+    content="https://devstudio.ni/assets/blueprints/saas-platform.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Datos estructurados para buscadores -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Dev Studio",
-    "description": "Ingeniería de software a medida: sistemas empresariales, aplicaciones móviles y plataformas en la nube.",
-    "url": "https://guardabarrancostudio-hub.github.io/pages/DEV%20STUDIO/index.html",
-    "telephone": "+50585574484",
-    "image": "https://guardabarrancostudio-hub.github.io/pages/DEV%20STUDIO/assets/blueprints/saas-platform.jpg",
-    "address": { "@type": "PostalAddress", "addressCountry": "NI" },
-    "areaServed": ["Nicaragua", "Centroamérica"]
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "Dev Studio",
+        "description": "Ingeniería de software a medida: sistemas ERP con normativa DGI, aplicaciones móviles offline-first y plataformas en la nube.",
+        "url": "https://devstudio.ni/",
+        "telephone": "+50585574484",
+        "email": "contacto@devstudio.ni",
+        "image": "https://devstudio.ni/assets/blueprints/saas-platform.jpg",
+        "founder": {
+          "@type": "Person",
+          "name": "Luis Enrique Albares Soriano",
+          "jobTitle": "Director Técnico y Arquitecto de Software"
+        },
+        "address": { "@type": "PostalAddress", "addressLocality": "Chinandega", "addressCountry": "NI" },
+        "areaServed": ["Nicaragua", "Centroamérica"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Quién es el dueño legal del código fuente y la base de datos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tú eres el dueño absoluto al 100% bajo contrato y NDA, sin cobros recurrentes por usuario."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El software funciona si se va el internet en la finca, ruta o sucursal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Nuestras apps móviles utilizan bases locales SQLite encriptadas y sincronizan automáticamente al detectar red."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Brindan garantía, capacitación y soporte después del lanzamiento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Incluyen capacitación, manuales y 6 meses de garantía técnica sobre defectos de código dentro del alcance aprobado."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -74,14 +113,8 @@
   <div class="telemetry-bar">
     <div class="container telemetry-content">
       <div class="telemetry-node">
-        <a href="../index.html" class="telemetry-hub-link">
-          <i class="bi bi-grid-fill"></i>
-          <span>PORTAL HUB</span>
-        </a>
-        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
-        <span class="live-indicator-dot telemetry-hide-mobile"></span>
-        <span class="telemetry-hide-mobile">Sprints cada 14 días &bull; Sin licencias por usuario &bull; 100% propiedad
-          del código</span>
+        <span class="live-indicator-dot"></span>
+        <span>Sprints cada 14 días &bull; Sin licencias por usuario &bull; 100% propiedad del código bajo NDA</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
@@ -738,9 +771,8 @@
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 10px;">
-              <a href="https://wa.me/50585574484?text=Hola%20Dev%20Studio,%20quiero%20solicitar%20un%20diagn%C3%B3stico%20gratis%20para%20mi%20rubro"
-                id="indWspBtn" target="_blank" rel="noopener" class="btn btn-silver w-100">
-                <i class="bi bi-whatsapp me-1"></i> Pedir Diagnóstico Gratis para Mi Rubro
+              <a href="#estimador" id="indWspBtn" class="btn btn-silver w-100">
+                <i class="bi bi-calendar2-check me-1"></i> Preparar Entrevista Para Mi Rubro
               </a>
               <a href="industrias.html" class="btn btn-secondary w-100">
                 <i class="bi bi-buildings me-1"></i> Ver Guía Completa de las 8 Industrias
@@ -849,7 +881,7 @@
             <button type="button" class="btn btn-secondary btn-ver-blueprint" data-dev-ficha="saas-platform">
               <i class="bi bi-eye me-1"></i> Ver Qué Incluye
             </button>
-            <button type="button" class="btn btn-silver" data-preload-calc="suite">
+            <button type="button" class="btn btn-silver" data-preload-calc="web">
               <i class="bi bi-calendar2-check me-1"></i> Entrevista
             </button>
           </div>
@@ -917,7 +949,7 @@
             <button type="button" class="btn btn-secondary btn-ver-blueprint" data-dev-ficha="api-gateway">
               <i class="bi bi-eye me-1"></i> Ver Qué Incluye
             </button>
-            <button type="button" class="btn btn-silver" data-preload-calc="suite">
+            <button type="button" class="btn btn-silver" data-preload-calc="api">
               <i class="bi bi-calendar2-check me-1"></i> Entrevista
             </button>
           </div>
@@ -988,7 +1020,7 @@
             <button type="button" class="btn btn-secondary btn-ver-blueprint" data-dev-ficha="iot-industrial">
               <i class="bi bi-eye me-1"></i> Ver Qué Incluye
             </button>
-            <button type="button" class="btn btn-silver" data-preload-calc="suite">
+            <button type="button" class="btn btn-silver" data-preload-calc="iot">
               <i class="bi bi-calendar2-check me-1"></i> Entrevista
             </button>
           </div>
@@ -1214,6 +1246,30 @@
           </div>
         </div>
       </div>
+      <!-- Liderazgo Técnico y Responsabilidad Directa -->
+      <div class="dev-leadership-card" id="liderazgo">
+        <div class="dev-leader-monogram" aria-hidden="true">LA</div>
+        <div class="dev-leader-meta">
+          <span class="leader-role">QUIÉN LIDERA TU ARQUITECTURA &bull; CHINANDEGA, NICARAGUA</span>
+          <h4>Luis Enrique Albares Soriano &mdash; Director Técnico y Arquitecto de Software</h4>
+          <p>
+            Ingeniero en Sistemas de Información (UNAN-León). Especialista en ecosistemas escalables con aplicaciones
+            móviles Offline-First (Kotlin / Flutter), backends empresariales en C# / .NET Core y bases de datos
+            transaccionales (SQL Server y PostgreSQL). Cada proyecto cuenta con trato directo de ingeniería y entrega de
+            código limpio en repositorio privado.
+          </p>
+        </div>
+        <div class="dev-leader-links">
+          <a href="https://www.linkedin.com/in/luis-enrrique-albares-soriano-55396628b" target="_blank" rel="noopener"
+            class="btn btn-sm btn-outline-silver">
+            <i class="bi bi-linkedin me-1"></i> Ver Perfil LinkedIn
+          </a>
+          <a href="https://github.com/luisenrriquealvaressori-cmyk" target="_blank" rel="noopener"
+            class="btn btn-sm btn-outline-silver">
+            <i class="bi bi-github me-1"></i> Ver GitHub Técnico
+          </a>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section" id="stack">
@@ -1292,11 +1348,19 @@
         </p>
       </div>
 
+      <div class="est-context-banner d-none" id="estImportContextBanner" style="display:none;">
+        <div>
+          <strong><i class="bi bi-check2-circle me-1"></i> Contexto cargado desde tu evaluación:</strong>
+          <span id="estImportContextText"></span>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-silver" id="estClearContextBtn" style="padding: 4px 10px; font-size: 0.76rem;">Quitar contexto</button>
+      </div>
+
       <div class="calc-box-master">
         <div class="calc-grid">
-          <!-- Controles de Selección de Alcance en 3 Pasos (Sin precios públicos) -->
+          <!-- Controles de Selección de Alcance en 4 Pasos (Sin precios públicos) -->
           <div class="calc-inputs-col">
-            <!-- Paso 1: Idea de Proyecto (6 Opciones Unificadas) -->
+            <!-- Paso 1: Idea de Proyecto (Todas las Arquitecturas) -->
             <div class="calc-field-group">
               <div class="calc-field-label">
                 <span class="tech-step-idx">01</span>
@@ -1347,9 +1411,36 @@
                 </label>
 
                 <label class="calc-label-radio">
+                  <input type="radio" name="techType" value="web"
+                    data-name="Portal Mayorista B2B y Plataforma SaaS">
+                  <div class="calc-option-tile">
+                    <h5><i class="bi bi-cloud-check text-cyan me-1"></i> Portal Mayorista B2B / SaaS</h5>
+                    <small>Autogestión de pedidos mayoristas o software por suscripción</small>
+                  </div>
+                </label>
+
+                <label class="calc-label-radio">
+                  <input type="radio" name="techType" value="api"
+                    data-name="Conexión Entre Sistemas (APIs) y Automatización">
+                  <div class="calc-option-tile">
+                    <h5><i class="bi bi-hdd-rack text-cyan me-1"></i> Integración APIs Entre Sistemas</h5>
+                    <small>Sincroniza tu ERP, bancos, básculas o apps sin redigitar datos</small>
+                  </div>
+                </label>
+
+                <label class="calc-label-radio">
+                  <input type="radio" name="techType" value="iot"
+                    data-name="Tableros BI, Telemetría IoT y Copiloto IA">
+                  <div class="calc-option-tile">
+                    <h5><i class="bi bi-broadcast text-cyan me-1"></i> Tableros BI, IoT y Copiloto IA</h5>
+                    <small>Sensores, cuartos fríos, básculas y asistentes gerenciales IA</small>
+                  </div>
+                </label>
+
+                <label class="calc-label-radio">
                   <input type="radio" name="techType" value="suite" data-name="Ecosistema 360° (Web, App, BI e IA)">
                   <div class="calc-option-tile">
-                    <h5><i class="bi bi-robot text-cyan me-1"></i> Ecosistema 360°, BI y Copiloto IA</h5>
+                    <h5><i class="bi bi-robot text-cyan me-1"></i> Ecosistema 360° Completo</h5>
                     <small>Plataforma central, apps móviles, tableros gerenciales e IA</small>
                   </div>
                 </label>
@@ -1392,7 +1483,7 @@
             </div>
 
             <!-- Paso 3: Módulos o Integraciones para Evaluar en la Entrevista -->
-            <div class="calc-field-group" style="margin-bottom: 0;">
+            <div class="calc-field-group">
               <div class="calc-field-label">
                 <span class="tech-step-idx">03</span>
                 <span>Módulos o Integraciones a Conversar en la Entrevista (Opcional)</span>
@@ -1452,6 +1543,51 @@
                 </label>
               </div>
             </div>
+
+            <!-- Paso 4: Precalificación Rápida y Horario Preferido -->
+            <div class="calc-field-group" style="margin-bottom: 0;">
+              <div class="calc-field-label">
+                <span class="tech-step-idx">04</span>
+                <span>Datos Para Preparar Tu Diagnóstico y Horario de Entrevista</span>
+              </div>
+              <div class="calc-prequal-grid">
+                <div>
+                  <label for="estLeadName" class="form-label" style="font-size: 0.8rem;">Nombre, Cargo y Empresa</label>
+                  <input type="text" id="estLeadName" class="form-control" placeholder="Ej. Ing. Carlos Mendoza · Gerente Ops">
+                </div>
+                <div>
+                  <label for="estLeadSector" class="form-label" style="font-size: 0.8rem;">Rubro / Industria</label>
+                  <select id="estLeadSector" class="form-control">
+                    <option value="">Selecciona tu rubro...</option>
+                    <option value="Agroindustria / Fincas">Agroindustria / Fincas</option>
+                    <option value="Construcción / Obras">Construcción / Obras</option>
+                    <option value="Distribución / Ferretería">Distribución / Ferretería</option>
+                    <option value="Comercio / Retail">Comercio / Retail</option>
+                    <option value="Clínica / Laboratorio / Vet">Clínica / Laboratorio / Vet</option>
+                    <option value="Logística / Transporte CA-4">Logística / Transporte CA-4</option>
+                    <option value="Manufactura / Planta">Manufactura / Planta</option>
+                    <option value="Financiera / Cooperativa">Financiera / Cooperativa</option>
+                    <option value="Otro">Otro sector</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="estLeadUrgency" class="form-label" style="font-size: 0.8rem;">Urgencia de Ejecución</label>
+                  <select id="estLeadUrgency" class="form-control">
+                    <option value="Inmediata (< 30 días)">Inmediata (iniciar en menos de 30 días)</option>
+                    <option value="Este trimestre (1 a 3 meses)">Planificado para este trimestre</option>
+                    <option value="Explorando alcance y presupuesto">Explorando alcance y presupuesto</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="estLeadSlot" class="form-label" style="font-size: 0.8rem;">Horario y Canal Preferido</label>
+                  <select id="estLeadSlot" class="form-control">
+                    <option value="Mañana (9:00 AM – 12:00 MD) · Google Meet / Zoom">Mañana (9AM–12MD) · Google Meet/Zoom</option>
+                    <option value="Tarde (2:00 PM – 5:30 PM) · Google Meet / Zoom">Tarde (2PM–5:30PM) · Google Meet/Zoom</option>
+                    <option value="Llamada directa o WhatsApp de Ingeniería">Llamada directa / WhatsApp</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Salida: Resumen de Entrevista Técnica (Cero precios fijos) -->
@@ -1497,11 +1633,10 @@
               <span class="font-mono"
                 style="font-size: 0.74rem; text-transform: uppercase; color: var(--silver-dark); display: block; margin-bottom: 4px;">Modalidad
                 de Cotización:</span>
-              <div class="spec-sprints" id="specDurationText">Cotización a Medida Según Alcance</div>
-              <div class="spec-investment" id="specInvestmentText">Evaluado contigo en entrevista gratuita de 30 min</div>
+              <div class="spec-sprints" id="specDurationText">Sesión Diagnóstica (30 min · NDA)</div>
+              <div class="spec-investment" id="specInvestmentText">Sales con Mapa de Fase 1 + Riesgos de Integración + Hoja de Ruta</div>
               <div class="spec-milestones-note" id="specMilestonesText">
-                1) Escuchamos tus procesos bajo NDA &bull; 2) Definimos módulos y plazos &bull; 3) Recibes tu propuesta
-                formal por etapas en menos de 24h.
+                1) Revisamos tu flujo bajo NDA &bull; 2) Priorizamos Fase 1 de mayor retorno &bull; 3) Recibes hoja de ruta y estimación por etapas en &lt;24h (para ERPs complejos, proponemos Descubrimiento Técnico).
               </div>
               <div class="spec-roi-anchor">
                 <i class="bi bi-shield-check text-green"></i>
@@ -1652,8 +1787,9 @@
             </button>
             <div class="faq-body">
               <p>
-                Todos nuestros desarrollos incluyen capacitación para tu personal, manuales operativos, 6 meses de
-                garantía técnica sobre el código entregado y planes opcionales de soporte evolutivo y monitoreo.
+                Todos nuestros desarrollos incluyen capacitación para tu personal, manuales operativos y 6 meses de
+                garantía técnica sobre corrección de defectos del código entregado dentro del alcance aprobado (cambios
+                fiscales posteriores o nuevos módulos evolutivos se cotizan aparte, con planes opcionales de soporte).
               </p>
             </div>
           </div>
@@ -1730,15 +1866,26 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="rfpTipo">Tipo de Sistema Requerido</label>
-              <select id="rfpTipo" class="form-control">
-                <option value="erp">Sistema ERP / Inventario / Facturación DGI</option>
-                <option value="mobile">App Móvil Offline-First (Campo / Rutas)</option>
-                <option value="saas">Plataforma Web / POS / E-Commerce</option>
-                <option value="api">Integración de Sistemas / BI / IA</option>
-                <option value="custom">Otro Proyecto a Medida</option>
-              </select>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="rfpTipo">Tipo de Sistema Requerido</label>
+                <select id="rfpTipo" class="form-control">
+                  <option value="erp">Sistema ERP / Inventario / Facturación DGI</option>
+                  <option value="mobile">App Móvil Offline-First (Campo / Rutas)</option>
+                  <option value="saas">Plataforma Web / POS / E-Commerce</option>
+                  <option value="api">Integración de Sistemas / BI / IA</option>
+                  <option value="custom">Otro Proyecto a Medida</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rfpUrgency">Urgencia y Franja Horaria</label>
+                <select id="rfpUrgency" class="form-control">
+                  <option value="Inmediata (< 30 días) · Mañana">Inmediata (&lt; 30 días) &bull; Mañana</option>
+                  <option value="Inmediata (< 30 días) · Tarde">Inmediata (&lt; 30 días) &bull; Tarde</option>
+                  <option value="Este trimestre · Meet/Zoom">Este trimestre &bull; Meet/Zoom</option>
+                  <option value="Explorando alcance">Explorando alcance y fases</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-group">
@@ -1824,10 +1971,6 @@
               style="font-size: 0.82rem; padding: 8px 14px;">
               <i class="bi bi-gem"></i>
               <span>Guardabarranco Studio</span>
-            </a>
-            <a href="../index.html" class="btn btn-outline-silver" style="font-size: 0.82rem; padding: 8px 14px;">
-              <i class="bi bi-grid-fill"></i>
-              <span>Portal Hub Ecosistema</span>
             </a>
           </div>
         </div>

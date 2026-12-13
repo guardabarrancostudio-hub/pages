@@ -16,8 +16,18 @@
   'use strict';
 
   const STORAGE_KEY = 'yademarStoreState_v2';
+  const CLIENT_SESSION_KEY = 'yademarClientSession_v2';
   const ADMIN_SESSION_KEY = 'yademarAdminSession_v2';
   const ADMIN_HANDOFF_KEY = 'yademarAdminHandoff_v1';
+  const GUEST_BUCKET_KEY = 'GUEST';
+
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
 
   const IMG_FALLBACK_SVG =
     'data:image/svg+xml;charset=UTF-8,' +
@@ -200,10 +210,10 @@
   let state = {
     data: null,
     currency: 'NIO',
-    // Sesiones estrictamente en memoria por carga de página (pide validación en cada acceso/recarga)
     activeClientUserId: null,
     activeAdminUserId: null,
-    // Carritos aislados por ID de usuario cliente: { [userId]: { items: [], appliedGiftCardFolio: null } }
+    activeAdminProfile: null,
+    guestFavorites: [],
     cartsByUserId: {},
     deletedProductIds: [],
     customProducts: [],
@@ -225,40 +235,17 @@
         whatsappDisplay: '8956-3257',
         facebook: 'Yademar Tienda Online',
         direccion: 'De la trasera del Calvario 2 ½ c. al este, Chinandega 25000',
+        horario: 'Lun–Sáb 9:00 AM – 6:30 PM',
         tasaCambio: 36.62,
+        envioGratisDesdeNio: 2200,
         ultimoFolio: 1,
         heroImagenUrl: IMG_FALLBACK_SVG,
       },
       temporadas: [],
       productos: [],
-      usuarios: [
-        {
-          id: 'U-ADMIN',
-          nombre: 'Administración Yademar',
-          correo: 'admin@yademar.ni',
-          pin: '2026',
-          rol: 'admin',
-          ciudad: 'Chinandega',
-          direccion: 'De la trasera del Calvario 2 ½ c. al este, Chinandega',
-          telefono: '8956-3257',
-          favoritos: [],
-          pedidos: [],
-          giftCards: [],
-        },
-        {
-          id: 'U-CLI-01',
-          nombre: 'Isabella Castro',
-          correo: 'cliente@yademar.ni',
-          pin: '1234',
-          rol: 'cliente',
-          ciudad: 'Chinandega',
-          direccion: 'Chinandega Centro',
-          telefono: '8800-1122',
-          favoritos: [],
-          pedidos: [],
-          giftCards: [],
-        },
-      ],
+      giftCards: [],
+      guestOrders: [],
+      usuarios: [],
     };
   }
 
@@ -266,6 +253,9 @@
     const stockVal = Number.isFinite(Number(p.stock)) ? Math.max(0, Math.floor(Number(p.stock))) : 10;
     return {
       ...p,
+      tipo: p.tipo ? normalizeText(p.tipo) : '',
+      destacado: Boolean(p.destacado),
+      completarLook: Array.isArray(p.completarLook) ? p.completarLook : [],
       precio: Math.max(1, Math.round(Number(p.precio) || 0)),
       stock: stockVal,
       tallas: Array.isArray(p.tallas) && p.tallas.length > 0 ? p.tallas : ['S', 'M', 'L'],
@@ -435,12 +425,15 @@
     if (!state.data) return false;
     try {
       const payload = {
-        version: 5,
+        version: 6,
         updatedAt: new Date().toISOString(),
         currency: state.currency,
+        guestFavorites: state.guestFavorites,
         cartsByUserId: state.cartsByUserId,
         ultimoFolio: state.data.config.ultimoFolio,
         usuarios: state.data.usuarios,
+        giftCards: state.data.giftCards || [],
+        guestOrders: state.data.guestOrders || [],
         temporadasOverride: state.data.temporadas,
         deletedProductIds: state.deletedProductIds,
         customProducts: state.customProducts,
@@ -488,7 +481,9 @@
     if (!merged.config) merged.config = getFallbackSeed().config;
     if (!Array.isArray(merged.temporadas)) merged.temporadas = [];
     if (!Array.isArray(merged.productos)) merged.productos = [];
-    if (!Array.isArray(merged.usuarios)) merged.usuarios = getFallbackSeed().usuarios;
+    if (!Array.isArray(merged.usuarios)) merged.usuarios = [];
+    if (!Array.isArray(merged.giftCards)) merged.giftCards = [];
+    if (!Array.isArray(merged.guestOrders)) merged.guestOrders = [];
 
     if (saved && typeof saved === 'object') {
       state.deletedUserIds = Array.isArray(saved.deletedUserIds) ? saved.deletedUserIds : [];
@@ -499,9 +494,16 @@
       state.importedProductsSnapshot = Array.isArray(saved.importedProductsSnapshot)
         ? saved.importedProductsSnapshot
         : null;
+      state.guestFavorites = Array.isArray(saved.guestFavorites) ? saved.guestFavorites : [];
 
       merged.usuarios = mergeUsers(merged.usuarios, saved.usuarios, state.deletedUserIds);
       merged.productos = mergeProducts(merged.productos, saved);
+      if (Array.isArray(saved.giftCards)) {
+        merged.giftCards = deepClone(saved.giftCards).map(normalizeGiftCard);
+      }
+      if (Array.isArray(saved.guestOrders)) {
+        merged.guestOrders = deepClone(saved.guestOrders);
+      }
       if (Array.isArray(saved.temporadasOverride) && saved.temporadasOverride.length > 0) {
         merged.temporadas = deepClone(saved.temporadasOverride);
       }
@@ -514,7 +516,9 @@
     } else {
       merged.usuarios = mergeUsers(merged.usuarios, [], []);
       merged.productos = merged.productos.map(normalizeProduct);
+      merged.giftCards = merged.giftCards.map(normalizeGiftCard);
       state.currency = 'NIO';
+      state.guestFavorites = [];
       state.cartsByUserId = {};
       state.deletedUserIds = [];
       state.deletedProductIds = [];
@@ -524,9 +528,15 @@
       state.importedProductsSnapshot = null;
     }
 
-    // Limpiar cualquier sesión persistida antigua para exigir validación en cada visita
+    // Restaurar sesión VIP cliente opcional si existe en localStorage
     try {
-      if (global.localStorage) global.localStorage.removeItem(ADMIN_SESSION_KEY);
+      if (global.localStorage) {
+        global.localStorage.removeItem(ADMIN_SESSION_KEY);
+        const savedClientUid = global.localStorage.getItem(CLIENT_SESSION_KEY);
+        if (savedClientUid && !state.activeClientUserId) {
+          state.activeClientUserId = savedClientUid;
+        }
+      }
     } catch (_) {
       // Ignore
     }
@@ -535,9 +545,14 @@
 
     if (state.activeClientUserId) {
       const stillExists = state.data.usuarios.some((u) => u.id === state.activeClientUserId);
-      if (!stillExists) state.activeClientUserId = null;
+      if (!stillExists) {
+        state.activeClientUserId = null;
+        try {
+          if (global.localStorage) global.localStorage.removeItem(CLIENT_SESSION_KEY);
+        } catch (_) {}
+      }
     }
-    if (state.activeAdminUserId) {
+    if (state.activeAdminUserId && !state.activeAdminProfile) {
       const stillAdmin = state.data.usuarios.some(
         (u) => u.id === state.activeAdminUserId && u.rol === 'admin'
       );
@@ -587,21 +602,56 @@
     return Boolean(getActiveClientUser());
   }
 
+  function persistClientSession(userId) {
+    try {
+      if (!global.localStorage) return;
+      if (userId) global.localStorage.setItem(CLIENT_SESSION_KEY, userId);
+      else global.localStorage.removeItem(CLIENT_SESSION_KEY);
+    } catch (_) {}
+  }
+
+  function mergeGuestDataIntoUser(user) {
+    if (!user) return;
+    if (!Array.isArray(user.favoritos)) user.favoritos = [];
+    (state.guestFavorites || []).forEach((pid) => {
+      if (!user.favoritos.includes(pid)) user.favoritos.push(pid);
+    });
+    const guestBucket = state.cartsByUserId[GUEST_BUCKET_KEY];
+    if (guestBucket && Array.isArray(guestBucket.items) && guestBucket.items.length > 0) {
+      if (!state.cartsByUserId[user.id] || !Array.isArray(state.cartsByUserId[user.id].items)) {
+        state.cartsByUserId[user.id] = { items: [], appliedGiftCardFolio: null };
+      }
+      const userBucket = state.cartsByUserId[user.id];
+      guestBucket.items.forEach((gi) => {
+        const found = userBucket.items.find((ui) => ui.key === gi.key);
+        if (found) found.qty += gi.qty;
+        else userBucket.items.push(gi);
+      });
+      if (!userBucket.appliedGiftCardFolio && guestBucket.appliedGiftCardFolio) {
+        userBucket.appliedGiftCardFolio = guestBucket.appliedGiftCardFolio;
+      }
+      state.cartsByUserId[GUEST_BUCKET_KEY] = { items: [], appliedGiftCardFolio: null };
+    }
+  }
+
   function loginClient(identifier, pin) {
     const user = authenticate(identifier, pin);
     if (!user) {
       return { ok: false, error: 'Usuario o PIN incorrecto. Verifica tus credenciales.' };
     }
     if (user.rol === 'admin') {
-      createAdminHandoff(user.id);
-      return { ok: true, isAdmin: true, user };
+      return { ok: false, error: 'Usa el panel administrativo para cuentas de administrador.' };
     }
     state.activeClientUserId = user.id;
+    persistClientSession(user.id);
+    mergeGuestDataIntoUser(user);
+    persistState();
     return { ok: true, isAdmin: false, user };
   }
 
   function logoutClient() {
     state.activeClientUserId = null;
+    persistClientSession(null);
   }
 
   function getUserById(userId) {
@@ -667,6 +717,8 @@
     state.data.usuarios.push(newUser);
     if (opts.setActive !== false) {
       state.activeClientUserId = newUser.id;
+      persistClientSession(newUser.id);
+      mergeGuestDataIntoUser(newUser);
     }
     persistState();
     return { ok: true, user: newUser };
@@ -734,10 +786,6 @@
     if (target.rol === 'admin') {
       return { ok: false, error: 'No se puede eliminar la cuenta de administrador.' };
     }
-    const clients = state.data.usuarios.filter((u) => u.rol === 'cliente');
-    if (clients.length <= 1) {
-      return { ok: false, error: 'Debe existir al menos un cliente registrado en el sistema.' };
-    }
     state.data.usuarios = state.data.usuarios.filter((u) => u.id !== userId);
     if (!state.deletedUserIds.includes(userId)) {
       state.deletedUserIds.push(userId);
@@ -787,11 +835,26 @@
   }
 
   function getAdminSessionUser() {
+    if (state.activeAdminProfile && state.activeAdminUserId) {
+      return state.activeAdminProfile;
+    }
     if (!state.data || !state.activeAdminUserId) return null;
     return (
       state.data.usuarios.find((u) => u.id === state.activeAdminUserId && u.rol === 'admin') ||
       null
     );
+  }
+
+  function startAdminRuntimeSession(profile) {
+    if (!profile) return null;
+    state.activeAdminUserId = profile.id || 'U-ADMIN';
+    state.activeAdminProfile = {
+      id: state.activeAdminUserId,
+      nombre: profile.nombre || 'Administración Yademar',
+      correo: profile.correo || 'admin@yademar.ni',
+      rol: 'admin',
+    };
+    return state.activeAdminProfile;
   }
 
   function isAdminAuthenticated() {
@@ -810,11 +873,13 @@
       };
     }
     state.activeAdminUserId = user.id;
+    state.activeAdminProfile = null;
     return { ok: true, user };
   }
 
   function logoutAdmin() {
     state.activeAdminUserId = null;
+    state.activeAdminProfile = null;
     try {
       if (global.sessionStorage) global.sessionStorage.removeItem(ADMIN_HANDOFF_KEY);
     } catch (_) {
@@ -964,10 +1029,9 @@
     return true;
   }
 
-  // ---- Favoritos y Bolsa Aislada por Cliente ----
+  // ---- Favoritos y Bolsa (Invitado + Cliente VIP Aislado) ----
   function ensureActiveCartBucket() {
-    const uid = state.activeClientUserId;
-    if (!uid) return { items: [], appliedGiftCardFolio: null };
+    const uid = state.activeClientUserId || GUEST_BUCKET_KEY;
     if (!state.cartsByUserId[uid] || typeof state.cartsByUserId[uid] !== 'object') {
       state.cartsByUserId[uid] = { items: [], appliedGiftCardFolio: null };
     }
@@ -977,16 +1041,23 @@
     return state.cartsByUserId[uid];
   }
 
+  function getActiveFavorites() {
+    const user = getActiveClientUser();
+    if (user) {
+      return Array.isArray(user.favoritos) ? user.favoritos : [];
+    }
+    return Array.isArray(state.guestFavorites) ? state.guestFavorites : [];
+  }
+
   function toggleFavorite(prodId) {
     const user = getActiveClientUser();
-    if (!user) return false;
-    if (!Array.isArray(user.favoritos)) user.favoritos = [];
-    const idx = user.favoritos.indexOf(prodId);
+    const list = user ? (Array.isArray(user.favoritos) ? user.favoritos : (user.favoritos = [])) : state.guestFavorites;
+    const idx = list.indexOf(prodId);
     let added = false;
     if (idx >= 0) {
-      user.favoritos.splice(idx, 1);
+      list.splice(idx, 1);
     } else {
-      user.favoritos.push(prodId);
+      list.push(prodId);
       added = true;
     }
     persistState();
@@ -1146,11 +1217,33 @@
     persistState();
   }
 
-  // ---- Pedidos (con revalidación de stock, precios y descuento real de Gift Card) ----
+  function adjustGiftCardBalanceNio(folio, deltaNio) {
+    if (!state.data || !folio || !deltaNio) return false;
+    const target = normalizeCode(folio);
+    const rate = (state.data && state.data.config && state.data.config.tasaCambio) || 36.62;
+    let touched = false;
+    const applyDelta = (c) => {
+      if (normalizeCode(c.folio) !== target) return;
+      const maxMonto = Number(c.monto) || 0;
+      const prevSaldo = typeof c.saldoRestante === 'number' ? c.saldoRestante : maxMonto;
+      const deltaCur = c.moneda === 'US$' ? deltaNio / rate : deltaNio;
+      let nextSaldo = Math.round((prevSaldo + deltaCur) * 100) / 100;
+      nextSaldo = Math.max(0, Math.min(maxMonto, nextSaldo));
+      c.saldoRestante = nextSaldo <= 0.01 ? 0 : nextSaldo;
+      c.canjeada = c.saldoRestante <= 0.01;
+      touched = true;
+    };
+    (state.data.giftCards || []).forEach(applyDelta);
+    (state.data.usuarios || []).forEach((u) => (u.giftCards || []).forEach(applyDelta));
+    return touched;
+  }
+
+  // ---- Pedidos (Invitado + Cliente VIP, con revalidación de stock, envío y Gift Card) ----
   function recordOrder(orderPayload) {
+    if (!state.data) return { ok: false, error: 'Tienda no inicializada.' };
     const user = getActiveClientUser();
-    if (!user) return { ok: false, error: 'Debes validar tu sesión de cliente para confirmar el pedido.' };
-    if (!Array.isArray(user.pedidos)) user.pedidos = [];
+    if (user && !Array.isArray(user.pedidos)) user.pedidos = [];
+    if (!Array.isArray(state.data.guestOrders)) state.data.guestOrders = [];
 
     const rawItems = Array.isArray(orderPayload.items) ? deepClone(orderPayload.items) : [];
     if (rawItems.length === 0) {
@@ -1176,42 +1269,31 @@
           error: `Stock insuficiente para "${prod.nombre}". Solo hay ${prod.stock} unidad(es) disponibles.`,
         };
       }
-      // Sincronizar con el precio vigente del catálogo
       it.precio = prod.precio;
     }
 
     const subtotalNio = rawItems.reduce((sum, it) => sum + (Number(it.precio) || 0) * (Number(it.qty) || 1), 0);
+    // Una Tarjeta de Regalo no puede canjearse para comprar otra solicitud de Tarjeta de Regalo
+    const eligibleSubtotalNio = rawItems
+      .filter((it) => !it.esGiftCardSolicitud)
+      .reduce((sum, it) => sum + (Number(it.precio) || 0) * (Number(it.qty) || 1), 0);
 
-    // Validar y descontar folio Gift Card si aplica
     let discountNio = 0;
     let usedFolio = null;
     const liveGc = orderPayload.giftCardFolio
       ? findGiftCardByCode(orderPayload.giftCardFolio)
       : getAppliedGiftCard();
 
-    if (liveGc && getGiftCardStatus(liveGc) === 'Vigente') {
+    if (liveGc && getGiftCardStatus(liveGc) === 'Vigente' && eligibleSubtotalNio > 0) {
       const availNio = getGiftCardAvailableNio(liveGc);
-      discountNio = Math.min(subtotalNio, availNio);
+      discountNio = Math.min(eligibleSubtotalNio, availNio);
       usedFolio = liveGc.folio;
-
-      // Descontar saldo real del objeto Gift Card en state.data.usuarios
-      const rate = (state.data && state.data.config && state.data.config.tasaCambio) || 36.62;
-      const discountInCardCurrency = liveGc.moneda === 'US$' ? discountNio / rate : discountNio;
-      state.data.usuarios.forEach((u) => {
-        (u.giftCards || []).forEach((c) => {
-          if (normalizeCode(c.folio) === normalizeCode(liveGc.folio)) {
-            const prevSaldo = typeof c.saldoRestante === 'number' ? c.saldoRestante : Number(c.monto) || 0;
-            c.saldoRestante = Math.max(0, Math.round((prevSaldo - discountInCardCurrency) * 100) / 100);
-            if (c.saldoRestante <= 0.01) {
-              c.saldoRestante = 0;
-              c.canjeada = true;
-            }
-          }
-        });
-      });
+      adjustGiftCardBalanceNio(usedFolio, -discountNio);
     }
 
-    const totalNio = Math.max(0, subtotalNio - discountNio);
+    const shippingNio = Math.max(0, Math.round(Number(orderPayload.shippingNio) || 0));
+    const giftWrapNio = Math.max(0, Math.round(Number(orderPayload.giftWrapNio) || 0));
+    const totalNio = Math.max(0, subtotalNio - discountNio) + shippingNio + giftWrapNio;
 
     // Descontar stock real
     Object.keys(qtyByProd).forEach((pid) => {
@@ -1228,20 +1310,30 @@
       createdAt: new Date().toISOString(),
       items: rawItems,
       subtotalNio: Math.round(subtotalNio),
+      shippingNio,
+      giftWrapNio,
       descuentoGiftCardNio: Math.round(discountNio),
       giftCardFolio: usedFolio,
       totalNio: Math.round(totalNio),
-      clienteNombre: String(orderPayload.clienteNombre || user.nombre).trim(),
-      clienteTelefono: String(orderPayload.clienteTelefono || user.telefono || '').trim(),
-      clienteCorreo: user.correo,
+      clienteNombre: String(orderPayload.clienteNombre || (user && user.nombre) || 'Clienta Invitada').trim(),
+      clienteTelefono: String(orderPayload.clienteTelefono || (user && user.telefono) || '').trim(),
+      clienteCorreo: (user && user.correo) || String(orderPayload.clienteCorreo || 'invitada@yademar.local').trim(),
       entregaTipo: orderPayload.entregaTipo || 'Retiro en tienda',
+      metodoPago: String(orderPayload.metodoPago || 'Efectivo').trim(),
       direccionEntrega: String(orderPayload.direccionEntrega || '').trim(),
       notas: String(orderPayload.notas || '').trim(),
       estado: 'Enviado por WhatsApp',
       stockRestored: false,
+      giftCardRestored: false,
+      esInvitado: !user,
     };
 
-    user.pedidos.unshift(order);
+    if (user) {
+      user.pedidos.unshift(order);
+    } else {
+      state.data.guestOrders.unshift(order);
+    }
+
     if (orderPayload.clearCartAfter !== false) {
       const bucket = ensureActiveCartBucket();
       bucket.items = [];
@@ -1251,10 +1343,14 @@
     return { ok: true, order };
   }
 
+  function getGuestOrders() {
+    return (state.data && Array.isArray(state.data.guestOrders) ? state.data.guestOrders : []).slice();
+  }
+
   function getAllOrders() {
-    if (!state.data || !Array.isArray(state.data.usuarios)) return [];
+    if (!state.data) return [];
     const list = [];
-    state.data.usuarios.forEach((u) => {
+    (state.data.usuarios || []).forEach((u) => {
       (u.pedidos || []).forEach((p) => {
         list.push({
           ...p,
@@ -1262,6 +1358,14 @@
           clienteCorreo: p.clienteCorreo || u.correo,
           ownerId: u.id,
         });
+      });
+    });
+    (state.data.guestOrders || []).forEach((p) => {
+      list.push({
+        ...p,
+        clienteNombre: p.clienteNombre || 'Clienta Invitada',
+        clienteCorreo: p.clienteCorreo || 'Compra sin registro',
+        ownerId: GUEST_BUCKET_KEY,
       });
     });
     list.sort((a, b) => {
@@ -1277,39 +1381,59 @@
     return getAllOrders().find((o) => o.id === orderId) || null;
   }
 
+  function applyOrderStatusTransition(p, newStatus) {
+    const prevStatus = p.estado;
+    p.estado = String(newStatus || 'Confirmado');
+
+    if (p.estado === 'Cancelado' && prevStatus !== 'Cancelado') {
+      if (!p.stockRestored) {
+        (p.items || []).forEach((it) => {
+          if (it.esGiftCardSolicitud) return;
+          const prod = getProductById(it.id);
+          if (prod) {
+            prod.stock = (Number(prod.stock) || 0) + (Number(it.qty) || 1);
+            state.editedProducts[prod.id] = prod;
+          }
+        });
+        p.stockRestored = true;
+      }
+      if (!p.giftCardRestored && p.giftCardFolio && Number(p.descuentoGiftCardNio) > 0) {
+        adjustGiftCardBalanceNio(p.giftCardFolio, Number(p.descuentoGiftCardNio));
+        p.giftCardRestored = true;
+      }
+    } else if (p.estado !== 'Cancelado' && prevStatus === 'Cancelado') {
+      if (p.stockRestored) {
+        (p.items || []).forEach((it) => {
+          if (it.esGiftCardSolicitud) return;
+          const prod = getProductById(it.id);
+          if (prod) {
+            prod.stock = Math.max(0, (Number(prod.stock) || 0) - (Number(it.qty) || 1));
+            state.editedProducts[prod.id] = prod;
+          }
+        });
+        p.stockRestored = false;
+      }
+      if (p.giftCardRestored && p.giftCardFolio && Number(p.descuentoGiftCardNio) > 0) {
+        adjustGiftCardBalanceNio(p.giftCardFolio, -Number(p.descuentoGiftCardNio));
+        p.giftCardRestored = false;
+      }
+    }
+  }
+
   function updateOrderStatus(orderId, newStatus) {
     if (!state.data) return false;
     let updated = false;
-    state.data.usuarios.forEach((u) => {
+    (state.data.usuarios || []).forEach((u) => {
       (u.pedidos || []).forEach((p) => {
         if (p.id !== orderId) return;
-        const prevStatus = p.estado;
-        p.estado = String(newStatus || 'Confirmado');
-
-        // Restaurar inventario si se cancela un pedido
-        if (p.estado === 'Cancelado' && prevStatus !== 'Cancelado' && !p.stockRestored) {
-          (p.items || []).forEach((it) => {
-            if (it.esGiftCardSolicitud) return;
-            const prod = getProductById(it.id);
-            if (prod) {
-              prod.stock = (Number(prod.stock) || 0) + (Number(it.qty) || 1);
-              state.editedProducts[prod.id] = prod;
-            }
-          });
-          p.stockRestored = true;
-        } else if (p.estado !== 'Cancelado' && prevStatus === 'Cancelado' && p.stockRestored) {
-          (p.items || []).forEach((it) => {
-            if (it.esGiftCardSolicitud) return;
-            const prod = getProductById(it.id);
-            if (prod) {
-              prod.stock = Math.max(0, (Number(prod.stock) || 0) - (Number(it.qty) || 1));
-              state.editedProducts[prod.id] = prod;
-            }
-          });
-          p.stockRestored = false;
-        }
+        applyOrderStatusTransition(p, newStatus);
         updated = true;
       });
+    });
+    (state.data.guestOrders || []).forEach((p) => {
+      if (p.id !== orderId) return;
+      applyOrderStatusTransition(p, newStatus);
+      updated = true;
     });
     if (updated) persistState();
     return updated;
@@ -1317,13 +1441,18 @@
 
   // ---- Tarjetas de Regalo ----
   function getAllGiftCards() {
-    if (!state.data || !Array.isArray(state.data.usuarios)) return [];
+    if (!state.data) return [];
+    const seen = new Set();
     const cards = [];
-    state.data.usuarios.forEach((u) => {
-      (u.giftCards || []).forEach((gc) => {
-        const norm = normalizeGiftCard(gc);
-        cards.push({ ...norm, emitidaPor: u.nombre, ownerId: u.id });
-      });
+    const pushCard = (gc, emitidaPor, ownerId) => {
+      const norm = normalizeGiftCard(gc);
+      if (seen.has(norm.folio)) return;
+      seen.add(norm.folio);
+      cards.push({ ...norm, emitidaPor: emitidaPor || 'Administración Yademar', ownerId: ownerId || 'ADMIN' });
+    };
+    (state.data.giftCards || []).forEach((gc) => pushCard(gc, 'Administración Yademar', 'ADMIN'));
+    (state.data.usuarios || []).forEach((u) => {
+      (u.giftCards || []).forEach((gc) => pushCard(gc, u.nombre, u.id));
     });
     cards.sort((a, b) => parseFolioNumber(b.folio) - parseFolioNumber(a.folio));
     return cards;
@@ -1336,7 +1465,7 @@
   }
 
   function getNextFolio() {
-    const current = (state.data && state.data.config && state.data.config.ultimoFolio) || 1;
+    const current = (state.data && state.data.config && state.data.config.ultimoFolio) || 0;
     const cards = getAllGiftCards();
     const maxFromCards = cards.reduce((m, c) => Math.max(m, parseFolioNumber(c.folio)), 0);
     return formatFolio(Math.max(current, maxFromCards) + 1);
@@ -1344,15 +1473,10 @@
 
   function recordGiftCard(cardData) {
     if (!state.data) return null;
-    const adminUser =
-      getAdminSessionUser() ||
-      state.data.usuarios.find((u) => u.rol === 'admin') ||
-      state.data.usuarios[0];
-    if (!adminUser) return null;
-    if (!Array.isArray(adminUser.giftCards)) adminUser.giftCards = [];
+    if (!Array.isArray(state.data.giftCards)) state.data.giftCards = [];
 
     const folioClean = normalizeCode(cardData.folio || getNextFolio());
-    const montoVal = Math.max(10, Number(cardData.monto) || 1100);
+    const montoVal = Math.max(10, Number(cardData.monto) || 1500);
     const entry = {
       folio: folioClean,
       monto: montoVal,
@@ -1369,13 +1493,13 @@
       fechaEmision: cardData.fechaEmision || todayISO(),
     };
 
-    const existingIdx = adminUser.giftCards.findIndex(
+    const existingIdx = state.data.giftCards.findIndex(
       (c) => normalizeCode(c.folio) === folioClean
     );
     if (existingIdx >= 0) {
-      adminUser.giftCards[existingIdx] = entry;
+      state.data.giftCards[existingIdx] = entry;
     } else {
-      adminUser.giftCards.unshift(entry);
+      state.data.giftCards.unshift(entry);
     }
 
     const num = parseFolioNumber(folioClean);
@@ -1391,7 +1515,12 @@
     if (!state.data) return false;
     const target = normalizeCode(folio);
     let removed = false;
-    state.data.usuarios.forEach((u) => {
+    if (Array.isArray(state.data.giftCards)) {
+      const beforeTop = state.data.giftCards.length;
+      state.data.giftCards = state.data.giftCards.filter((c) => normalizeCode(c.folio) !== target);
+      if (state.data.giftCards.length < beforeTop) removed = true;
+    }
+    (state.data.usuarios || []).forEach((u) => {
       if (!Array.isArray(u.giftCards)) return;
       const before = u.giftCards.length;
       u.giftCards = u.giftCards.filter((c) => normalizeCode(c.folio) !== target);
@@ -1625,13 +1754,18 @@
     updateActiveClientProfile,
     saveClientUserByAdmin,
     deleteClientUser,
+    getActiveFavorites,
     toggleFavorite,
     // Admin
     consumeAdminHandoff,
     getAdminSessionUser,
+    startAdminRuntimeSession,
     isAdminAuthenticated,
     loginAdmin,
     logoutAdmin,
+    // Helpers
+    normalizeText,
+    getGuestOrders,
     // Moneda
     getCurrency,
     setCurrency,

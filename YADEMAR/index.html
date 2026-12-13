@@ -5,7 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yademar — Boutique &amp; Tienda Online | Chinandega</title>
   <meta name="description" content="Yademar Boutique &amp; Tienda Online en Chinandega. Moda de temporada para dama y caballero, pedidos directos por WhatsApp (8956-3257) y Tarjetas de Regalo oficiales.">
+  <meta property="og:title" content="Yademar — Boutique &amp; Tienda Online | Chinandega">
+  <meta property="og:description" content="Vestidos, conjuntos y sastrería casual para dama y caballero en Chinandega. Reserva tu talla por WhatsApp al 8956-3257 o solicita tu Tarjeta de Regalo.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ClothingStore",
+      "name": "Yademar Boutique & Tienda Online",
+      "description": "Boutique de moda para dama y caballero en Chinandega, Nicaragua. Venta presencial, envíos locales y Tarjetas de Regalo oficiales.",
+      "telephone": "+50589563257",
+      "priceRange": "C$790 - C$2,250",
+      "openingHours": "Mo-Sa 09:00-18:30",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "De la trasera del Calvario 2 ½ c. al este",
+        "addressLocality": "Chinandega",
+        "postalCode": "25000",
+        "addressCountry": "NI"
+      },
+      "sameAs": [
+        "https://www.instagram.com/yademar5/",
+        "https://www.facebook.com/Yademar-Tienda-Online-231953607295655"
+      ]
+    }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +49,9 @@
 <body>
 
   <!-- ============================================================
-       PANTALLA EDITORIAL DE VALIDACIÓN BOUTIQUE (Se solicita en cada acceso)
+       ACCESO OPCIONAL CLUB VIP (No bloquea la tienda)
        ============================================================ -->
-  <section id="ydUserAccessGate" class="yd-boutique-gate">
+  <section id="ydUserAccessGate" class="yd-boutique-gate d-none" aria-hidden="true">
     <div class="yd-boutique-gate-shell">
       <div class="row g-0">
         <!-- Columna Editorial Lookbook (Visible en tablet/escritorio) -->
@@ -50,11 +77,11 @@
           <div class="text-center mb-4">
             <img src="logo.jpg" alt="Logo Yademar" class="yd-brand-logo mb-3" style="width: 68px; height: 68px;">
             <div class="yd-eyebrow justify-content-center mb-1">
-              <i class="bi bi-bag-heart-fill"></i> Acceso a Tienda Boutique
+              <i class="bi bi-bag-heart-fill"></i> Club VIP Yademar
             </div>
-            <h1 class="h3 font-display fw-bold mb-1">Bienvenido a Yademar</h1>
+            <h2 class="h3 font-display fw-bold mb-1">Bienvenida a Yademar</h2>
             <p class="small text-muted mb-0">
-              Inicia sesión o regístrate en segundos para guardar tus favoritos y confirmar pedidos.
+              Inicia sesión o regístrate gratis para guardar tus favoritos y consultar tus pedidos en segundos.
             </p>
           </div>
 
@@ -143,13 +170,10 @@
         </div>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top small">
-        <a href="../index.html" class="text-decoration-none text-muted">
-          <i class="bi bi-arrow-left me-1"></i> Portal Principal
-        </a>
-        <a href="admin.html" class="text-decoration-none fw-semibold text-danger">
-          <i class="bi bi-shield-lock me-1"></i> Acceso Administrador
-        </a>
+      <div class="d-flex justify-content-center align-items-center mt-4 pt-3 border-top small">
+        <button type="button" class="btn btn-link btn-sm text-decoration-none text-muted" id="btnSkipGateGuest">
+          <i class="bi bi-arrow-left me-1"></i> Continuar explorando como invitada
+        </button>
       </div>
         </div>
       </div>
@@ -157,26 +181,26 @@
   </section>
 
   <!-- ============================================================
-       TIENDA VISTA CLIENTE (Oculta hasta validar usuario)
+       TIENDA VISTA CLIENTE (Abierta libremente en Modo Invitado + Club VIP)
        ============================================================ -->
-  <div id="ydClientApp" class="d-none">
+  <div id="ydClientApp">
 
   <!-- Barra de Información Superior -->
   <div class="yd-topbar py-2">
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex flex-wrap align-items-center gap-3">
-        <span class="d-none d-md-inline"><i class="bi bi-geo-alt-fill text-danger me-1"></i> De la trasera del Calvario 2 ½ c. al este, Chinandega</span>
+        <span class="d-none d-md-inline"><i class="bi bi-geo-alt-fill text-danger me-1"></i> De la trasera del Calvario 2 ½ c. al este, Chinandega &bull; Envío gratis en pedidos desde C$2,200</span>
         <span class="d-none d-md-inline opacity-50">|</span>
-        <a href="https://wa.me/50589563257?text=Hola%20Yademar%2C%20deseo%20hacer%20una%20consulta" target="_blank" rel="noopener" class="yd-phone-link" data-phone="8956-3257">
-          <i class="bi bi-whatsapp text-success me-1"></i> Pedidos: <strong>8956-3257</strong>
+        <a href="https://wa.me/50589563257?text=Hola%20Yademar%2C%20deseo%20asesor%C3%ADa%20sobre%20prendas" target="_blank" rel="noopener" class="yd-phone-link" data-phone="8956-3257">
+          <i class="bi bi-whatsapp text-success me-1"></i> Asesoría: <strong>8956-3257</strong>
         </a>
       </div>
       <div class="d-flex align-items-center gap-3">
         <a href="https://www.instagram.com/yademar5/" target="_blank" rel="noopener" aria-label="Instagram Yademar">
           <i class="bi bi-instagram me-1"></i>@yademar5
         </a>
-        <a href="../index.html" class="opacity-75 d-none d-sm-inline">
-          <i class="bi bi-grid-1x2 me-1"></i>Portal
+        <a href="https://www.facebook.com/Yademar-Tienda-Online-231953607295655" target="_blank" rel="noopener" class="d-none d-sm-inline" aria-label="Facebook Yademar">
+          <i class="bi bi-facebook me-1"></i>Facebook
         </a>
       </div>
     </div>
@@ -201,9 +225,9 @@
             <button type="button" class="yd-currency-btn" data-currency="USD">US$</button>
           </div>
 
-          <button type="button" class="yd-icon-pill" data-bs-toggle="modal" data-bs-target="#ydAccountModal" id="btnOpenAccount" aria-label="Mi cuenta cliente">
+          <button type="button" class="yd-icon-pill" data-bs-toggle="modal" data-bs-target="#ydAccountModal" id="btnOpenAccount" aria-label="Club VIP y mi cuenta">
             <i class="bi bi-person-circle"></i>
-            <span class="d-none d-md-inline" id="navUserLabel">Cliente</span>
+            <span class="d-none d-md-inline" id="navUserLabel">Club VIP</span>
           </button>
 
           <button type="button" class="yd-icon-pill" data-bs-toggle="offcanvas" data-bs-target="#ydBagOffcanvas" aria-controls="ydBagOffcanvas" id="btnOpenBag" aria-label="Bolsa de compras">
@@ -330,14 +354,15 @@
           <button type="button" class="yd-quick-shop-chip is-active" data-quick-term=""><i class="bi bi-grid"></i> Todo</button>
           <button type="button" class="yd-quick-shop-chip" data-quick-term="vestido"><i class="bi bi-stars"></i> Vestidos</button>
           <button type="button" class="yd-quick-shop-chip" data-quick-term="conjunto"><i class="bi bi-layers"></i> Conjuntos</button>
-          <button type="button" class="yd-quick-shop-chip" data-quick-term="camisa"><i class="bi bi-person-standing"></i> Camisas</button>
-          <button type="button" class="yd-quick-shop-chip" data-quick-term="pantalón"><i class="bi bi-rulers"></i> Pantalones</button>
+          <button type="button" class="yd-quick-shop-chip" data-quick-term="blusa"><i class="bi bi-flower1"></i> Blusas y Blazers</button>
+          <button type="button" class="yd-quick-shop-chip" data-quick-term="camisa"><i class="bi bi-person-standing"></i> Camisas y Polos</button>
+          <button type="button" class="yd-quick-shop-chip" data-quick-term="pantalon"><i class="bi bi-rulers"></i> Pantalones</button>
           <a href="#tarjeta-regalo" class="yd-quick-shop-chip text-decoration-none"><i class="bi bi-gift-fill text-danger"></i> Tarjetas de Regalo</a>
         </div>
 
         <!-- Barra de Filtros Responsiva Bootstrap 5 -->
         <div class="yd-filter-bar mb-4">
-          <div class="row g-3 align-items-center">
+          <div class="row g-2 g-md-3 align-items-center">
             <div class="col-12 col-lg-5">
               <div class="d-flex flex-wrap gap-2" id="ydCategoryPills" role="group" aria-label="Filtrar por categoría">
                 <button type="button" class="yd-filter-pill is-active" data-cat="todos" aria-pressed="true">Todo</button>
@@ -348,18 +373,29 @@
                 </button>
               </div>
             </div>
-            <div class="col-12 col-sm-6 col-lg-4">
+            <div class="col-12 col-sm-5 col-lg-3">
               <div class="input-group">
                 <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
                 <input type="search" class="form-control border-start-0" id="ydSearchInput" aria-label="Buscar prenda en el catálogo" placeholder="Buscar vestido, camisa, lino...">
               </div>
             </div>
-            <div class="col-12 col-sm-6 col-lg-3">
+            <div class="col-6 col-sm-3 col-lg-2">
+              <select class="form-select" id="ydSizeSelect" aria-label="Filtrar por talla">
+                <option value="todas">Talla: Todas</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="30-38">Cintura 30–38</option>
+              </select>
+            </div>
+            <div class="col-6 col-sm-4 col-lg-2">
               <select class="form-select" id="ydSortSelect" aria-label="Ordenar prendas">
                 <option value="destacados">Orden: Destacados</option>
-                <option value="precio-asc">Precio: Menor a mayor</option>
-                <option value="precio-desc">Precio: Mayor a menor</option>
-                <option value="nombre">Nombre: A - Z</option>
+                <option value="precio-asc">Menor precio</option>
+                <option value="precio-desc">Mayor precio</option>
+                <option value="nombre">Nombre A - Z</option>
               </select>
             </div>
           </div>
@@ -421,7 +457,7 @@
 
                   <div class="row g-2 align-items-end my-auto position-relative" style="z-index:2;">
                     <div class="col-5">
-                      <div class="yd-gc-amount-box" id="sampleAmount">C$1,100</div>
+                      <div class="yd-gc-amount-box" id="sampleAmount">C$1,500</div>
                       <div class="mt-1" style="font-size:0.65rem; opacity:0.82;">
                         Válida en tienda física y Online.
                       </div>
@@ -462,16 +498,16 @@
 
               <form id="clientGiftRequestForm" class="row g-3">
                 <div class="col-12">
-                  <label for="reqGiftAmount" class="form-label small fw-semibold mb-1">Monto sugerido (Córdobas C$)</label>
+                  <label for="reqGiftAmount" class="form-label small fw-semibold mb-1">Monto sugerido (Córdobas C$ &bull; también cotizable en US$)</label>
                   <div class="d-flex flex-wrap gap-2 mb-2" id="samplePresetWrap">
-                    <button type="button" class="yd-filter-pill" data-preset="500">C$500</button>
-                    <button type="button" class="yd-filter-pill is-active" data-preset="1100">C$1,100</button>
-                    <button type="button" class="yd-filter-pill" data-preset="1500">C$1,500</button>
-                    <button type="button" class="yd-filter-pill" data-preset="2500">C$2,500</button>
+                    <button type="button" class="yd-filter-pill" data-preset="1000">C$1,000</button>
+                    <button type="button" class="yd-filter-pill is-active" data-preset="1500">C$1,500</button>
+                    <button type="button" class="yd-filter-pill" data-preset="2200">C$2,200</button>
+                    <button type="button" class="yd-filter-pill" data-preset="3500">C$3,500</button>
                   </div>
                   <div class="input-group">
                     <span class="input-group-text">C$</span>
-                    <input type="number" class="form-control" id="reqGiftAmount" min="200" step="1" value="1100" required>
+                    <input type="number" class="form-control" id="reqGiftAmount" min="200" step="1" value="1500" required>
                   </div>
                   <small class="text-muted d-none" id="reqGiftUsdRef"></small>
                 </div>
@@ -607,10 +643,17 @@
                     </div>
                   </li>
                   <li class="d-flex gap-3">
+                    <i class="bi bi-clock text-danger fs-5"></i>
+                    <div>
+                      <div class="fw-bold small">Horarios de Tienda</div>
+                      <div class="small text-muted">Lunes a Sábado: 9:00 AM – 6:30 PM &bull; Atención WhatsApp continua</div>
+                    </div>
+                  </li>
+                  <li class="d-flex gap-3">
                     <i class="bi bi-credit-card-2-front text-dark fs-5"></i>
                     <div>
-                      <div class="fw-bold small">Pagos &amp; Cambios</div>
-                      <div class="small text-muted">Efectivo (C$/US$), transferencia bancaria y cambio de talla sujeto a disponibilidad en tienda.</div>
+                      <div class="fw-bold small">Pagos, Envíos y Cambios</div>
+                      <div class="small text-muted">Efectivo (C$/US$), transferencia BAC/Lafise/Banpro y tarjeta en tienda. Envío Chinandega C$80 (gratis desde C$2,200) y departamental C$150. Cambios de talla dentro de 5 días con etiqueta original.</div>
                     </div>
                   </li>
                 </ul>
@@ -675,10 +718,11 @@
         </div>
 
         <div class="col-lg-2">
-          <div class="fw-bold text-white small text-uppercase mb-2">Accesos</div>
-          <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
-            <li><a href="admin.html"><i class="bi bi-shield-lock me-1"></i> Panel Administrador</a></li>
-            <li><a href="../index.html"><i class="bi bi-grid-1x2 me-1"></i> Portal Principal</a></li>
+          <div class="fw-bold text-white small text-uppercase mb-2">Atención</div>
+          <ul class="list-unstyled d-flex flex-column gap-2 small mb-0 text-white-50">
+            <li><i class="bi bi-clock me-1 text-danger"></i> Lun–Sáb 9:00 AM–6:30 PM</li>
+            <li><i class="bi bi-truck me-1 text-danger"></i> Envíos en Chinandega y todo el país</li>
+            <li><i class="bi bi-arrow-repeat me-1 text-danger"></i> Cambios hasta 5 días</li>
           </ul>
         </div>
       </div>
@@ -718,8 +762,34 @@
               <p class="small text-muted mb-3" id="qvDesc"></p>
 
               <div class="mb-3">
-                <label class="form-label small fw-bold mb-1">Talla disponible</label>
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <label class="form-label small fw-bold mb-0">Talla disponible <span class="fw-normal text-muted" id="qvSizeSelectedLabel"></span></label>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-danger text-decoration-none fw-semibold" id="btnToggleSizeGuide">
+                    <i class="bi bi-rulers me-1"></i>Guía de tallas
+                  </button>
+                </div>
                 <div class="d-flex flex-wrap gap-2" id="qvSizes"></div>
+                <div class="mt-2 p-2 rounded-3 bg-light border small d-none" id="qvSizeGuideBox">
+                  <div class="fw-bold mb-1">Referencia Boutique (cm)</div>
+                  <div class="row g-2" style="font-size:0.75rem;">
+                    <div class="col-6">
+                      <div class="fw-semibold text-danger">Dama</div>
+                      <div>XS: Busto 82 · Cintura 64</div>
+                      <div>S: Busto 86 · Cintura 68</div>
+                      <div>M: Busto 92 · Cintura 74</div>
+                      <div>L: Busto 98 · Cintura 80</div>
+                      <div>XL: Busto 104 · Cintura 86</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="fw-semibold text-dark">Caballero</div>
+                      <div>S (30): Pecho 92 · Cintura 76</div>
+                      <div>M (32): Pecho 98 · Cintura 81</div>
+                      <div>L (34): Pecho 104 · Cintura 86</div>
+                      <div>XL (36): Pecho 110 · Cintura 92</div>
+                      <div>XXL (38): Pecho 116 · Cintura 98</div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="row g-2 align-items-end mb-3">
@@ -736,15 +806,30 @@
                   </div>
                 </div>
               </div>
+
+              <div class="small text-muted bg-light rounded-3 px-2 py-2 border mb-2" style="font-size:0.76rem;">
+                <i class="bi bi-arrow-repeat text-danger me-1"></i>
+                Cambio de talla dentro de <strong>5 días</strong> con etiqueta original &bull; Retiro en tienda gratis.
+              </div>
+
+              <div class="d-none mb-2" id="qvLookWrap">
+                <div class="small fw-bold mb-1"><i class="bi bi-stars text-danger me-1"></i>Completa tu look</div>
+                <div class="d-flex flex-wrap gap-2" id="qvLookItems"></div>
+              </div>
             </div>
 
             <div class="d-grid gap-2 pt-3 border-top">
               <button type="button" class="btn btn-yd-primary" id="btnQvAddToBag">
                 <i class="bi bi-bag-plus me-1"></i> Agregar a mi Bolsa
               </button>
-              <a href="#" target="_blank" rel="noopener" class="btn btn-yd-outline btn-sm" id="btnQvWhatsApp">
-                <i class="bi bi-whatsapp text-success me-1"></i> Consultar esta prenda por WhatsApp
-              </a>
+              <div class="d-flex gap-2">
+                <a href="#" target="_blank" rel="noopener" class="btn btn-yd-outline btn-sm flex-fill" id="btnQvWhatsApp">
+                  <i class="bi bi-whatsapp text-success me-1"></i> Asesoría de talla
+                </a>
+                <a href="#" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm" id="btnQvShare" title="Compartir enlace de esta prenda por WhatsApp">
+                  <i class="bi bi-share me-1"></i> Compartir
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -760,23 +845,26 @@
       <div class="modal-content border-0 rounded-4">
         <div class="modal-header border-bottom">
           <div>
-            <h5 class="modal-title font-display fw-bold" id="accModalTitle">Mi Cuenta Cliente</h5>
-            <small class="text-muted">Favoritos e historial de pedidos en Yademar</small>
+            <h5 class="modal-title font-display fw-bold" id="accModalTitle">Club VIP Yademar</h5>
+            <small class="text-muted">Favoritos, historial de pedidos y beneficios</small>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
 
         <div class="modal-body">
-          <!-- Perfil Cliente Activo -->
+          <!-- Perfil Activo -->
           <div class="p-3 rounded-3 bg-light border mb-3 d-flex align-items-center justify-content-between gap-2">
             <div>
-              <span class="badge text-bg-secondary rounded-pill mb-1">Sesión Cliente</span>
-              <div class="fw-bold" id="accActiveName">Isabella Castro</div>
-              <small class="text-muted" id="accActiveEmail">cliente@yademar.ni</small>
+              <span class="badge text-bg-danger rounded-pill mb-1" id="accStatusBadge">Modo Invitada</span>
+              <div class="fw-bold" id="accActiveName">Exploración Libre</div>
+              <small class="text-muted" id="accActiveEmail">Regístrate gratis para acceso anticipado a nuevos ingresos</small>
             </div>
             <div class="text-end small">
               <div><strong id="accStatFavs">0</strong> favoritos</div>
               <div><strong id="accStatOrders">0</strong> pedidos</div>
+              <button type="button" class="btn btn-link btn-sm p-0 text-success text-decoration-none mt-1" id="btnShareFavs">
+                <i class="bi bi-whatsapp"></i> Enviar favs
+              </button>
             </div>
           </div>
 
@@ -837,8 +925,8 @@
             <div class="tab-pane fade" id="tabCliSwitch" role="tabpanel">
               <form id="clientLoginForm" class="d-flex flex-column gap-3">
                 <div>
-                  <label for="cliLoginId" class="form-label small fw-semibold">Correo o usuario</label>
-                  <input type="text" class="form-control" id="cliLoginId" placeholder="cliente@yademar.ni" required>
+                  <label for="cliLoginId" class="form-label small fw-semibold">Correo electrónico</label>
+                  <input type="text" class="form-control" id="cliLoginId" placeholder="tu@correo.com" required>
                 </div>
                 <div>
                   <label for="cliLoginPin" class="form-label small fw-semibold">PIN de acceso</label>
@@ -899,12 +987,10 @@
         </div>
 
         <div class="modal-footer bg-light justify-content-between flex-wrap gap-2">
-          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="btnClientLogout">
-            <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill d-none" id="btnClientLogout">
+            <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión VIP
           </button>
-          <a href="admin.html" class="btn btn-sm btn-outline-dark rounded-pill">
-            <i class="bi bi-shield-lock me-1"></i> Panel Administrador
-          </a>
+          <span class="small text-muted">Compra segura y directa en Chinandega</span>
         </div>
       </div>
     </div>
@@ -929,15 +1015,33 @@
 
       <!-- Bloque Inferior (oculto cuando la bolsa está vacía) -->
       <div class="border-top pt-3 mt-3 d-none" id="ydBagFooter">
+        <!-- Barra de Progreso Envío Gratis Chinandega -->
+        <div class="p-2 rounded-3 bg-light border mb-3 small" id="bagFreeShipBarWrap">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span id="bagFreeShipText" class="fw-semibold text-dark">Te faltan C$2,200 para envío gratis en Chinandega</span>
+          </div>
+          <div class="progress" style="height: 6px;">
+            <div class="progress-bar bg-danger" id="bagFreeShipBar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+
         <label for="bagGiftCodeInput" class="form-label small fw-semibold mb-1">
           <i class="bi bi-gift text-danger me-1"></i>¿Tienes una Tarjeta de Regalo oficial?
         </label>
         <div class="input-group input-group-sm mb-2">
-          <input type="text" class="form-control" id="bagGiftCodeInput" placeholder="Ej. N°0001">
+          <input type="text" class="form-control" id="bagGiftCodeInput" placeholder="Ej. N°0024">
           <button class="btn btn-dark" type="button" id="btnApplyBagGift">Validar</button>
         </div>
         <div class="small text-success fw-semibold d-none mb-2" id="bagGiftAppliedMsg"></div>
         <div class="small text-danger d-none mb-2" id="bagGiftErrorMsg"></div>
+
+        <!-- Opción de Empaque Boutique Regalo -->
+        <div class="form-check form-switch mb-2 small">
+          <input class="form-check-input" type="checkbox" id="bagGiftWrapCheck">
+          <label class="form-check-label fw-semibold" for="bagGiftWrapCheck">
+            Caja Boutique de Regalo + Dedicatoria (<span id="bagGiftWrapPriceLabel">+C$120</span>)
+          </label>
+        </div>
 
         <!-- Totales -->
         <div class="bg-light rounded-3 p-3 border mb-3 small">
@@ -945,12 +1049,20 @@
             <span class="text-muted">Subtotal</span>
             <strong id="bagSubtotal">C$0</strong>
           </div>
+          <div class="d-flex justify-content-between mb-1 d-none" id="bagGiftWrapRow">
+            <span class="text-muted">Caja Regalo Boutique</span>
+            <strong id="bagGiftWrapVal">+C$120</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Envío (<span id="bagShippingEtaLabel">Retiro en tienda</span>)</span>
+            <strong id="bagShippingVal">Gratis</strong>
+          </div>
           <div class="d-flex justify-content-between mb-1 text-success d-none" id="bagDiscountRow">
             <span>Crédito Gift Card (<span id="bagDiscountFolio"></span>)</span>
             <strong id="bagDiscountVal">-C$0</strong>
           </div>
           <div class="d-flex justify-content-between pt-2 mt-2 border-top fs-6">
-            <span class="fw-bold">Total estimado</span>
+            <span class="fw-bold">Total</span>
             <strong class="text-danger" id="bagTotal">C$0</strong>
           </div>
         </div>
@@ -969,17 +1081,25 @@
             <div class="col-6">
               <label for="bagDeliveryType" class="form-label small fw-semibold mb-1">Entrega</label>
               <select class="form-select form-select-sm" id="bagDeliveryType">
-                <option value="Retiro en tienda">Retiro en tienda</option>
-                <option value="Envío Chinandega">Envío en Chinandega</option>
-                <option value="Envío departamental">Envío departamental</option>
+                <option value="Retiro en tienda">Retiro en tienda (Gratis)</option>
+                <option value="Envío Chinandega">Chinandega (C$80 · Mismo día)</option>
+                <option value="Envío departamental">Departamental (C$150 · 24–48h)</option>
               </select>
             </div>
-            <div class="col-6" id="bagDeliveryAddressWrap">
+            <div class="col-6">
+              <label for="bagPaymentMethod" class="form-label small fw-semibold mb-1">Método de pago</label>
+              <select class="form-select form-select-sm" id="bagPaymentMethod">
+                <option value="Efectivo (C$ o US$)">Efectivo (C$ / US$)</option>
+                <option value="Transferencia BAC / Lafise / Banpro">Transferencia BAC / Lafise / Banpro</option>
+                <option value="Tarjeta en tienda física">Tarjeta en tienda</option>
+              </select>
+            </div>
+            <div class="col-12" id="bagDeliveryAddressWrap">
               <label for="bagDeliveryAddress" class="form-label small fw-semibold mb-1" id="bagDeliveryAddressLabel">Ref. (opcional)</label>
               <input type="text" class="form-control form-control-sm" id="bagDeliveryAddress" placeholder="Opcional en retiro">
             </div>
             <div class="col-12">
-              <input type="text" class="form-control form-control-sm" id="bagOrderNotes" aria-label="Notas opcionales del pedido" placeholder="Nota opcional (horario, empaque regalo...)">
+              <input type="text" class="form-control form-control-sm" id="bagOrderNotes" aria-label="Notas opcionales del pedido" placeholder="Nota opcional (horario preferido, dedicatoria...)">
             </div>
           </div>
 

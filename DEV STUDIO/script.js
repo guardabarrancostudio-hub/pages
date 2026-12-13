@@ -205,14 +205,21 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="terminal-line">&bull; Cobertura: Nicaragua y Centroamérica</div>
       `,
       hub: () => `
-        <div class="terminal-line t-info">[ECOSISTEMA DIGITAL] Red de Negocios y Plataformas:</div>
-        <div class="terminal-line">&bull; <a href="../index.html" style="color:#7DD3FC; text-decoration:underline;">Portal Hub Maestro</a> (Directorio y Búsqueda Global)</div>
-        <div class="terminal-line">&bull; <a href="../GUARDABARRANCO%20STUDIO/index.html" style="color:#7DD3FC; text-decoration:underline;">Guardabarranco Studio</a> (Marketing 360°, Dron 4K y Branding)</div>
-        <div class="terminal-line">&bull; <a href="../CONSTRUCTORA%20RS/index.html" style="color:#7DD3FC; text-decoration:underline;">Construcciones R&amp;S</a> (Obras Civiles, Estructuras y Techos)</div>
-        <div class="terminal-line">&bull; <a href="../TALLER%20DON%20CHUNGO/index.html" style="color:#7DD3FC; text-decoration:underline;">Taller Don Chungo</a> (Mecánica de Motos Especializada)</div>
-        <div class="terminal-line">&bull; <a href="../VETERINARIA%20LA%20VIRGEN/index.html" style="color:#7DD3FC; text-decoration:underline;">Veterinaria La Virgen</a> (Salud Animal y Ganadería)</div>
+        <div class="terminal-line t-info">[ECOSISTEMA DE INGENIERÍA Y MARCA]</div>
+        <div class="terminal-line">&bull; <a href="soluciones-software.html" style="color:#7DD3FC; text-decoration:underline;">Soluciones Empresariales</a> (8 Familias de Software)</div>
+        <div class="terminal-line">&bull; <a href="blueprints.html" style="color:#7DD3FC; text-decoration:underline;">Dossier Técnico SLA</a> (Arquitecturas de Referencia)</div>
+        <div class="terminal-line">&bull; <a href="../GUARDABARRANCO%20STUDIO/index.html" style="color:#7DD3FC; text-decoration:underline;">Guardabarranco Studio</a> (División Creativa, Branding y Pauta 4K)</div>
       `
     };
+    commands.ayuda = commands.help;
+    commands.soluciones = commands.types;
+    commands.industrias = commands.industries;
+    commands.catalogo = commands.catalog;
+    commands.cotizar = commands.quote;
+    commands.entrevista = commands.quote;
+    commands.seguridad = commands.security;
+    commands.casos = commands.cases;
+    commands.contacto = commands.contact;
 
     terminalInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -224,10 +231,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Print input line
         const cmdEcho = document.createElement('div');
         cmdEcho.className = 'terminal-line';
-        cmdEcho.innerHTML = `<span class="t-prompt" style="color: #38BDF8;">devstudio&gt;</span> <span class="t-cmd">${cmdRaw}</span>`;
+        cmdEcho.innerHTML = `<span class="t-prompt" style="color: #38BDF8;">devstudio&gt;</span> <span class="t-cmd">${escapeHtml(cmdRaw)}</span>`;
         terminalOutput.appendChild(cmdEcho);
 
-        if (cmdRaw === 'clear') {
+        if (cmdRaw === 'clear' || cmdRaw === 'limpiar') {
           terminalOutput.innerHTML = '';
           return;
         }
@@ -238,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
           resLine.innerHTML = handler();
         } else {
           resLine.className = 'terminal-line t-silver';
-          resLine.innerHTML = `Command not recognized: <span style="color:#FF5F56;">${cmdRaw}</span>. Type <span style="color:#FFF; font-weight:700;">help</span> to inspect valid commands.`;
+          resLine.innerHTML = `Comando no reconocido: <span style="color:#FF5F56;">${escapeHtml(cmdRaw)}</span>. Escribe <span style="color:#FFF; font-weight:700;">ayuda</span> o <span style="color:#FFF; font-weight:700;">help</span> para ver los comandos válidos.`;
         }
         terminalOutput.appendChild(resLine);
         terminalOutput.scrollTop = terminalOutput.scrollHeight;
@@ -307,24 +314,54 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnExportSpecEmail = document.getElementById('btnExportSpecEmail');
 
   const stackPresets = {
-    erp: '.NET 9 C# + PostgreSQL 16 + React',
+    erp: '.NET 9 C# + PostgreSQL 16 + React 19',
     web: 'Next.js 15 + TypeScript + PostgreSQL',
     mobile: 'Flutter + SQLite Local + .NET 9 API',
     rutas: 'Flutter + GPS/Bluetooth + .NET 9 API',
-    pos: 'Next.js Edge + .NET 9 + Redis Cache',
-    clinica: 'React + .NET 9 + PostgreSQL + Bot WhatsApp',
-    api: '.NET 9 / Go + RabbitMQ + Docker K8s',
-    suite: '.NET 9 + Next.js + Flutter + BI / IA'
+    pos: 'Next.js 15 + .NET 9 + Redis Cache',
+    clinica: 'React 19 + .NET 9 + PostgreSQL + Bot WhatsApp',
+    api: '.NET 9 / Go + Redis + Docker',
+    iot: 'MQTT Broker + TimescaleDB + Panel en Vivo',
+    suite: '.NET 9 + Next.js 15 + Flutter + BI / IA'
   };
 
   const pillsPresets = {
     erp: ['Kardex Multibodega', 'Retenciones IR/IVA DGI', 'Contabilidad NIO/USD', 'Cuentas por Cobrar y Pagar'],
+    web: ['Catálogo Mayorista B2B', 'Precios por Escala', 'Cuentas Aisladas (SaaS)', 'Estado de Cuenta en Línea'],
     mobile: ['Base Local SQLite', 'Sincronización Sin Señal', 'Captura en Finca/Obra', 'GPS y Fotos Offline'],
     rutas: ['App Preventa GPS', 'Impresión Bluetooth ESC/POS', 'Límite de Crédito CxC', 'Liquidación de Rutas'],
     pos: ['POS Rápido Mostrador', 'Arqueo de Caja Ciego', 'Catálogo en Línea', 'Pasarela BAC / WhatsApp'],
     clinica: ['Expediente Digital HIS/Vet', 'Recordatorios WhatsApp', 'Control Caducidad FEFO', 'Órdenes de Trabajo'],
+    api: ['Conexión ERP y Apps', 'Cero Doble Digitación', 'Bitácora de Auditoría', 'Webhooks y Bancos'],
+    iot: ['Sensores y Básculas', 'Tableros Tiempo Real', 'Alertas en WhatsApp', 'Histórico por Turno'],
     suite: ['ERP + Apps Móviles', 'Tableros Gerenciales BI', 'Copiloto IA Privado', 'Telemetría y APIs']
   };
+
+  let estContextMeta = {
+    rubro: '',
+    roiEmp: '',
+    roiHrs: '',
+    roiSave: '',
+    sintomas: ''
+  };
+
+  function renderImportedContextBanner() {
+    const banner = document.getElementById('estImportContextBanner');
+    const txt = document.getElementById('estImportContextText');
+    if (!banner || !txt) return;
+    const parts = [];
+    if (estContextMeta.rubro) parts.push(`Industria: ${estContextMeta.rubro}`);
+    if (estContextMeta.roiSave) parts.push(`Ahorro proyectado: ${estContextMeta.roiSave}`);
+    if (estContextMeta.sintomas) parts.push(`Síntomas: ${estContextMeta.sintomas}`);
+    if (parts.length > 0) {
+      txt.textContent = parts.join(' • ');
+      banner.style.display = 'flex';
+      banner.classList.remove('d-none');
+    } else {
+      banner.style.display = 'none';
+      banner.classList.add('d-none');
+    }
+  }
 
   function calculateArchitecture() {
     let platformName = 'ERP Cloud Core y Facturación DGI';
@@ -351,6 +388,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    const leadName = (document.getElementById('estLeadName') || {}).value ? document.getElementById('estLeadName').value.trim() : '';
+    const leadSector = (document.getElementById('estLeadSector') || {}).value ? document.getElementById('estLeadSector').value.trim() : '';
+    const leadUrgency = (document.getElementById('estLeadUrgency') || {}).value ? document.getElementById('estLeadUrgency').value.trim() : '';
+    const leadSlot = (document.getElementById('estLeadSlot') || {}).value ? document.getElementById('estLeadSlot').value.trim() : '';
+
     // Actualizar panel de resumen para entrevista (sin precios públicos)
     if (specPlatformName) specPlatformName.textContent = platformName;
     if (specScaleName) specScaleName.textContent = scaleName;
@@ -372,15 +414,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (specDurationText) {
-      specDurationText.textContent = 'Cotización a Medida Según Alcance';
+      specDurationText.textContent = 'Sesión Diagnóstica (30 min · NDA)';
     }
 
     if (specInvestmentText) {
-      specInvestmentText.textContent = 'Evaluado contigo en entrevista gratuita de 30 min';
+      specInvestmentText.textContent = 'Sales con Mapa de Fase 1 + Riesgos + Hoja de Ruta';
     }
 
     if (specMilestonesText) {
-      specMilestonesText.textContent = '1) Escuchamos tus procesos bajo NDA • 2) Definimos módulos y plazos • 3) Recibes tu propuesta formal por etapas en menos de 24h.';
+      specMilestonesText.textContent = '1) Revisamos tu flujo bajo NDA • 2) Priorizamos Fase 1 de mayor retorno • 3) Recibes hoja de ruta y estimación por etapas en <24h.';
     }
 
     const mobileCalcValEl = document.getElementById('devMobileCalcValue');
@@ -388,14 +430,46 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileCalcValEl.textContent = platformName;
     }
 
-    // Mensajes dinámicos para agendar entrevista y cotización según trabajo requerido
-    const specPayload = `*SOLICITUD DE ENTREVISTA Y COTIZACIÓN A MEDIDA - DEV STUDIO*\n\n` +
-      `💡 *Idea de Proyecto:* ${platformName}\n` +
-      `📈 *Tamaño de Operación:* ${scaleName}\n` +
-      `⚙️ *Stack Sugerido:* ${stackPresets[platformKey] || '.NET 9 + PostgreSQL'}\n` +
-      (modulesList.length > 0 ? `🧩 *Módulos a Evaluar:* ${modulesList.join(', ')}\n` : '') +
-      `📋 *Modalidad:* Cotización personalizada según el trabajo requerido\n\n` +
-      `Quisiera agendar una entrevista gratuita de diagnóstico (bajo NDA) para revisar el alcance y recibir mi propuesta formal.`;
+    // Sincronizar hacia #rfpForm para no perder contexto
+    const rfpNombreEl = document.getElementById('rfpNombre');
+    const rfpTipoEl = document.getElementById('rfpTipo');
+    const rfpDescEl = document.getElementById('rfpDescripcion');
+    if (rfpNombreEl && leadName && document.activeElement !== rfpNombreEl) {
+      rfpNombreEl.value = leadName;
+    }
+    if (rfpTipoEl) {
+      const rfpMap = { erp: 'erp', mobile: 'mobile', rutas: 'mobile', pos: 'saas', clinica: 'custom', web: 'saas', api: 'api', iot: 'api', suite: 'custom' };
+      if (rfpMap[platformKey]) rfpTipoEl.value = rfpMap[platformKey];
+    }
+    if (rfpDescEl && !rfpDescEl.dataset.dirty) {
+      const descParts = [`Idea: ${platformName} (${scaleName})`];
+      if (leadSector || estContextMeta.rubro) descParts.push(`Rubro: ${leadSector || estContextMeta.rubro}`);
+      if (estContextMeta.roiSave) descParts.push(`Ahorro estimado: ${estContextMeta.roiSave}`);
+      if (estContextMeta.sintomas) descParts.push(`Síntomas detectados: ${estContextMeta.sintomas}`);
+      if (modulesList.length > 0) descParts.push(`Módulos: ${modulesList.join(', ')}`);
+      rfpDescEl.value = descParts.join(' | ');
+    }
+
+    // Mensajes dinámicos con precalificación para agendar entrevista y cotización según trabajo requerido
+    const specLines = [
+      '*SOLICITUD DE ENTREVISTA Y DIAGNÓSTICO - DEV STUDIO*',
+      '',
+      `💡 *Idea de Proyecto:* ${platformName}`,
+      `📈 *Tamaño de Operación:* ${scaleName}`,
+      `⚙️ *Stack Sugerido:* ${stackPresets[platformKey] || '.NET 9 + PostgreSQL'}`,
+    ];
+    if (leadName) specLines.push(`👤 *Contacto:* ${leadName}`);
+    if (leadSector || estContextMeta.rubro) specLines.push(`🏭 *Rubro:* ${leadSector || estContextMeta.rubro}`);
+    if (leadUrgency) specLines.push(`⏱ *Urgencia:* ${leadUrgency}`);
+    if (leadSlot) specLines.push(`📅 *Horario Preferido:* ${leadSlot}`);
+    if (modulesList.length > 0) specLines.push(`🧩 *Módulos a Evaluar:* ${modulesList.join(', ')}`);
+    if (estContextMeta.roiSave) specLines.push(`📊 *Simulación ROI:* ${estContextMeta.roiSave} (${estContextMeta.roiEmp || '?'} pers. / ${estContextMeta.roiHrs || '?'} hrs sem)`);
+    if (estContextMeta.sintomas) specLines.push(`🚩 *Síntomas:* ${estContextMeta.sintomas}`);
+    specLines.push('📋 *Modalidad:* Cotización personalizada según el trabajo requerido bajo NDA');
+    specLines.push('');
+    specLines.push('Quisiera agendar mi Sesión de Diagnóstico de 30 min para revisar la Fase 1 y recibir la hoja de ruta.');
+
+    const specPayload = specLines.join('\n');
 
     if (btnExportSpecWsp) {
       btnExportSpecWsp.onclick = () => {
@@ -406,14 +480,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnExportSpecEmail) {
       const emailSubject = `Solicitud de Entrevista Dev Studio — ${platformName} (${scaleName})`;
       const emailBody = specPayload.replace(/\*/g, '');
-      btnExportSpecEmail.href = `mailto:contacto@guardabarrancostudio.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      btnExportSpecEmail.href = `mailto:contacto@devstudio.ni?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
     }
   }
 
-  // Bind change events
+  // Bind change & prequalification events
   [...techTypeRadios, ...techScaleRadios, ...techModuleCheckboxes].forEach(el => {
     el.addEventListener('change', calculateArchitecture);
   });
+  ['estLeadName', 'estLeadSector', 'estLeadUrgency', 'estLeadSlot'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', calculateArchitecture);
+      el.addEventListener('change', calculateArchitecture);
+    }
+  });
+  const clearCtxBtn = document.getElementById('estClearContextBtn');
+  if (clearCtxBtn) {
+    clearCtxBtn.addEventListener('click', () => {
+      estContextMeta = { rubro: '', roiEmp: '', roiHrs: '', roiSave: '', sintomas: '' };
+      renderImportedContextBanner();
+      calculateArchitecture();
+    });
+  }
+  const rfpDescField = document.getElementById('rfpDescripcion');
+  if (rfpDescField) {
+    rfpDescField.addEventListener('input', () => { rfpDescField.dataset.dirty = '1'; });
+  }
 
   // Calculate initial load
   calculateArchitecture();
@@ -495,13 +588,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      const rfpUrgencyEl = document.getElementById('rfpUrgency');
+      const rfpUrgencyVal = rfpUrgencyEl ? rfpUrgencyEl.value : 'Por definir en entrevista';
+
       const rfpMessage = [
-        '*Nueva solicitud web - Dev Studio*',
+        '*Nueva solicitud de Entrevista Técnica - Dev Studio*',
         '',
         `*Contacto:* ${nombre}`,
         `*Correo:* ${email || 'No proporcionado'}`,
         `*Teléfono:* ${tel}`,
         `*Tipo de sistema:* ${tipoText}`,
+        `*Urgencia / Horario:* ${rfpUrgencyVal}`,
         `*Requerimiento:* ${descripcion || 'Evaluación inicial de mi proyecto'}`
       ].join('\n');
       const wspUrl = `https://wa.me/50585574484?text=${encodeURIComponent(rfpMessage)}`;
@@ -512,7 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (rfpError) rfpError.hidden = true;
       if (rfpWspFallback) rfpWspFallback.href = wspUrl;
       if (rfpEmailFallback) {
-        rfpEmailFallback.href = `mailto:contacto@guardabarrancostudio.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        rfpEmailFallback.href = `mailto:contacto@devstudio.ni?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
       }
       if (rfpFeedback) {
         rfpFeedback.classList.add('show');
@@ -795,7 +892,7 @@ class OfflineDeltaSyncEngine {
       image: 'assets/blueprints/erp-core.jpg',
       deploymentTime: 'Plazo definido en entrevista',
       sla: '99.95% de disponibilidad',
-      stack: ['.NET 9 C# Web API', 'PostgreSQL 16', 'React 18 / TypeScript', 'Docker', 'Redis Cache'],
+      stack: ['.NET 9 C# Web API', 'PostgreSQL 16', 'React 19 / TypeScript', 'Docker', 'Redis Cache'],
       resumen: 'Solución empresarial modular para distribuidoras, comercios, talleres y constructoras de Nicaragua. Incluye cumplimiento fiscal de la DGI (retenciones de IR del 2% y 10%, IVA 15%, pie de imprenta fiscal y reportes contables oficiales).',
       arquitectura: [
         'Clean Architecture en capas (Domain, Application, Infrastructure, Presentation) sin acoplamientos.',
@@ -869,23 +966,22 @@ class OfflineDeltaSyncEngine {
       title: 'Conexión Automática Entre Sistemas (APIs y Microservicios)',
       image: 'assets/blueprints/api-gateway.jpg',
       deploymentTime: 'Plazo definido en entrevista',
-      sla: '99.99% y latencia < 15ms',
-      stack: ['Golang 1.22 / Rust', 'Redis Cluster', 'Docker / Kubernetes', 'Prometheus & Grafana', 'OpenAPI 3.1'],
-      resumen: 'Infraestructura de alta concurrencia diseñada para bancos, cooperativas, pasarelas de pago y consorcios que necesitan conectar sistemas legados con nuevos canales digitales procesando miles de peticiones por segundo sin saturar sus bases de datos.',
+      sla: '99.95% de disponibilidad objetivo',
+      stack: ['Golang 1.22 / .NET 9', 'Redis Cluster', 'Docker / Contenedores', 'Prometheus & Grafana', 'OpenAPI 3.1'],
+      resumen: 'Infraestructura de alta concurrencia diseñada para financieras, distribuidoras y consorcios que necesitan conectar sistemas legados con nuevos canales digitales sin duplicar registros ni saturar sus bases de datos.',
       arquitectura: [
-        'Compilación nativa en Go o Rust con consumo mínimo de memoria RAM (< 50MB en reposo).',
-        'Caché distribuida inteligente con invalidación granular para respuestas sub-10ms.',
-        'Rate-limiting por token o dirección IP para mitigación activa de ataques DDoS y scraping.',
-        'Circuit Breaker pattern para aislar microservicios lentos y evitar fallos en cascada.'
+        'Compilación optimizada con caché distribuida en Redis para respuestas de baja latencia.',
+        'Rate-limiting por token o dirección IP para protección de endpoints críticos.',
+        'Patrón Circuit Breaker para aislar integraciones lentas y evitar fallos en cascada.'
       ],
       entregables: [
         'Gateway con balanceo de carga, enrutamiento dinámico y transformación de payloads JSON/XML.',
-        'Tablero Grafana en tiempo real con monitoreo de CPU, latencias p95/p99, throughput y tasa de errores HTTP.',
+        'Tablero Grafana en tiempo real con monitoreo de CPU, latencias p95/p99 y tasa de errores HTTP.',
         'Documentación Swagger interactiva autogenerada para consumo de desarrolladores externos.',
         'Módulo de logging estructurado JSON con correlación de trazas para depuración inmediata.',
-        'Guía de instalación con manifiestos de Kubernetes (K8s) o Docker Compose listos para producción.'
+        'Guía de instalación con contenedores Docker listos para producción.'
       ],
-      garantia: 'Auditoría de estrés con carga simulada de +10,000 req/sec previo a la entrega y garantía de 6 meses.',
+      garantia: 'Pruebas de carga y estrés previo a la entrega y 6 meses de garantía técnica sobre defectos del código entregado.',
       wspText: 'Hola Dev Studio, deseo agendar una entrevista para conectar nuestros sistemas actuales mediante APIs y microservicios.'
     },
     'web-transaccional': {
@@ -895,7 +991,7 @@ class OfflineDeltaSyncEngine {
       image: 'assets/blueprints/web-transaccional.jpg',
       deploymentTime: 'Plazo definido en entrevista',
       sla: '99.9% de disponibilidad',
-      stack: ['Next.js 14 / TypeScript', 'Tailwind & Vanilla CSS', 'BAC Credomatic / PixelPay API', 'Cloudflare Edge CDN', 'PostgreSQL'],
+      stack: ['Next.js 15 / React 19 / TypeScript', 'Tailwind & CSS Moderno', 'BAC Credomatic / PixelPay API', 'Cloudflare Edge CDN', 'PostgreSQL'],
       resumen: 'Plataforma web para empresas que no se conforman con plantillas lentas de WordPress. Carga en 0.6 segundos en redes celulares Claro o Tigo en Nicaragua, integra pasarelas bancarias locales y maximiza la tasa de conversión.',
       arquitectura: [
         'Arquitectura Jamstack / Headless con Server-Side Rendering (SSR) y Static Site Generation (SSG).',
@@ -1063,7 +1159,7 @@ class OfflineDeltaSyncEngine {
               <a href="https://wa.me/50585574484?text=${encodeURIComponent(data.wspText)}" target="_blank" rel="noopener" class="btn btn-silver" style="flex: 1; justify-content: center;">
                 <i class="bi bi-whatsapp me-2"></i> Agendar Entrevista por WhatsApp
               </a>
-              <button type="button" class="btn btn-outline-silver" id="btnModalSimularCalc" data-sim-calc="${({ 'erp-core': 'erp', 'saas-platform': 'suite', 'app-mobile': 'mobile', 'api-gateway': 'suite', 'web-transaccional': 'pos', 'iot-industrial': 'suite' })[fichaKey] || 'erp'}">
+              <button type="button" class="btn btn-outline-silver" id="btnModalSimularCalc" data-sim-calc="${({ 'erp-core': 'erp', 'saas-platform': 'web', 'app-mobile': 'mobile', 'api-gateway': 'api', 'web-transaccional': 'pos', 'iot-industrial': 'iot' })[fichaKey] || 'erp'}">
                 <i class="bi bi-calendar2-check me-2"></i> Preparar Entrevista
               </button>
               <button type="button" class="btn btn-secondary" id="btnCerrarDevModalInterno">
@@ -1166,7 +1262,7 @@ class OfflineDeltaSyncEngine {
   const roiHoursVal = document.getElementById('roiHoursVal');
   const roiCostHourVal = document.getElementById('roiCostHourVal');
   const roiSavedHours = document.getElementById('roiSavedHours');
-  const roiPaybackMonths = document.getElementById('roiPaybackMonths');
+  const roiThreeYearCost = document.getElementById('roiThreeYearCost');
   const roiSavedUsd = document.getElementById('roiSavedUsd');
   const roiSavedNio = document.getElementById('roiSavedNio');
 
@@ -1184,21 +1280,19 @@ class OfflineDeltaSyncEngine {
     const annualRecoveredHours = Math.round(emp * hrs * 52 * 0.75);
     const annualSavedUsd = Math.round(annualRecoveredHours * cost);
     const annualSavedNio = Math.round(annualSavedUsd * 36.62);
-
-    // Reference typical custom system investment ($2,400 - $3,800 base scaled by team size)
-    const refProjectCost = 2200 + emp * 65;
-    const monthlySavedUsd = Math.max(annualSavedUsd / 12, 1);
-    const payback = Math.max(0.8, Math.min(14, refProjectCost / monthlySavedUsd)).toFixed(1);
+    const threeYearUsd = annualSavedUsd * 3;
+    const threeYearNio = annualSavedNio * 3;
 
     if (roiSavedHours) roiSavedHours.textContent = `${annualRecoveredHours.toLocaleString()} hrs`;
-    if (roiPaybackMonths) roiPaybackMonths.textContent = `~${payback} meses`;
     const currRoi = localStorage.getItem('devStudioCurrency') || 'USD';
     if (currRoi === 'NIO') {
+      if (roiThreeYearCost) roiThreeYearCost.textContent = `C$ ${threeYearNio.toLocaleString()}`;
       if (roiSavedUsd) roiSavedUsd.textContent = `C$ ${annualSavedNio.toLocaleString()} NIO / año`;
-      if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~$${annualSavedUsd.toLocaleString()} USD anuales`;
+      if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~$${annualSavedUsd.toLocaleString()} USD anuales • Validado en entrevista`;
     } else {
+      if (roiThreeYearCost) roiThreeYearCost.textContent = `$${threeYearUsd.toLocaleString()}`;
       if (roiSavedUsd) roiSavedUsd.textContent = `$${annualSavedUsd.toLocaleString()} USD / año`;
-      if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~C$ ${annualSavedNio.toLocaleString()} NIO anuales`;
+      if (roiSavedNio) roiSavedNio.textContent = `Equivalente a ~C$ ${annualSavedNio.toLocaleString()} NIO anuales • Validado en entrevista`;
     }
   }
 
@@ -1465,7 +1559,31 @@ class OfflineDeltaSyncEngine {
     }
     if (indImpactMetric) indImpactMetric.textContent = data.impact;
     if (indWspBtn) {
-      indWspBtn.href = `https://wa.me/50585574484?text=${encodeURIComponent(data.wspText)}`;
+      const bpByInd = { agro: 'mobile', construccion: 'erp', distribucion: 'rutas', talleres: 'clinica', salud: 'clinica', logistica: 'rutas', manufactura: 'iot', finanzas: 'pos' };
+      const bpKey = bpByInd[key] || 'erp';
+      indWspBtn.removeAttribute('target');
+      indWspBtn.removeAttribute('rel');
+      indWspBtn.href = '#estimador';
+      indWspBtn.onclick = (e) => {
+        e.preventDefault();
+        estContextMeta.rubro = data.title;
+        const sectorEl = document.getElementById('estLeadSector');
+        if (sectorEl) {
+          const mapSector = {
+            agro: 'Agroindustria / Fincas',
+            construccion: 'Construcción / Obras',
+            distribucion: 'Distribución / Ferretería',
+            talleres: 'Comercio / Retail',
+            salud: 'Clínica / Laboratorio / Vet',
+            logistica: 'Logística / Transporte CA-4',
+            manufactura: 'Manufactura / Planta',
+            finanzas: 'Financiera / Cooperativa'
+          };
+          if (mapSector[key]) sectorEl.value = mapSector[key];
+        }
+        renderImportedContextBanner();
+        preloadCalculator(bpKey, null, `Rubro "${data.title}" cargado para entrevista`, true);
+      };
     }
 
     const spotlightCard = document.getElementById('industrySpotlightCard');
@@ -1547,140 +1665,6 @@ class OfflineDeltaSyncEngine {
     }, 3000);
   }
 
-  // 17.3 Asesor Inteligente de Solución en 2 Pasos (#asesor-inteligente)
-  const wizardDatabase = {
-    erp: {
-      title: 'ERP Cloud Core & Facturación Fiscal DGI',
-      desc: 'Ideal para centralizar kardex multi-bodega PEPS/Promedio, compras, cuentas por cobrar/pagar, bancos y contabilidad bimoneda NIO/USD con retenciones de ley.',
-      pills: ['.NET 9 C# API', 'PostgreSQL 16', 'Módulo DGI Nicaragua', 'Kardex Multi-Bodega'],
-      baseUsd: 1850,
-      weeks: '3 - 4 Semanas',
-      calcType: 'erp'
-    },
-    campo: {
-      title: 'App Móvil Offline-First + API de Sincronización',
-      desc: 'Diseñada para fincas agrícolas, proyectos de construcción o inspecciones técnicas donde no hay señal celular. Guarda todo en SQLite local y sincroniza al reconectar.',
-      pills: ['Flutter iOS/Android', 'SQLite / Drift Local', 'Delta Sync .NET 9', 'GPS & Fotos Offline'],
-      baseUsd: 2450,
-      weeks: '4 - 6 Semanas',
-      calcType: 'mobile'
-    },
-    rutas: {
-      title: 'CRM Preventa en Ruta (SFA), Flotas & Cobranza Móvil',
-      desc: 'Controla vendedores ruteros con geocercas GPS, toma de pedidos con reserva de stock en vivo, validación de límite de crédito e impresión de recibos Bluetooth.',
-      pills: ['App Rutera Flutter', 'Recibos ESC/POS Bluetooth', 'Control de Crédito CxC', 'Liquidación de Camiones'],
-      baseUsd: 2250,
-      weeks: '4 - 5 Semanas',
-      calcType: 'rutas'
-    },
-    clinica: {
-      title: 'Plataforma de Gestión Clínica (HIS), Veterinaria o Taller',
-      desc: 'Digitaliza expedientes clínicos o automotrices por placa, agenda con recordatorios automáticos por WhatsApp, control de farmacia/repuestos y facturación.',
-      pills: ['Expediente Digital', 'Bot Recordatorios WhatsApp', 'Control de Caducidad FEFO', 'Caja y Comisiones'],
-      baseUsd: 1650,
-      weeks: '3 - 4 Semanas',
-      calcType: 'clinica'
-    },
-    pos: {
-      title: 'POS Punto de Venta Multi-Sucursal & E-Commerce Omnicanal',
-      desc: 'Facturación ultrarrápida con lector de código de barras, arqueo de caja ciego (NIO/USD/POS) y tienda web conectada al mismo inventario en tiempo real.',
-      pills: ['POS Rápido Mostrador', 'Arqueo de Caja Ciego', 'E-Commerce Next.js', 'Pasarela BAC / WhatsApp'],
-      baseUsd: 1450,
-      weeks: '2 - 4 Semanas',
-      calcType: 'pos'
-    },
-    ia: {
-      title: 'Business Intelligence (BI), Telemetría IoT & Copiloto IA',
-      desc: 'Consolida bases de datos dispersas, básculas industriales o sensores MQTT en tableros ejecutivos en vivo con consultas en lenguaje natural mediante IA.',
-      pills: ['Dashboards Gerenciales', 'Copiloto IA con RAG', 'Telemetría MQTT', 'Alertas en WhatsApp'],
-      baseUsd: 2800,
-      weeks: '4 - 6 Semanas',
-      calcType: 'suite'
-    }
-  };
-
-  const scaleMultipliers = {
-    mvp: { mult: 1.0, label: 'PyME / 1 Sede' },
-    growth: { mult: 1.35, label: 'Multi-Sucursal' },
-    enterprise: { mult: 1.8, label: 'Escala Corporativa' }
-  };
-
-  let currentWizNeed = 'erp';
-  let currentWizScale = 'mvp';
-
-  const wizNeedBtns = document.querySelectorAll('[data-wiz-need]');
-  const wizScaleBtns = document.querySelectorAll('[data-wiz-scale]');
-  const wizTimeTag = document.getElementById('wizTimeTag');
-  const wizRecTitle = document.getElementById('wizRecTitle');
-  const wizRecDesc = document.getElementById('wizRecDesc');
-  const wizRecPills = document.getElementById('wizRecPills');
-  const wizRecPrice = document.getElementById('wizRecPrice');
-  const btnWizPreloadCalc = document.getElementById('btnWizPreloadCalc');
-  const btnWizWsp = document.getElementById('btnWizWsp');
-  const wizardResultCard = document.getElementById('wizardResultCard');
-
-  function updateWizardAdvisor() {
-    const item = wizardDatabase[currentWizNeed];
-    const sc = scaleMultipliers[currentWizScale] || scaleMultipliers.mvp;
-    if (!item || !wizRecTitle) return;
-
-    const usd = Math.round((item.baseUsd * sc.mult) / 50) * 50;
-    const nio = Math.round(usd * 36.62);
-
-    if (wizTimeTag) wizTimeTag.textContent = `${item.weeks} • ${sc.label}`;
-    wizRecTitle.textContent = item.title;
-    if (wizRecDesc) wizRecDesc.textContent = item.desc;
-    if (wizRecPills) {
-      wizRecPills.innerHTML = item.pills.map(p => `<span class="sw-module-pill">${p}</span>`).join('');
-    }
-    if (wizRecPrice) {
-      wizRecPrice.textContent = 'Cotización a medida según entrevista';
-    }
-    if (btnWizWsp) {
-      const msg = `Hola Dev Studio, deseo agendar una entrevista para evaluar: ${item.title} (${sc.label}) y recibir una cotización según el trabajo requerido.`;
-      btnWizWsp.href = `https://wa.me/50585574484?text=${encodeURIComponent(msg)}`;
-    }
-    if (wizardResultCard) {
-      wizardResultCard.classList.remove('panel-fade-enter');
-      void wizardResultCard.offsetWidth;
-      wizardResultCard.classList.add('panel-fade-enter');
-    }
-  }
-
-  wizNeedBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      wizNeedBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentWizNeed = btn.getAttribute('data-wiz-need');
-      updateWizardAdvisor();
-    });
-  });
-
-  wizScaleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      wizScaleBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentWizScale = btn.getAttribute('data-wiz-scale');
-      updateWizardAdvisor();
-    });
-  });
-
-  if (btnWizPreloadCalc) {
-    btnWizPreloadCalc.addEventListener('click', () => {
-      const item = wizardDatabase[currentWizNeed];
-      if (!item) return;
-      const typeRadio = document.querySelector(`input[name="techType"][value="${item.calcType}"]`);
-      const scaleRadio = document.querySelector(`input[name="techScale"][value="${currentWizScale}"]`);
-      if (typeRadio) typeRadio.checked = true;
-      if (scaleRadio) scaleRadio.checked = true;
-      if (typeof calculateArchitecture === 'function') calculateArchitecture();
-
-      const calcSec = document.getElementById('estimador');
-      if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth' });
-      showDevToast(`Idea "${item.title}" cargada para tu entrevista`);
-    });
-  }
-
   // 17.4 Inyección de Herramienta UX en la Barra Superior (Buscador Ctrl+K — sin selector de precios)
   const subnavInner = document.querySelector('.telemetry-utils-slot') || document.querySelector('.site-subnav-inner');
   if (subnavInner) {
@@ -1722,8 +1706,39 @@ class OfflineDeltaSyncEngine {
     });
   });
 
-  // Precarga vía URL (?blueprint=erp|mobile|rutas|pos|clinica|suite)
-  const bpParam = new URLSearchParams(window.location.search).get('blueprint');
+  // Precarga vía URL (?blueprint=erp|mobile|rutas|pos|clinica|web|api|iot|suite&rubro=...&roi_save=...&sintomas=...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const bpParam = urlParams.get('blueprint');
+  const rubroParam = urlParams.get('rubro');
+  const roiEmpParam = urlParams.get('roi_emp');
+  const roiHrsParam = urlParams.get('roi_hrs');
+  const roiSaveParam = urlParams.get('roi_save');
+  const sintomasParam = urlParams.get('sintomas');
+  if (rubroParam || roiSaveParam || sintomasParam) {
+    estContextMeta = {
+      rubro: rubroParam || '',
+      roiEmp: roiEmpParam || '',
+      roiHrs: roiHrsParam || '',
+      roiSave: roiSaveParam || '',
+      sintomas: sintomasParam || ''
+    };
+    const sectorEl = document.getElementById('estLeadSector');
+    if (sectorEl && rubroParam) {
+      const mapRubro = {
+        agro: 'Agroindustria / Fincas',
+        construccion: 'Construcción / Obras',
+        distribucion: 'Distribución / Ferretería',
+        talleres: 'Comercio / Retail',
+        salud: 'Clínica / Laboratorio / Vet',
+        logistica: 'Logística / Transporte CA-4',
+        manufactura: 'Manufactura / Planta',
+        finanzas: 'Financiera / Cooperativa'
+      };
+      if (mapRubro[rubroParam]) sectorEl.value = mapRubro[rubroParam];
+    }
+    renderImportedContextBanner();
+    calculateArchitecture();
+  }
   if (bpParam) {
     preloadCalculator(bpParam, null, 'Idea preseleccionada para tu entrevista', window.location.hash === '#estimador');
   }

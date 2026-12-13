@@ -4,8 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¿Cómo Ayuda el Software a tu Empresa? Impacto Operativo y ROI — Dev Studio</title>
-  <meta name="description" content="Descubre cómo el software a medida elimina pérdidas de inventario, automatiza la contabilidad DGI, reduce costos de licencias y multiplica la rentabilidad de tu empresa. Incluye comparativa TCO a 3 años y simulador de ROI.">
+  <meta name="description" content="Descubre cómo el software a medida elimina pérdidas de inventario, automatiza la contabilidad DGI, reduce costos de licencias y multiplica la rentabilidad de tu empresa. Incluye comparativa TCO a 3 años y simulador de ahorro anual.">
   <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://devstudio.ni/impacto-roi.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_NI">
+  <meta property="og:site_name" content="Dev Studio">
+  <meta property="og:title" content="Impacto Operativo, Costo TCO a 3 Años y Simulador de Ahorro | Dev Studio">
+  <meta property="og:description" content="Analiza el costo real de seguir operando en Excel o rentas SaaS frente a un sistema propio a medida. Calcula tu ahorro anual en minutos.">
+  <meta property="og:url" content="https://devstudio.ni/impacto-roi.html">
+  <meta property="og:image" content="https://devstudio.ni/assets/blueprints/erp-core.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Consultoría de Impacto Operativo y Desarrollo de Software a Medida",
+      "provider": { "@type": "Organization", "name": "Dev Studio" },
+      "areaServed": ["Nicaragua", "Centroamérica"],
+      "url": "https://devstudio.ni/impacto-roi.html"
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,13 +44,8 @@
   <div class="telemetry-bar">
     <div class="container telemetry-content">
       <div class="telemetry-node">
-        <a href="../index.html" class="telemetry-hub-link">
-          <i class="bi bi-grid-fill"></i>
-          <span>PORTAL HUB</span>
-        </a>
-        <span class="telemetry-sep telemetry-hide-mobile">&bull;</span>
-        <span class="live-indicator-dot telemetry-hide-mobile"></span>
-        <span class="telemetry-hide-mobile">GUÍA EJECUTIVA &bull; IMPACTO OPERATIVO, TCO Y RETORNO DE INVERSIÓN</span>
+        <span class="live-indicator-dot"></span>
+        <span>GUÍA EJECUTIVA &bull; IMPACTO OPERATIVO, TCO Y AHORRO ANUAL</span>
       </div>
       <div class="telemetry-utils-slot"></div>
     </div>
@@ -345,20 +359,25 @@
                 <div class="roi-kpi-label">Horas-hombre recuperadas al año (75% automatización)</div>
               </div>
               <div class="roi-kpi-box">
-                <div class="roi-kpi-num" id="roiPaybackMonths">~2.3 meses</div>
-                <div class="roi-kpi-label">Tiempo estimado de retorno de inversión (Payback)</div>
+                <div class="roi-kpi-num" id="roiThreeYearCost">$39,312</div>
+                <div class="roi-kpi-label">Costo acumulado en 3 años si no automatizas (referencia)</div>
               </div>
             </div>
 
             <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 18px;">
               <div style="font-size: 0.76rem; font-family: 'JetBrains Mono', monospace; color: var(--silver-light); text-transform: uppercase;">Ahorro Operativo Anual Estimado:</div>
               <div id="roiSavedUsd" style="font-family: 'JetBrains Mono', monospace; font-size: 1.65rem; font-weight: 800; color: #34D399; margin-top: 4px;">$13,104 USD / año</div>
-              <div id="roiSavedNio" style="font-size: 0.84rem; color: var(--silver-mid); font-family: 'JetBrains Mono', monospace;">Equivalente a ~C$ 479,868 NIO anuales</div>
+              <div id="roiSavedNio" style="font-size: 0.84rem; color: var(--silver-mid); font-family: 'JetBrains Mono', monospace;">Equivalente a ~C$ 479,868 NIO anuales &bull; Validado con tu cotización en entrevista</div>
             </div>
 
-            <a href="index.html#estimador" class="btn btn-silver w-100">
-              <i class="bi bi-cpu me-1"></i> Ir a la Calculadora de Sprints y Costos
-            </a>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="index.html#estimador" id="roiCarryToInterviewBtn" class="btn btn-silver w-100">
+                <i class="bi bi-calendar2-check me-1"></i> Llevar Mi Simulación de Ahorro a Entrevista
+              </a>
+              <button type="button" id="roiPrintCaseBtn" class="btn btn-outline-silver w-100 no-print">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Exportar Caso de Negocio (PDF)
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -412,10 +431,6 @@
               <i class="bi bi-gem"></i>
               <span>Conoce Guardabarranco Studio</span>
             </a>
-            <a href="../index.html" class="btn btn-outline-silver" style="font-size: 0.82rem; padding: 8px 14px;">
-              <i class="bi bi-grid-fill"></i>
-              <span>Portal Hub Ecosistema (5 Sitios)</span>
-            </a>
           </div>
         </div>
       </div>
@@ -433,36 +448,73 @@
 
   <script src="script.js"></script>
   <script>
-    // Interactividad del Test de Síntomas en impacto-roi.html
+    // Interactividad del Test de Síntomas + Paso directo de datos de ROI/Síntomas a Entrevista
     document.addEventListener('DOMContentLoaded', () => {
       const checks = document.querySelectorAll('.symptom-check');
       const badge = document.getElementById('symptomScoreBadge');
       const text = document.getElementById('symptomDiagnosisText');
       const waCta = document.getElementById('symptomWaCta');
-      if (!checks.length || !badge || !text) return;
+      const carryBtn = document.getElementById('roiCarryToInterviewBtn');
+      const printBtn = document.getElementById('roiPrintCaseBtn');
+
+      const syncCarryLinks = () => {
+        const selectedLabels = Array.from(checks)
+          .filter(c => c.checked)
+          .map(c => {
+            const lbl = c.closest('label');
+            const strong = lbl ? lbl.querySelector('strong') : null;
+            return (strong ? strong.textContent : c.value || '').trim();
+          })
+          .filter(Boolean);
+
+        const emp = (document.getElementById('roiEmployees') || {}).value || '8';
+        const hrs = (document.getElementById('roiHours') || {}).value || '7';
+        const saveTxt = ((document.getElementById('roiSavedUsd') || {}).textContent || '').trim();
+
+        if (carryBtn) {
+          const qs = new URLSearchParams();
+          qs.set('blueprint', 'erp');
+          qs.set('roi_emp', emp);
+          qs.set('roi_hrs', hrs);
+          if (saveTxt) qs.set('roi_save', saveTxt);
+          if (selectedLabels.length > 0) qs.set('sintomas', selectedLabels.join(' | '));
+          carryBtn.href = `index.html?${qs.toString()}#estimador`;
+        }
+        return { selectedLabels, count: selectedLabels.length };
+      };
 
       checks.forEach(ch => {
         ch.addEventListener('change', () => {
-          const selected = Array.from(checks).filter(c => c.checked);
-          const count = selected.length;
-          if (count === 0) {
-            badge.textContent = 'DIAGNÓSTICO INTERACTIVO: 0 SÍNTOMAS SELECCIONADOS';
-            text.textContent = 'Selecciona las casillas arriba para evaluar la prioridad de automatización de tu empresa.';
-          } else if (count <= 2) {
-            badge.textContent = `DIAGNÓSTICO: ${count} DE 6 SÍNTOMAS DETECTADOS (PRIORIDAD MEDIA)`;
-            text.textContent = 'Tienes cuellos de botella puntuales que podemos resolver en 3 a 4 semanas con un módulo focalizado.';
-          } else {
-            badge.textContent = `ALERTA OPERATIVA: ${count} DE 6 SÍNTOMAS DETECTADOS (PRIORIDAD ALTA)`;
-            text.textContent = 'Tu operación está perdiendo dinero y horas clave cada semana. Un sistema centralizado tendrá retorno de inversión inmediato.';
+          const { selectedLabels, count } = syncCarryLinks();
+          if (badge && text) {
+            if (count === 0) {
+              badge.textContent = 'DIAGNÓSTICO INTERACTIVO: 0 SÍNTOMAS SELECCIONADOS';
+              text.textContent = 'Selecciona las casillas arriba para evaluar la prioridad de automatización de tu empresa.';
+            } else if (count <= 2) {
+              badge.textContent = `DIAGNÓSTICO: ${count} DE 6 SÍNTOMAS DETECTADOS (PRIORIDAD MEDIA)`;
+              text.textContent = 'Tienes cuellos de botella puntuales que podemos resolver con un módulo focalizado.';
+            } else {
+              badge.textContent = `ALERTA OPERATIVA: ${count} DE 6 SÍNTOMAS DETECTADOS (PRIORIDAD ALTA)`;
+              text.textContent = 'Tu operación está perdiendo dinero y horas clave cada semana. Un sistema centralizado tendrá retorno de inversión inmediato.';
+            }
           }
           if (waCta) {
             const msg = count > 0
-              ? `Hola Dev Studio, hice el test operativo y detecté ${count} de 6 síntomas críticos en mi empresa. Deseo agendar un diagnóstico sin costo.`
+              ? `Hola Dev Studio, hice el test operativo y detecté ${count} de 6 síntomas críticos (${selectedLabels.join('; ')}). Deseo agendar una entrevista de diagnóstico sin costo.`
               : 'Hola Dev Studio, hice el diagnóstico operativo y quiero automatizar mi empresa.';
             waCta.href = `https://wa.me/50585574484?text=${encodeURIComponent(msg)}`;
           }
         });
       });
+
+      ['roiEmployees', 'roiHours', 'roiCostHour'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', syncCarryLinks);
+      });
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+      syncCarryLinks();
     });
   </script>
 </body>

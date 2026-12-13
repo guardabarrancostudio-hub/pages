@@ -14,6 +14,8 @@
   const ui = {
     category: 'todos',
     season: 'todas',
+    quickType: '',
+    size: 'todas',
     search: '',
     sort: 'destacados',
     qvProductId: null,
@@ -22,6 +24,9 @@
     qvColor: '',
     qvQty: 1,
   };
+
+  const FREE_SHIP_CHINANDEGA_NIO = 2200;
+  const GIFT_WRAP_PRICE_NIO = 120;
 
   let qvModalInstance = null;
   let bagOffcanvasInstance = null;
@@ -196,9 +201,8 @@
   }
 
   function getFilteredProducts() {
-    const user = Store.getActiveClientUser();
-    const favs = user && Array.isArray(user.favoritos) ? user.favoritos : [];
-    const term = ui.search.trim().toLowerCase();
+    const favs = Store.getActiveFavorites ? Store.getActiveFavorites() : [];
+    const normTerm = Store.normalizeText(ui.search);
 
     let list = Store.getProducts().filter((p) => p.disponible !== false);
 
@@ -212,10 +216,30 @@
       list = list.filter((p) => p.categoria === ui.category);
     }
 
-    if (term) {
+    if (ui.quickType) {
+      if (ui.quickType === 'blusa') {
+        list = list.filter((p) => p.tipo === 'blusa' || p.tipo === 'blazer');
+      } else if (ui.quickType === 'camisa') {
+        list = list.filter((p) => p.tipo === 'camisa' || p.tipo === 'polo');
+      } else {
+        list = list.filter((p) => p.tipo === ui.quickType);
+      }
+    }
+
+    if (ui.size && ui.size !== 'todas') {
+      if (ui.size === '30-38') {
+        list = list.filter((p) => (p.tallas || []).some((t) => ['30', '32', '34', '36', '38'].includes(String(t))));
+      } else {
+        list = list.filter((p) => (p.tallas || []).includes(ui.size));
+      }
+    }
+
+    if (normTerm) {
       list = list.filter((p) => {
-        const hay = `${p.nombre} ${p.descripcion || ''} ${p.categoria} ${p.etiqueta || ''} ${Store.getSeasonLabel(p.temporada)}`.toLowerCase();
-        return hay.includes(term);
+        const hay = Store.normalizeText(
+          `${p.nombre} ${p.descripcion || ''} ${p.categoria} ${p.tipo || ''} ${p.etiqueta || ''} ${Store.getSeasonLabel(p.temporada)}`
+        );
+        return hay.includes(normTerm);
       });
     }
 
@@ -225,6 +249,8 @@
       list.sort((a, b) => b.precio - a.precio);
     } else if (ui.sort === 'nombre') {
       list.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    } else {
+      list.sort((a, b) => Number(Boolean(b.destacado)) - Number(Boolean(a.destacado)));
     }
 
     return list;
@@ -239,8 +265,7 @@
     const seasonNameEl = $('ydActiveSeasonName');
     if (!grid) return;
 
-    const user = Store.getActiveClientUser();
-    const favs = user && Array.isArray(user.favoritos) ? user.favoritos : [];
+    const favs = Store.getActiveFavorites ? Store.getActiveFavorites() : [];
     if (favCountEl) favCountEl.textContent = String(favs.length);
 
     if (seasonBar && seasonNameEl) {
@@ -291,6 +316,14 @@
           )
           .join('');
 
+        const availabilityText =
+          stock <= 0
+            ? 'Agotada'
+            : stock <= 3
+            ? `Últimas ${stock} piezas`
+            : 'Disponible en boutique';
+        const catLabel = p.categoria === 'dama' ? 'Dama' : 'Caballero';
+
         return `
           <div class="col">
             <article class="yd-product-card">
@@ -303,7 +336,7 @@
                 </button>
               </div>
               <div class="yd-product-body">
-                <div class="yd-product-meta">${Store.escapeHtml(p.categoria)} &bull; ${stock > 0 ? `${stock} disponibles` : 'Agotado'}</div>
+                <div class="yd-product-meta">${catLabel} &bull; ${availabilityText}</div>
                 <h3 class="yd-product-name">
                   <button type="button" class="yd-product-name-btn" data-open-qv="${Store.escapeHtml(p.id)}">${Store.escapeHtml(p.nombre)}</button>
                 </h3>
@@ -317,7 +350,7 @@
                 </div>
                 <div class="mt-auto d-flex gap-2">
                   <button type="button" class="btn btn-sm ${stock > 0 ? 'btn-yd-dark' : 'btn-yd-outline'} flex-fill" data-open-qv="${Store.escapeHtml(p.id)}">
-                    ${stock > 0 ? 'Elegir talla y cantidad' : 'Ver detalle'}
+                    ${stock > 0 ? 'Ver prenda y tallas' : 'Avisarme cuando vuelva'}
                   </button>
                 </div>
               </div>
@@ -360,24 +393,27 @@
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         ui.search = searchInput.value;
-        document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.quickTerm === ui.search.trim().toLowerCase());
-        });
         renderCatalog();
       });
     }
 
     document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const term = btn.dataset.quickTerm || '';
-        ui.search = term;
-        if (searchInput) searchInput.value = term;
+        ui.quickType = btn.dataset.quickTerm || '';
         document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((b) =>
           b.classList.toggle('is-active', b === btn)
         );
         renderCatalog();
       });
     });
+
+    const sizeSelect = $('ydSizeSelect');
+    if (sizeSelect) {
+      sizeSelect.addEventListener('change', () => {
+        ui.size = sizeSelect.value || 'todas';
+        renderCatalog();
+      });
+    }
 
     const sortSelect = $('ydSortSelect');
     if (sortSelect) {
@@ -404,10 +440,16 @@
       btnClearAllFilters.addEventListener('click', () => {
         ui.category = 'todos';
         ui.season = 'todas';
+        ui.quickType = '';
+        ui.size = 'todas';
         ui.search = '';
         ui.sort = 'destacados';
         if (searchInput) searchInput.value = '';
+        if (sizeSelect) sizeSelect.value = 'todas';
         if (sortSelect) sortSelect.value = 'destacados';
+        document.querySelectorAll('#ydQuickShopStrip [data-quick-term]').forEach((b) =>
+          b.classList.toggle('is-active', (b.dataset.quickTerm || '') === '')
+        );
         document.querySelectorAll('#ydCategoryPills .yd-filter-pill').forEach((b) => {
           const on = b.dataset.cat === 'todos';
           b.classList.toggle('is-active', on);
@@ -451,32 +493,46 @@
     const stockBadge = $('qvStockBadge');
     if (stockBadge) {
       if (totalStock <= 0) {
-        stockBadge.textContent = 'Agotado';
+        stockBadge.textContent = 'Agotada por ahora';
         stockBadge.className = 'badge ms-2 text-bg-secondary';
       } else if (remaining <= 0) {
         stockBadge.textContent = `Máx. (${totalStock}) ya en bolsa`;
         stockBadge.className = 'badge ms-2 text-bg-warning text-dark';
+      } else if (totalStock <= 3) {
+        stockBadge.textContent = `Últimas ${remaining} piezas en boutique`;
+        stockBadge.className = 'badge ms-2 text-bg-danger';
       } else {
-        stockBadge.textContent = `Disponibles: ${remaining} de ${totalStock} uds`;
+        stockBadge.textContent = 'Disponible en boutique';
         stockBadge.className = 'badge ms-2 text-bg-light border text-dark';
       }
     }
 
     if (totalStock <= 0) {
-      btnAdd.disabled = true;
-      btnAdd.innerHTML = `<i class="bi bi-x-circle me-1"></i> Temporalmente Agotado`;
+      btnAdd.disabled = false;
+      btnAdd.dataset.waitlist = '1';
+      btnAdd.innerHTML = `<i class="bi bi-bell-fill me-1"></i> Avísame por WhatsApp si vuelve mi talla`;
     } else if (remaining <= 0) {
       btnAdd.disabled = true;
+      btnAdd.dataset.waitlist = '0';
       btnAdd.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Ya tienes el máximo en tu Bolsa`;
     } else {
       btnAdd.disabled = false;
+      btnAdd.dataset.waitlist = '0';
       const lineTotal = Store.formatMoney(product.precio * ui.qvQty);
-      btnAdd.innerHTML = `<i class="bi bi-bag-plus me-1"></i> Agregar ${ui.qvQty} a mi Bolsa (${lineTotal})`;
+      btnAdd.innerHTML = `<i class="bi bi-bag-plus me-1"></i> Agregar a mi Bolsa (${lineTotal})`;
     }
 
     if (wspLink) {
-      const msg = `Hola Yademar, me interesa la prenda "${product.nombre}" (${product.id}) — Cantidad: ${ui.qvQty}, Talla: ${ui.qvSize}, Color: ${ui.qvColor} (${Store.formatMoney(product.precio * ui.qvQty)}). ¿Está disponible?`;
+      const msg = `Hola Yademar, me encantó "${product.nombre}" en talla ${ui.qvSize} y color ${ui.qvColor} (${Store.formatMoney(product.precio * ui.qvQty)}). ¿Me confirmas cómo me queda o si la aparto?`;
       wspLink.href = Store.getWhatsAppUrl(msg);
+    }
+
+    const shareLink = $('btnQvShare');
+    if (shareLink) {
+      const baseHref = window.location.href.split('?')[0].split('#')[0];
+      const deepUrl = baseHref.startsWith('http') ? `${baseHref}?prenda=${encodeURIComponent(product.id)}` : '';
+      const shareMsg = `¡Mirá esta prenda en Yademar Chinandega! ✨ *${product.nombre}* (${Store.formatMoney(product.precio)})${deepUrl ? `\n${deepUrl}` : ''}`;
+      shareLink.href = Store.getWhatsAppUrl(shareMsg);
     }
   }
 
@@ -538,6 +594,38 @@
       });
 
       ui.qvRenderedProdId = p.id;
+
+      // Completa el Look (Cross-sell boutique)
+      const lookWrap = $('qvLookWrap');
+      const lookItems = $('qvLookItems');
+      if (lookWrap && lookItems) {
+        const compIds = Array.isArray(p.completarLook) ? p.completarLook : [];
+        const compProds = compIds.map((cid) => Store.getProductById(cid)).filter((cp) => cp && cp.disponible !== false && (Number(cp.stock) || 0) > 0);
+        if (compProds.length > 0) {
+          lookWrap.classList.remove('d-none');
+          lookItems.innerHTML = compProds
+            .map(
+              (cp) =>
+                `<button type="button" class="btn btn-sm btn-outline-dark d-flex align-items-center gap-2 py-1 px-2" data-look-open="${Store.escapeHtml(cp.id)}">` +
+                `<img src="${Store.escapeHtml(cp.imagenUrl)}" alt="${Store.escapeHtml(cp.nombre)}" style="width:24px;height:24px;object-fit:cover;border-radius:4px;">` +
+                `<span class="text-truncate" style="max-width:130px;font-size:0.75rem;">${Store.escapeHtml(cp.nombre)}</span>` +
+                `<strong class="text-danger" style="font-size:0.75rem;">${Store.formatMoney(cp.precio)}</strong>` +
+                `</button>`
+            )
+            .join('');
+          lookItems.querySelectorAll('[data-look-open]').forEach((lb) => {
+            lb.addEventListener('click', () => openQuickView(lb.dataset.lookOpen));
+          });
+        } else {
+          lookWrap.classList.add('d-none');
+          lookItems.innerHTML = '';
+        }
+      }
+    }
+
+    const sizeSelLabel = $('qvSizeSelectedLabel');
+    if (sizeSelLabel) {
+      sizeSelLabel.textContent = ui.qvSize ? `— Elegida: ${ui.qvSize}` : '';
     }
 
     // Actualizar precios y estados activos sin destruir DOM (mantiene foco de teclado)
@@ -584,6 +672,14 @@
   }
 
   function bindQuickViewActions() {
+    const btnToggleGuide = $('btnToggleSizeGuide');
+    const guideBox = $('qvSizeGuideBox');
+    if (btnToggleGuide && guideBox) {
+      btnToggleGuide.addEventListener('click', () => {
+        guideBox.classList.toggle('d-none');
+      });
+    }
+
     const btnDec = $('btnQvQtyDec');
     const btnInc = $('btnQvQtyInc');
     const qtyInput = $('qvQtyInput');
@@ -632,6 +728,12 @@
       btnAdd.addEventListener('click', () => {
         const p = Store.getProductById(ui.qvProductId);
         if (!p) return;
+        if (btnAdd.dataset.waitlist === '1') {
+          const waitMsg = `Hola Yademar, me encantó "${p.nombre}" en talla ${ui.qvSize || 'M'}. ¿Me avisan por favor si vuelve a ingresar?`;
+          window.open(Store.getWhatsAppUrl(waitMsg), '_blank', 'noopener');
+          Store.showToast('Abriendo aviso de reposición en WhatsApp', 'success');
+          return;
+        }
         ui.qvQty = parseInt(qtyInput.value, 10) || 1;
         const res = Store.addToCart({
           id: p.id,
@@ -657,13 +759,15 @@
   // ---- Showcase & Solicitud de Tarjeta de Regalo (Cliente) ----
   function updateClientSampleCard() {
     const amountRaw = Number($('reqGiftAmount').value);
-    const amount = Number.isFinite(amountRaw) && amountRaw > 0 ? amountRaw : 1100;
+    const amount = Number.isFinite(amountRaw) && amountRaw > 0 ? amountRaw : 1500;
     const para = ($('reqGiftPara').value || '').trim() || 'Tu destinatario';
     const de = ($('reqGiftDe').value || '').trim() || 'Tu nombre';
     const motivo = ($('reqGiftMotivo').value || 'DETALLE ESPECIAL').trim();
     const tema = $('reqGiftTema').value || 'crimson';
 
-    $('sampleAmount').textContent = `C$${Math.round(amount).toLocaleString('en-US')}`;
+    $('sampleAmount').textContent = Store.getCurrency() === 'USD'
+      ? Store.formatMoney(amount, 'USD')
+      : `C$${Math.round(amount).toLocaleString('en-US')}`;
     $('samplePara').textContent = para;
     $('sampleDe').textContent = de;
     $('sampleMotivo').textContent = motivo;
@@ -713,18 +817,25 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const amount = Math.max(200, Number($('reqGiftAmount').value) || 1100);
+      const amount = Math.max(200, Number($('reqGiftAmount').value) || 1500);
       const qty = Math.max(1, Math.min(20, parseInt($('reqGiftQty').value, 10) || 1));
       const para = ($('reqGiftPara').value || '').trim();
       const de = ($('reqGiftDe').value || '').trim();
       const motivo = $('reqGiftMotivo').value;
       const temaSelect = $('reqGiftTema');
       const temaLabel = temaSelect.options[temaSelect.selectedIndex].text;
+      const isUsd = Store.getCurrency() === 'USD';
+      const unitLabel = isUsd
+        ? `${Store.formatMoney(amount, 'USD')} (equiv. C$${Math.round(amount).toLocaleString('en-US')})`
+        : `C$${Math.round(amount).toLocaleString('en-US')}`;
+      const totalLabel = isUsd
+        ? `${Store.formatMoney(amount * qty, 'USD')} (equiv. C$${Math.round(amount * qty).toLocaleString('en-US')})`
+        : `C$${Math.round(amount * qty).toLocaleString('en-US')}`;
 
       const msg =
         `Hola Yademar, deseo solicitar ${qty} Tarjeta(s) de Regalo oficial:\n` +
-        `• Monto unitario: C$${Math.round(amount).toLocaleString('en-US')}\n` +
-        `• Total (${qty} tarjeta/s): C$${Math.round(amount * qty).toLocaleString('en-US')}\n` +
+        `• Monto unitario: ${unitLabel}\n` +
+        `• Total (${qty} tarjeta/s): ${totalLabel}\n` +
         `• Para: ${para}\n` +
         `• De: ${de}\n` +
         `• Ocasión: ${motivo}\n` +
@@ -739,17 +850,18 @@
     if (btnBagReq) {
       btnBagReq.addEventListener('click', () => {
         if (!form.reportValidity()) return;
-        const amount = Math.max(200, Number($('reqGiftAmount').value) || 1100);
+        const amount = Math.max(200, Number($('reqGiftAmount').value) || 1500);
         const qty = Math.max(1, Math.min(20, parseInt($('reqGiftQty').value, 10) || 1));
         const para = ($('reqGiftPara').value || '').trim();
         const de = ($('reqGiftDe').value || '').trim();
+        const motivo = $('reqGiftMotivo').value || 'DETALLE ESPECIAL';
         const tema = $('reqGiftTema').value;
 
         Store.addToCart({
           id: `GIFT-REQ-${Date.now().toString().slice(-4)}`,
           nombre: `Solicitud Tarjeta de Regalo (Para: ${para})`,
           precio: amount,
-          talla: `Diseño ${tema}`,
+          talla: `${motivo} · ${tema}`,
           color: `De: ${de}`,
           imagenUrl: 'logo.jpg',
           qty: qty,
@@ -784,11 +896,41 @@
   function computeBagTotals() {
     const cart = Store.getCart();
     const subtotalNio = cart.reduce((sum, item) => sum + item.precio * item.qty, 0);
+    const eligibleNio = cart
+      .filter((item) => !item.esGiftCardSolicitud)
+      .reduce((sum, item) => sum + item.precio * item.qty, 0);
+
+    const giftWrapCheck = $('bagGiftWrapCheck');
+    const hasGiftWrap = Boolean(giftWrapCheck && giftWrapCheck.checked);
+    const giftWrapNio = hasGiftWrap ? GIFT_WRAP_PRICE_NIO : 0;
+
+    const delTypeEl = $('bagDeliveryType');
+    const entregaTipo = delTypeEl ? delTypeEl.value : 'Retiro en tienda';
+    let shippingNio = 0;
+    let shippingEtaLabel = 'Retiro en tienda';
+    if (entregaTipo === 'Envío Chinandega') {
+      shippingEtaLabel = 'Mismo día';
+      shippingNio = subtotalNio >= FREE_SHIP_CHINANDEGA_NIO ? 0 : 80;
+    } else if (entregaTipo === 'Envío departamental') {
+      shippingEtaLabel = '24–48h';
+      shippingNio = 150;
+    }
+
     const gc = Store.getAppliedGiftCard();
     const gcAvailNio = gc ? Store.getGiftCardAvailableNio(gc) : 0;
-    const discountNio = Math.min(subtotalNio, gcAvailNio);
-    const totalNio = Math.max(0, subtotalNio - discountNio);
-    return { subtotalNio, discountNio, totalNio, gc, gcAvailNio };
+    const discountNio = eligibleNio > 0 ? Math.min(eligibleNio, gcAvailNio) : 0;
+    const totalNio = Math.max(0, subtotalNio - discountNio) + shippingNio + giftWrapNio;
+    return {
+      subtotalNio,
+      eligibleNio,
+      giftWrapNio,
+      shippingNio,
+      shippingEtaLabel,
+      discountNio,
+      totalNio,
+      gc,
+      gcAvailNio,
+    };
   }
 
   function safeFillField(id, value) {
@@ -887,9 +1029,51 @@
       })
     );
 
-    const { subtotalNio, discountNio, totalNio, gc } = computeBagTotals();
+    const {
+      subtotalNio,
+      giftWrapNio,
+      shippingNio,
+      shippingEtaLabel,
+      discountNio,
+      totalNio,
+      gc,
+    } = computeBagTotals();
     $('bagSubtotal').textContent = Store.formatMoney(subtotalNio);
     $('bagTotal').textContent = Store.formatMoney(totalNio);
+
+    // Barra Envío Gratis Chinandega
+    const shipBar = $('bagFreeShipBar');
+    const shipText = $('bagFreeShipText');
+    if (shipBar && shipText) {
+      const pct = Math.min(100, Math.round((subtotalNio / FREE_SHIP_CHINANDEGA_NIO) * 100));
+      shipBar.style.width = `${pct}%`;
+      shipBar.setAttribute('aria-valuenow', String(pct));
+      if (subtotalNio >= FREE_SHIP_CHINANDEGA_NIO) {
+        shipBar.classList.remove('bg-danger');
+        shipBar.classList.add('bg-success');
+        shipText.innerHTML = `<i class="bi bi-check-circle-fill text-success me-1"></i>¡Ya tienes envío gratis dentro de Chinandega!`;
+      } else {
+        shipBar.classList.add('bg-danger');
+        shipBar.classList.remove('bg-success');
+        const faltan = Math.max(0, FREE_SHIP_CHINANDEGA_NIO - subtotalNio);
+        shipText.textContent = `Te faltan ${Store.formatMoney(faltan)} para envío gratis en Chinandega`;
+      }
+    }
+
+    const wrapRow = $('bagGiftWrapRow');
+    const wrapPriceLabel = $('bagGiftWrapPriceLabel');
+    if (wrapPriceLabel) wrapPriceLabel.textContent = `+${Store.formatMoney(GIFT_WRAP_PRICE_NIO)}`;
+    if (wrapRow) {
+      wrapRow.classList.toggle('d-none', giftWrapNio <= 0);
+      if (giftWrapNio > 0) $('bagGiftWrapVal').textContent = `+${Store.formatMoney(giftWrapNio)}`;
+    }
+
+    const shipEtaEl = $('bagShippingEtaLabel');
+    const shipValEl = $('bagShippingVal');
+    if (shipEtaEl) shipEtaEl.textContent = shippingEtaLabel;
+    if (shipValEl) {
+      shipValEl.textContent = shippingNio === 0 ? 'Gratis' : Store.formatMoney(shippingNio);
+    }
 
     const discRow = $('bagDiscountRow');
     const appliedMsg = $('bagGiftAppliedMsg');
@@ -930,7 +1114,15 @@
     });
 
     const delType = $('bagDeliveryType');
-    if (delType) delType.addEventListener('change', syncDeliveryAddressRequirement);
+    if (delType) {
+      delType.addEventListener('change', () => {
+        syncDeliveryAddressRequirement();
+        renderBag();
+      });
+    }
+
+    const wrapCheck = $('bagGiftWrapCheck');
+    if (wrapCheck) wrapCheck.addEventListener('change', renderBag);
 
     const applyGift = () => {
       const input = $('bagGiftCodeInput');
@@ -984,8 +1176,10 @@
         const clienteNombre = ($('bagClientName').value || '').trim();
         const clienteTelefono = ($('bagClientPhone').value || '').trim();
         const entregaTipo = $('bagDeliveryType').value;
+        const metodoPago = ($('bagPaymentMethod') && $('bagPaymentMethod').value) || 'Efectivo';
         const direccionEntrega = ($('bagDeliveryAddress').value || '').trim();
         const notas = ($('bagOrderNotes').value || '').trim();
+        const totals = computeBagTotals();
 
         const cartSnapshot = cart.slice();
         const gc = Store.getAppliedGiftCard();
@@ -993,6 +1187,9 @@
         const res = Store.recordOrder({
           items: cartSnapshot,
           giftCardFolio: gc ? gc.folio : null,
+          shippingNio: totals.shippingNio,
+          giftWrapNio: totals.giftWrapNio,
+          metodoPago,
           clienteNombre,
           clienteTelefono,
           entregaTipo,
@@ -1010,23 +1207,28 @@
 
         const order = res.order;
         const lines = order.items.map(
-          (i) => `• ${i.qty}x ${i.nombre} (${i.talla}, ${i.color}) — ${Store.formatMoney(i.precio * i.qty)}`
+          (i) => `• ${i.qty}x ${i.nombre} (Talla ${i.talla}, ${i.color}) — ${Store.formatMoney(i.precio * i.qty)}`
         );
 
-        let msg = `Hola Yademar, deseo confirmar mi pedido ${order.id}:\n`;
-        msg += `Cliente: ${order.clienteNombre} (${order.clienteTelefono})\n`;
+        let msg = `Hola Yademar ✨ Deseo confirmar mi pedido ${order.id}:\n`;
+        msg += `Clienta/e: ${order.clienteNombre} (${order.clienteTelefono})\n`;
         msg += `Entrega: ${order.entregaTipo}${order.direccionEntrega ? ` — ${order.direccionEntrega}` : ''}\n`;
+        msg += `Pago: ${order.metodoPago}\n`;
+        if (order.giftWrapNio > 0) msg += `Extra: Caja Boutique de Regalo (+${Store.formatMoney(order.giftWrapNio)})\n`;
         if (order.notas) msg += `Notas: ${order.notas}\n`;
         msg += `\n${lines.join('\n')}\n`;
         msg += `\nSubtotal: ${Store.formatMoney(order.subtotalNio)}`;
+        if (order.giftWrapNio > 0) msg += `\nCaja Regalo: +${Store.formatMoney(order.giftWrapNio)}`;
+        msg += `\nEnvío: ${order.shippingNio > 0 ? Store.formatMoney(order.shippingNio) : 'Gratis'}`;
         if (order.giftCardFolio && order.descuentoGiftCardNio > 0) {
           msg += `\nCrédito Gift Card (${order.giftCardFolio}): -${Store.formatMoney(order.descuentoGiftCardNio)}`;
         }
-        msg += `\nTotal estimado: ${Store.formatMoney(order.totalNio)}`;
+        msg += `\nTotal final: ${Store.formatMoney(order.totalNio)}`;
 
         const wspUrl = Store.getWhatsAppUrl(msg);
 
         $('bagOrderNotes').value = '';
+        if ($('bagGiftWrapCheck')) $('bagGiftWrapCheck').checked = false;
         renderCatalog();
         renderBag();
         renderAccountModal(true);
@@ -1060,14 +1262,58 @@
     }
   }
 
-  // ---- Modal Cuenta Cliente ----
+  // ---- Modal Club VIP / Cuenta Cliente ----
   function renderAccountModal(preserveActiveInputs) {
     const user = Store.getActiveClientUser();
-    if (!user) return;
-
-    const firstName = String(user.nombre || 'Cliente').split(' ')[0];
+    const favs = Store.getActiveFavorites ? Store.getActiveFavorites() : [];
     const navLabel = $('navUserLabel');
+    const statusBadge = $('accStatusBadge');
+    const btnLogout = $('btnClientLogout');
+    const ordersList = $('accOrdersList');
+
+    const btnShareFavs = $('btnShareFavs');
+    if (btnShareFavs && !btnShareFavs.dataset.bound) {
+      btnShareFavs.dataset.bound = '1';
+      btnShareFavs.addEventListener('click', () => {
+        const curFavs = Store.getActiveFavorites ? Store.getActiveFavorites() : [];
+        if (curFavs.length === 0) {
+          Store.showToast('Agrega al menos una prenda a favoritos para compartirla', 'error');
+          return;
+        }
+        const names = curFavs.map((id) => Store.getProductById(id)).filter(Boolean).map((p) => `• ${p.nombre} (${Store.formatMoney(p.precio)})`);
+        const msg = `Hola Yademar ✨ Estas son mis prendas favoritas del catálogo:\n${names.join('\n')}`;
+        window.open(Store.getWhatsAppUrl(msg), '_blank', 'noopener');
+      });
+    }
+
+    if (!user) {
+      if (navLabel) navLabel.textContent = 'Club VIP';
+      if (statusBadge) {
+        statusBadge.textContent = 'Modo Invitada';
+        statusBadge.className = 'badge text-bg-secondary rounded-pill mb-1';
+      }
+      if (btnLogout) btnLogout.classList.add('d-none');
+      $('accActiveName').textContent = 'Exploración Libre (Sin registro)';
+      $('accActiveEmail').textContent = 'Regístrate gratis para guardar tu historial y avisos VIP';
+      $('accStatFavs').textContent = String(favs.length);
+      const guestOrders = Store.getGuestOrders ? Store.getGuestOrders() : [];
+      $('accStatOrders').textContent = String(guestOrders.length);
+      if (ordersList) {
+        ordersList.innerHTML = guestOrders.length === 0
+          ? `<div class="text-center py-4 text-muted small">Aún no has enviado pedidos en este dispositivo.</div>`
+          : guestOrders.slice(0, 5).map((o) => renderOrderCardHtml(o)).join('');
+        bindReorderButtons(ordersList, guestOrders);
+      }
+      return;
+    }
+
+    const firstName = String(user.nombre || 'VIP').split(' ')[0];
     if (navLabel) navLabel.textContent = firstName;
+    if (statusBadge) {
+      statusBadge.textContent = 'Clienta VIP';
+      statusBadge.className = 'badge text-bg-danger rounded-pill mb-1';
+    }
+    if (btnLogout) btnLogout.classList.remove('d-none');
 
     $('accActiveName').textContent = user.nombre;
     $('accActiveEmail').textContent = user.correo;
@@ -1088,29 +1334,62 @@
 
     prefillBagCheckoutFields();
 
-    const ordersList = $('accOrdersList');
     if (!ordersList) return;
     const pedidos = user.pedidos || [];
     if (pedidos.length === 0) {
       ordersList.innerHTML = `<div class="text-center py-4 text-muted small">Aún no has enviado pedidos desde esta cuenta.</div>`;
     } else {
-      ordersList.innerHTML = pedidos
-        .slice(0, 6)
-        .map((o) => {
-          const totalItems = (o.items || []).reduce((s, it) => s + (Number(it.qty) || 1), 0);
-          return `
-            <div class="p-2 px-3 rounded-3 border bg-white small">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <strong class="text-dark">${Store.escapeHtml(o.id)}</strong>
-                <span class="badge ${o.estado === 'Cancelado' ? 'text-bg-secondary' : 'text-bg-success'} rounded-pill">${Store.escapeHtml(o.estado || 'Enviado')}</span>
-              </div>
-              <div class="text-muted">${Store.formatDateDMY(o.fecha)} &bull; ${totalItems} ud(s) &bull; ${Store.escapeHtml(o.entregaTipo || 'Tienda')}</div>
-              <div class="fw-bold text-danger mt-1">Total: ${Store.formatMoney(o.totalNio)}</div>
-            </div>
-          `;
-        })
-        .join('');
+      ordersList.innerHTML = pedidos.slice(0, 6).map((o) => renderOrderCardHtml(o)).join('');
+      bindReorderButtons(ordersList, pedidos);
     }
+  }
+
+  function renderOrderCardHtml(o) {
+    const totalItems = (o.items || []).reduce((s, it) => s + (Number(it.qty) || 1), 0);
+    return `
+      <div class="p-2 px-3 rounded-3 border bg-white small">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <strong class="text-dark">${Store.escapeHtml(o.id)}</strong>
+          <span class="badge ${o.estado === 'Cancelado' ? 'text-bg-secondary' : 'text-bg-success'} rounded-pill">${Store.escapeHtml(o.estado || 'Enviado')}</span>
+        </div>
+        <div class="text-muted">${Store.formatDateDMY(o.fecha)} &bull; ${totalItems} ud(s) &bull; ${Store.escapeHtml(o.entregaTipo || 'Tienda')}</div>
+        <div class="d-flex justify-content-between align-items-center mt-1">
+          <div class="fw-bold text-danger">Total: ${Store.formatMoney(o.totalNio)}</div>
+          <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2" data-reorder-id="${Store.escapeHtml(o.id)}" style="font-size:0.75rem;">
+            <i class="bi bi-arrow-repeat me-1"></i>Volver a pedir
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindReorderButtons(container, ordersList) {
+    container.querySelectorAll('[data-reorder-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ord = ordersList.find((x) => x.id === btn.dataset.reorderId);
+        if (!ord || !Array.isArray(ord.items)) return;
+        let added = 0;
+        ord.items.forEach((it) => {
+          if (it.esGiftCardSolicitud) return;
+          const res = Store.addToCart({
+            id: it.id,
+            nombre: it.nombre,
+            precio: it.precio,
+            talla: it.talla,
+            color: it.color,
+            imagenUrl: it.imagenUrl,
+            qty: 1,
+          });
+          if (res && res.ok) added++;
+        });
+        if (added > 0) {
+          renderBag();
+          Store.showToast(`${added} prenda(s) agregada(s) nuevamente a tu bolsa`, 'success');
+        } else {
+          Store.showToast('Las prendas de ese pedido ya no tienen stock disponible', 'error');
+        }
+      });
+    });
   }
 
   function bindAccountForms() {
@@ -1187,8 +1466,10 @@
       btnLogout.addEventListener('click', () => {
         const doLogout = () => {
           Store.logoutClient();
-          syncClientAccessGate();
-          Store.showToast('Sesión cerrada. Valida tu usuario para volver a ingresar.');
+          renderAccountModal(false);
+          renderCatalog();
+          renderBag();
+          Store.showToast('Sesión VIP cerrada. Sigues explorando en modo invitada.');
         };
         const accModal = $('ydAccountModal');
         if (accModal && window.bootstrap) {
@@ -1239,29 +1520,22 @@
     }
   }
 
-  // ---- Puerta de Validación Obligatoria en Cada Acceso ----
+  // ---- Tienda Abierta en Modo Invitado (Login Opcional) ----
   function syncClientAccessGate() {
     const gate = $('ydUserAccessGate');
     const app = $('ydClientApp');
-    if (!gate || !app) return;
-
-    if (Store.isClientAuthenticated()) {
-      gate.classList.add('d-none');
-      app.classList.remove('d-none');
-      syncCurrencyButtons();
-      renderSeasons();
-      renderCatalog();
-      renderBag();
-      renderAccountModal(false);
-    } else {
-      app.classList.add('d-none');
-      gate.classList.remove('d-none');
-      const idInput = $('gateLoginId');
-      if (idInput) idInput.focus();
-    }
+    if (gate) gate.classList.add('d-none');
+    if (app) app.classList.remove('d-none');
+    syncCurrencyButtons();
+    renderSeasons();
+    renderCatalog();
+    renderBag();
+    renderAccountModal(false);
   }
 
   function bindAccessGateForms() {
+    const btnSkip = $('btnSkipGateGuest');
+    if (btnSkip) btnSkip.addEventListener('click', syncClientAccessGate);
     const gateLoginForm = $('gateLoginForm');
     if (gateLoginForm) {
       gateLoginForm.addEventListener('submit', (e) => {
@@ -1340,14 +1614,21 @@
 
     syncClientAccessGate();
 
-    Store.subscribeExternalSync(() => {
-      if (Store.isClientAuthenticated()) {
-        syncCurrencyButtons();
-        renderSeasons();
-        renderCatalog();
-        renderBag();
-        renderAccountModal(true);
+    // Abrir prenda directa si llega vía enlace compartido (?prenda=YD-07)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const prendaId = params.get('prenda');
+      if (prendaId && Store.getProductById(prendaId)) {
+        openQuickView(prendaId);
       }
+    } catch (_) {}
+
+    Store.subscribeExternalSync(() => {
+      syncCurrencyButtons();
+      renderSeasons();
+      renderCatalog();
+      renderBag();
+      renderAccountModal(true);
     });
   }
 

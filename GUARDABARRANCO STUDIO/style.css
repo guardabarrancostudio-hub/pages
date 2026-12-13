@@ -4849,6 +4849,39 @@ body.gb-calc-bar-open .whatsapp-fab {
   flex-shrink: 0;
 }
 
+.option-pill-label.is-disabled {
+  opacity: 0.48;
+  pointer-events: none;
+  filter: grayscale(0.4);
+}
+
+.calc-upgrade-hint {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  color: #CCFBF1;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.contact-director-card {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.86rem;
+  color: #CBD5E1;
+}
+
+.contact-director-card strong {
+  display: block;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 64px 0;

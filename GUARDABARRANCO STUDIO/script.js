@@ -256,26 +256,61 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Evitar doble multiplicador cuando el plan base ya contempla escala nacional/regional
-    let effectiveReachMult = reachMultiplier;
-    if (serviceVal === 'expansion') {
-      effectiveReachMult = 1.0;
-    } else if (serviceVal === 'campana360') {
-      effectiveReachMult = reachVal === 'regional' ? 1.45 : 1.0;
+    // Evitar doble multiplicador o sobrecargo ilógico en paquetes de precio fijo o escala ya incluida
+    let isOneOff = billingType === 'oneoff';
+    let effectiveReachMult = 1.0;
+    let hintMessages = [];
+
+    if (!isOneOff) {
+      if (serviceVal === 'expansion') {
+        effectiveReachMult = 1.0;
+      } else if (serviceVal === 'campana360') {
+        effectiveReachMult = reachVal === 'regional' ? 1.35 : 1.0;
+      } else if (serviceVal === 'pyme') {
+        if (reachVal === 'regional') {
+          effectiveReachMult = 1.35;
+          hintMessages.push('Para pauta multipaís en Centroamérica recomendamos el Plan Expansión CA ($1,250/mes).');
+        } else {
+          effectiveReachMult = reachMultiplier;
+        }
+      }
     }
 
+    // Desactivar adicionales redundantes o incompatibles según paquete elegido
+    calcExtraCheckboxes.forEach(checkbox => {
+      const labelEl = checkbox.closest('.option-pill-label');
+      let disableExtra = false;
+      if (checkbox.value === 'web' && (serviceVal === 'campana360' || serviceVal === 'expansion' || serviceVal === 'web')) {
+        disableExtra = true;
+      }
+      if (checkbox.value === 'dron' && isOneOff) {
+        disableExtra = true;
+      }
+      checkbox.disabled = disableExtra;
+      if (disableExtra && checkbox.checked) {
+        checkbox.checked = false;
+      }
+      if (labelEl) {
+        labelEl.classList.toggle('is-disabled', disableExtra);
+      }
+    });
+
+    let durationVal = 'mes';
     let durationMultiplier = 1.0;
     let durationName = '1 Mes';
     calcDurationRadios.forEach(radio => {
       if (radio.checked) {
+        durationVal = radio.value;
         durationMultiplier = parseFloat(radio.dataset.multiplier);
         durationName = radio.dataset.name;
       }
     });
 
-    const isOneOff = billingType === 'oneoff';
-    const effectiveDurationMult = isOneOff ? 1.0 : durationMultiplier;
-    const durationDisplay = isOneOff ? 'Pago Único (50% / 50%)' : durationName;
+    const isQuarterly = !isOneOff && durationVal === 'trimestre';
+    const effectiveDurationMult = isOneOff ? 1.0 : (isQuarterly ? 2.55 : durationMultiplier);
+    const durationDisplay = serviceVal === 'sprint'
+      ? 'Pago Único (14 Días)'
+      : (isOneOff ? 'Pago Único (50% / 50%)' : durationName);
     if (calcDurationStep) {
       calcDurationStep.classList.toggle('is-disabled-step', isOneOff);
     }
@@ -283,20 +318,29 @@ document.addEventListener('DOMContentLoaded', () => {
     let extrasTotal = 0;
     let extrasList = [];
     calcExtraCheckboxes.forEach(checkbox => {
-      if (checkbox.checked) {
+      if (!checkbox.disabled && checkbox.checked) {
         extrasTotal += parseFloat(checkbox.dataset.price);
         extrasList.push(checkbox.dataset.name);
       }
     });
 
     // Fórmula de estimación comercial
-    const totalUSD = Math.round((basePrice * effectiveReachMult * effectiveDurationMult) + extrasTotal);
+    const planSubtotalUSD = basePrice * effectiveReachMult;
+    const totalUSD = Math.round((planSubtotalUSD * effectiveDurationMult) + extrasTotal);
     const totalNIO = Math.round(totalUSD * EXCHANGE_RATE_NIO);
     const activeCurr = localStorage.getItem('gbStudioCurrency') || 'USD';
 
+    if (isQuarterly) {
+      const monthlyEquivUSD = Math.round(totalUSD / 3);
+      const savingsUSD = Math.round((planSubtotalUSD * 3) - (planSubtotalUSD * 2.55));
+      hintMessages.push(`Equivale a $${monthlyEquivUSD.toLocaleString()} USD/mes • Ahorro de $${savingsUSD.toLocaleString()} USD (15% OFF).`);
+    } else if (serviceVal === 'sprint') {
+      hintMessages.push('$50 USD acreditables si escalas a un plan mensual al día 15.');
+    }
+
     // Actualizar UI
     if (summaryServiceName) summaryServiceName.textContent = serviceName;
-    if (summaryReach) summaryReach.textContent = reachName;
+    if (summaryReach) summaryReach.textContent = isOneOff ? `${reachName} (tarifa fija)` : reachName;
     if (summaryDuration) summaryDuration.textContent = durationDisplay;
 
     if (summaryExtrasRow && summaryExtrasText) {
@@ -318,15 +362,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    const calcUpgradeHint = document.getElementById('calcUpgradeHint');
+    if (calcUpgradeHint) {
+      if (hintMessages.length > 0) {
+        calcUpgradeHint.textContent = hintMessages.join(' ');
+        calcUpgradeHint.hidden = false;
+      } else {
+        calcUpgradeHint.hidden = true;
+      }
+    }
+
     if (calcMilestonesNote) {
-      if (isOneOff) {
+      if (serviceVal === 'sprint') {
+        calcMilestonesNote.textContent = 'Pago único $145 USD • Pauta sugerida $25–$40 USD directo a Meta (0% recargo).';
+      } else if (isOneOff) {
         const anticipoUsd = Math.round(totalUSD * 0.5);
         const anticipoNio = Math.round(totalNIO * 0.5);
         calcMilestonesNote.textContent = activeCurr === 'NIO'
-          ? `Esquema 50 / 50: Inicias con C$ ${anticipoNio.toLocaleString()} NIO (~$${anticipoUsd.toLocaleString()} USD) y 50% contra entrega final.`
-          : `Esquema 50 / 50: Inicias con $${anticipoUsd.toLocaleString()} USD (~C$ ${anticipoNio.toLocaleString()} NIO) y 50% contra entrega final.`;
+          ? `Esquema 50 / 50: Inicias con C$ ${anticipoNio.toLocaleString()} NIO (~$${anticipoUsd.toLocaleString()} USD) y 50% contra entrega (+15% IVA si aplica DGI).`
+          : `Esquema 50 / 50: Inicias con $${anticipoUsd.toLocaleString()} USD (~C$ ${anticipoNio.toLocaleString()} NIO) y 50% contra entrega (+15% IVA si aplica DGI).`;
+      } else if (isQuarterly) {
+        calcMilestonesNote.textContent = 'Plan trimestral (3 meses) con 15% de ahorro • Facturación acordada al inicio + pauta directa en tu cuenta (0% recargo).';
       } else {
-        calcMilestonesNote.textContent = 'Facturación mensual sin amarres • Pauta pagada directo en tu cuenta (0% recargo).';
+        calcMilestonesNote.textContent = 'Facturación mensual sin amarres (preaviso 15 días; 3 meses si incluye Landing/Dron subsidiados) • Pauta directa (0% recargo).';
       }
     }
 
@@ -446,10 +504,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const telInput = document.getElementById('contactTel');
       const emailInput = document.getElementById('contactEmail');
       const interesSelect = document.getElementById('contactInteres');
+      const socialUrlInput = document.getElementById('contactSocialUrl');
+      const budgetSelect = document.getElementById('contactBudget');
       const nombre = nombreInput.value.trim();
       const tel = telInput.value.trim();
       const email = emailInput.value.trim();
       const interesText = interesSelect.options[interesSelect.selectedIndex].text;
+      const socialUrl = socialUrlInput ? socialUrlInput.value.trim() : '';
+      const budgetText = budgetSelect ? budgetSelect.options[budgetSelect.selectedIndex].text : 'No especificado';
       const mensaje = document.getElementById('contactMensaje').value.trim();
 
       if (!nombre) {
@@ -466,17 +528,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const whatsappMsg = [
-        '*Nuevo contacto web - Guardabarranco Studio*',
+        '*Nuevo diagnóstico comercial - Guardabarranco Studio*',
         '',
         `*Nombre:* ${nombre}`,
         `*Teléfono:* ${tel}`,
         `*Correo:* ${email || 'No proporcionado'}`,
         `*Servicio de interés:* ${interesText}`,
-        `*Mensaje:* ${mensaje || 'Deseo coordinar una sesión de diagnóstico'}`
+        `*Web / Redes:* ${socialUrl || 'No proporcionado'}`,
+        `*Presupuesto estimado:* ${budgetText}`,
+        `*Mensaje:* ${mensaje || 'Deseo coordinar mi diagnóstico comercial'}`
       ].join('\n');
       const wspUrl = `https://wa.me/50585574484?text=${encodeURIComponent(whatsappMsg)}`;
       const formEmailFallback = document.getElementById('formEmailFallback');
-      const emailSubject = `Auditoría Comercial Guardabarranco — ${nombre} (${interesText})`;
+      const emailSubject = `Diagnóstico Comercial Guardabarranco — ${nombre} (${interesText})`;
       const emailBody = whatsappMsg.replace(/\*/g, '');
 
       if (formError) formError.hidden = true;
@@ -507,13 +571,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Paquetes oficiales del catálogo (mismos precios que las fichas)
     const quizPlans = {
+      'sprint-14': { name: 'Sprint Comercial WhatsApp (14 Días)', price: 145, priceText: '$145 USD (Pago único)', nioText: '~C$ 5,310 NIO (único)' },
       'pyme-local': { name: 'Plan Impulso Pyme Local', price: 220, priceText: '$220 USD / mes', nioText: '~C$ 8,056 NIO / mes' },
-      'marca-nacional': { name: 'Plan Marca Líder Nacional', price: 580, priceText: '$580 USD / mes', nioText: '~C$ 21,239 NIO / mes' },
+      'marca-nacional': { name: 'Plan Marca Líder Nacional', price: 580, priceText: '$580 USD / mes', nioText: '~C$ 21,240 NIO / mes' },
       'expansion-ca': { name: 'Plan Expansión Centroamérica B2B', price: 1250, priceText: '$1,250 USD / mes', nioText: '~C$ 45,775 NIO / mes' },
-      'spot-dron': { name: 'Spot Publicitario & Producción Dron 4K', price: 350, priceText: '$350 USD / proyecto', nioText: '~C$ 12,817 NIO / proyecto' },
-      'branding-pack': { name: 'Branding & Packaging Comercial', price: 450, priceText: '$450 USD / proyecto', nioText: '~C$ 16,479 NIO / proyecto' },
-      'web-corp': { name: 'Sitio Web Corporativo & Catálogo Digital', price: 490, priceText: '$490 USD / proyecto', nioText: '~C$ 17,943 NIO / proyecto' },
-      'dev-studio': { name: 'Ingeniería de Software a Medida (Dev Studio)', price: 1450, priceText: 'Desde $1,450 USD (Hitos 40/30/30)', nioText: 'Desde ~C$ 53,099 NIO' }
+      'spot-dron': { name: 'Spot Publicitario y Producción Dron 4K', price: 350, priceText: '$350 USD / proyecto', nioText: '~C$ 12,817 NIO / proyecto' },
+      'branding-pack': { name: 'Branding y Empaque Comercial', price: 450, priceText: '$450 USD / proyecto', nioText: '~C$ 16,479 NIO / proyecto' },
+      'web-corp': { name: 'Sitio Web Corporativo y Catálogo Digital', price: 490, priceText: '$490 USD / proyecto', nioText: '~C$ 17,944 NIO / proyecto' },
+      'dev-studio': { name: 'Ingeniería de Software a Medida (Dev Studio)', price: 0, priceText: 'Cotización a medida (Entrevista NDA sin costo)', nioText: 'Alcance definido tras diagnóstico arquitectónico' }
     };
 
     const quizQuestions = [
@@ -599,14 +664,26 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const recommendPlan = () => {
-      const { necesidad, alcance } = quizAnswers;
+      const { necesidad, alcance, presupuesto } = quizAnswers;
       if (necesidad.v === 'software') return 'dev-studio';
-      if (necesidad.v === 'marca') return 'branding-pack';
-      if (necesidad.v === 'video') return 'spot-dron';
-      if (necesidad.v === 'web') return 'web-corp';
-      if (alcance.v === 'local') return 'pyme-local';
-      if (alcance.v === 'nacional') return 'marca-nacional';
-      return 'expansion-ca';
+
+      let ideal = 'expansion-ca';
+      if (necesidad.v === 'marca') ideal = 'branding-pack';
+      else if (necesidad.v === 'video') ideal = 'spot-dron';
+      else if (necesidad.v === 'web') ideal = 'web-corp';
+      else if (alcance.v === 'local') ideal = 'pyme-local';
+      else if (alcance.v === 'nacional') ideal = 'marca-nacional';
+
+      if (presupuesto && presupuesto.max !== null) {
+        if (presupuesto.max <= 250) {
+          return (ideal === 'pyme-local') ? 'pyme-local' : 'sprint-14';
+        }
+        if (quizPlans[ideal].price > presupuesto.max) {
+          if (ideal === 'expansion-ca' && presupuesto.max >= 580) return 'marca-nacional';
+          if (necesidad.v === 'clientes') return 'pyme-local';
+        }
+      }
+      return ideal;
     };
 
     const showQuizResult = () => {
@@ -625,12 +702,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       let budgetNote;
-      if (presupuesto.max === null) {
-        budgetNote = 'Te ayudamos a ajustar el alcance al presupuesto que tengas.';
+      if (key === 'dev-studio') {
+        budgetNote = 'Incluye Entrevista de Diagnóstico Arquitectónico sin costo (30 min · NDA) en Dev Studio para definir alcance y cotización a medida.';
+      } else if (key === 'sprint-14') {
+        budgetNote = 'Punto de entrada validado para tu presupuesto: $145 USD pago único con $50 USD acreditables si escalas a un plan mensual al día 15.';
+      } else if (presupuesto.max === null) {
+        budgetNote = 'Te ayudamos a ajustar el alcance al presupuesto que tengas o arrancar con el Sprint de 14 días ($145 USD).';
       } else if (plan.price > presupuesto.max) {
-        budgetNote = key === 'dev-studio'
-          ? `Si deseas validar antes de invertir en desarrollo completo (${plan.priceText}), puedes iniciar con nuestro Sprint 0 de Prototipo + Presupuesto Cerrado ($190 USD, 100% acreditables en Dev Studio).`
-          : `Para validar retorno antes de este paquete (${plan.priceText}), te recomendamos iniciar con nuestro Sprint Comercial WhatsApp 14 Días ($145 USD — $50 acreditables) o el Plan Impulso Pyme ($220/mes).`;
+        budgetNote = `Para validar retorno antes de este paquete (${plan.priceText}), te recomendamos iniciar con nuestro Sprint Comercial WhatsApp 14 Días ($145 USD — $50 acreditables) o el Plan Impulso Pyme ($220/mes).`;
       } else {
         budgetNote = 'Tu presupuesto encaja con este paquete.';
       }
@@ -676,6 +755,16 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('quizViewPlan').addEventListener('click', () => {
         if (key === 'dev-studio') {
           window.location.href = '../DEV%20STUDIO/index.html#estimador';
+          return;
+        }
+        if (key === 'sprint-14') {
+          const sprintRadio = document.querySelector('input[name="calcService"][value="sprint"]');
+          if (sprintRadio) {
+            sprintRadio.checked = true;
+            calculateQuote();
+          }
+          const calcSec = document.getElementById('cotizador');
+          if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth' });
           return;
         }
         const fichaBtn = document.querySelector(`.btn-ver-ficha[data-ficha="${key}"]`);
@@ -748,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
       image: 'assets/catalogo/pyme-local.jpg',
       priceUsd: '$220 USD / mes',
       priceNio: 'C$ 8,056 NIO / mes (Tasa oficial)',
-      timeline: 'Puesta en marcha en 72h hábiles',
+      timeline: 'Activación en 5 días hábiles tras briefing',
       target: 'Comercios de Chinandega, El Viejo, León y Chichigalpa',
       format: '12 Gráficas + Pauta Meta Ads + Fotografía in situ',
       resumen: 'El plan ideal para pequeños y medianos comercios de Occidente (restaurantes, talleres, clínicas veterinarias, ferreterías, farmacias y tiendas de ropa) que buscan generar prospectos diarios directos a su WhatsApp Business sin desperdiciar dinero en publicidad tradicional.',
@@ -763,9 +852,9 @@ document.addEventListener('DOMContentLoaded', () => {
       requisitos: [
         'Acceso de administrador o anunciante a la página de Facebook e Instagram comercial.',
         'Número activo con WhatsApp Business en el teléfono del encargado de ventas.',
-        'Presupuesto de pauta publicitaria adicional ($30 a $60 USD al mes recomendado).'
+        'Presupuesto de pauta publicitaria adicional ($50 a $120 USD al mes sugeridos pagados directo a Meta, 0% recargo).'
       ],
-      garantia: 'Garantía de revisión en menos de 24 horas y soporte técnico directo por chat de lunes a sábado.',
+      garantia: 'Hasta 2 rondas de ajuste en calendario mensual y soporte en horario hábil (Lun–Vie 8am–6pm, Sáb 8am–1pm). Preaviso de 15 días.',
       wspText: 'Hola Guardabarranco Studio, quiero contratar el Plan Impulso Pyme Local ($220/mes) para mi negocio.'
     },
     'marca-nacional': {
@@ -774,51 +863,51 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Plan Marca Líder Nacional',
       image: 'assets/catalogo/marca-nacional.jpg',
       priceUsd: '$580 USD / mes',
-      priceNio: 'C$ 21,239 NIO / mes (Tasa oficial)',
+      priceNio: 'C$ 21,240 NIO / mes (Tasa oficial)',
       timeline: 'Activación en 5 a 7 días hábiles',
       target: 'Empresas consolidadas, distribuidoras y marcas a nivel nacional',
-      format: '24 Piezas + 6 Reels + Dron 4K bimestral + Landing Web + CM',
-      resumen: 'Estrategia agresiva 360° para empresas nicaragüenses que compiten a nivel nacional en Managua, León, Chinandega, Matagalpa, Estelí y Masaya. Diseñado para posicionar autoridad, captar clientes mayoristas y multiplicar ventas retail.',
+      format: '24 Piezas + 6 Reels + Dron 4K bimestral + Landing Web + Gestión Redes',
+      resumen: 'Estrategia integral 360° para empresas nicaragüenses que compiten a nivel nacional en Managua, León, Chinandega, Matagalpa, Estelí y Masaya. Permanencia mínima de 3 meses si incluye Landing Page o rodaje con Dron subsidiados.',
       entregables: [
         '24 Piezas de contenido mensual: 18 artes estáticos/carruseles de alta gama + 6 videos cortos (Reels / TikToks) grabados y editados con subtítulos dinámicos.',
-        '1 Jornada bimestral de producción audiovisual con Dron DJI 4K y cámaras de cine en instalaciones del cliente o campo.',
-        'Pauta publicitaria multicanal gestionada profesionalmente en Meta Ads, Google Search y TikTok Ads.',
-        'Creación y mantenimiento de Landing Page de aterrizaje ultrarrápida para captura de prospectos calificados.',
-        'Community Manager asignado de lunes a sábado de 8:00 AM a 6:00 PM con protocolos corporativos de atención.',
-        'Dashboard interactivo en tiempo real con estadísticas de leads generados, conversiones y retorno de inversión.'
+        '1 Jornada bimestral de producción audiovisual con Dron 4K y cámara profesional en instalaciones del cliente o campo.',
+        'Pauta publicitaria multicanal gestionada profesionalmente en Meta Ads, Google Search y TikTok Ads (directo en tus cuentas, 0% recargo).',
+        'Creación y mantenimiento de Landing Page de aterrizaje optimizada para captura de prospectos calificados.',
+        'Gestión de comunidad y filtro de prospectos en horario hábil (Lun–Vie 8am–6pm, Sáb 8am–1pm) con SLA de respuesta.',
+        'Dashboard interactivo en tiempo real (Google Looker Studio) con leads generados y costo por prospecto.'
       ],
       requisitos: [
-        'Briefing inicial de 45 minutos con los directores de Guardabarranco Studio.',
+        'Briefing inicial de 45 minutos con Dirección de Cuenta de Guardabarranco Studio.',
         'Catálogo de productos o lista de servicios con especificaciones y precios.',
-        'Presupuesto de inversión en medios recomendado: $150 a $300 USD al mes.'
+        'Presupuesto de inversión en medios recomendado: $150 a $300 USD al mes directo en plataformas.'
       ],
-      garantia: 'Entrega del calendario de contenido cada día 25 de mes y revisiones ilimitadas previas a publicación.',
+      garantia: 'Entrega de calendario el día 25 de cada mes y hasta 2 rondas de ajuste por pieza. Exclusividad sectorial opcional bajo addéndum.',
       wspText: 'Hola Guardabarranco Studio, deseo coordinar una sesión estratégica para el Plan Marca Líder Nacional ($580/mes).'
     },
     'expansion-ca': {
-      tier: 'Escala Regional CA-4',
+      tier: 'Escala Centroamérica',
       badgeClass: 'tier-blue',
       title: 'Plan Expansión Centroamérica B2B',
       image: 'assets/catalogo/expansion-ca.jpg',
       priceUsd: '$1,250 USD / mes',
       priceNio: 'C$ 45,775 NIO / mes (Tasa oficial)',
-      timeline: 'Sprints bisemanales y reuniones estratégicas semanales',
-      target: 'Agroexportadoras, consorcios y cadenas comerciales en CA-4',
-      format: 'Pauta CA-4 + 2 Spots Cine Dron + Leads B2B + Soporte Ferias',
+      timeline: 'Sprints bisemanales y comité quincenal estratégico',
+      target: 'Agroexportadoras, consorcios y cadenas comerciales en Centroamérica',
+      format: '40+ Piezas + Pauta Multipaís + Audiovisual Mensual + Landing/CRM',
       resumen: 'Solución corporativa de alto impacto para marcas que exportan u operan entre Nicaragua, El Salvador, Honduras, Costa Rica y Guatemala. Enfoque riguroso en captación de distribuidores mayoristas y posicionamiento directivo.',
       entregables: [
-        'Estrategia de prospección comercial B2B en países del CA-4 dirigida a gerentes generales y jefes de compras.',
-        '2 Spots publicitarios cinematográficos por trimestre con tomas aéreas 4K, locución profesional y animación de gráficas.',
-        'Material POP publicitario y cobertura en vivo para ferias sectoriales regionales (EXPICA, ferias ganaderas y congresos).',
-        'Director Creativo Senior y Account Manager asignados exclusivamente a la cuenta.',
-        'Gestión de relaciones públicas digitales, notas de prensa en medios sectoriales de Centroamérica y prevención de crisis.',
-        'Cesión total de derechos patrimoniales y entrega de archivos fuente abiertos.'
+        '40+ piezas multiformato mensuales y pauta transfronteriza B2B en Meta, Google Ads y LinkedIn enfocada en gerencias y compras.',
+        'Producción audiovisual mensual con cobertura aérea/terrestre en plantas, bodegas o exportaciones (viáticos cotizados fuera de Occidente).',
+        'Landing pages multi-país de captura conectadas a CRM (integraciones o desarrollos a medida complejos cotizados vía Dev Studio).',
+        'Soporte para ferias sectoriales regionales (EXPICA, congresos agroindustriales) y comité quincenal de optimización de CAC.',
+        'Dirección Creativa y gestión directa de cuenta con reportes de inversión conciliados directo en tus cuentas publicitarias.',
+        'Cesión total de derechos patrimoniales al liquidar el período e incluye Acuerdo de Confidencialidad (NDA).'
       ],
       requisitos: [
         'Firma de Acuerdo de Confidencialidad bilateral (NDA).',
         'Enlace directo con la Gerencia Comercial o de Exportaciones.'
       ],
-      garantia: 'Auditoría mensual de pauta y entrega de reportes financieros certificados con conciliación de inversión publicitaria.',
+      garantia: 'Auditoría mensual de pauta con 0% recargo de agencia y exclusividad sectorial opcional bajo addéndum contractual.',
       wspText: 'Hola Guardabarranco Studio, deseo agendar una llamada ejecutiva sobre el Plan Expansión Centroamérica ($1,250/mes).'
     },
     'spot-dron': {
@@ -831,17 +920,17 @@ document.addEventListener('DOMContentLoaded', () => {
       timeline: 'Entrega final en 5 días hábiles',
       target: 'Constructoras, fincas agropecuarias, hoteles, naves industriales y eventos',
       format: '1 Spot Principal 4K (60 s) + 3 Reels 9:16 + Corrección de Color',
-      resumen: 'Producción audiovisual de primer nivel con cámaras de cine y drones 4K de última generación para capturar la magnitud de tus instalaciones, procesos agrícolas, obras civiles o eventos corporativos en cualquier parte de Nicaragua.',
+      resumen: 'Producción audiovisual cinematográfica en 4K aérea y terrestre operada bajo normativa aeronáutica vigente (sujeta a condiciones climáticas y viáticos de traslado fuera de Chinandega y León).',
       entregables: [
-        'Jornada de filmación de hasta 4 horas con piloto certificado y equipo de estabilización profesional.',
-        '1 spot comercial principal de 60 segundos en resolución 4K (16:9 horizontal) para televisión, YouTube y salas de conferencias.',
-        '3 versiones cortas verticales (9:16) con subtítulos dinámicos diseñadas específicamente para TikTok, Instagram Reels y estados de WhatsApp.',
-        'Corrección de color cinematográfica, edición de sonido envolvente y pista musical con licencia comercial internacional permanente.',
-        'Entrega en nube privada con acceso permanente y respaldo en doble soporte.'
+        'Jornada de filmación de hasta 4 horas en sitio con estabilización de cine y tomas aéreas con dron profesional 4K.',
+        '1 spot comercial principal de 60 segundos en resolución 4K (16:9 horizontal) para web, TV y salas de conferencias.',
+        '3 versiones cortas verticales (9:16) con subtítulos dinámicos diseñadas para TikTok, Instagram Reels y estados de WhatsApp.',
+        'Corrección de color cinematográfica, diseño sonoro y pista musical con licencia comercial.',
+        'Entrega digital en alta resolución con derechos comerciales de uso.'
       ],
       requisitos: [
-        'Permiso de ingreso a las instalaciones o predio a filmar.',
-        'Persona de contacto en sitio durante la jornada de filmación.'
+        'Permiso de ingreso a las instalaciones o predio a filmar y persona de enlace durante la jornada.',
+        'Coordinación de agenda sujeta a ventana climática despejada y viáticos fuera de Occidente.'
       ],
       garantia: 'Hasta 2 rondas de ajustes de edición incluidas sin costo adicional.',
       wspText: 'Hola Guardabarranco Studio, deseo cotizar una producción con Dron 4K y video cinemático ($350).'
@@ -853,23 +942,23 @@ document.addEventListener('DOMContentLoaded', () => {
       image: 'assets/catalogo/branding-pack.jpg',
       priceUsd: '$450 USD / proyecto',
       priceNio: 'C$ 16,479 NIO / proyecto',
-      timeline: 'Entrega en 10 a 12 días hábiles',
+      timeline: 'Entrega en 10 a 14 días hábiles',
       target: 'Nuevas marcas, productos de consumo masivo y rediseño de identidad',
-      format: 'Manual 25 páginas + 2 Diseños de Empaque + Troqueles + Fuentes',
-      resumen: 'Construcción integral de identidad visual: no solo un logotipo, sino todo el sistema gráfico, empaques listos para percha de supermercado (La Colonia, Palí, Maxi) y documentación técnica para registro de marca.',
+      format: 'Manual 25–30 pág. + 1 Empaque/Etiqueta + Kit Canva/Figma + Fuentes',
+      resumen: 'Construcción integral de identidad visual: no solo un logotipo, sino todo el sistema gráfico, empaque listo para percha de supermercado y documentación técnica para registro de marca.',
       entregables: [
-        '3 Propuestas conceptuales de logotipo desarrolladas desde cero según análisis de mercado.',
+        '3 Propuestas conceptuales de logotipo desarrolladas según análisis de mercado.',
         'Versiones finales aprobadas: horizontal, vertical, monograma, sello y versión monocromática.',
-        'Manual de Identidad Visual Corporativa de 25 páginas con paletas de color CMYK, RGB, Pantone, tipografías y reglas de uso.',
-        'Diseño técnico de 2 empaques o etiquetas con cotas y líneas de troquel listas para imprenta.',
-        'Diseño de papelería institucional: tarjetas de presentación, membrete, sobres, uniformes y firmas de correo.',
-        'Entrega de archivos maestros vectoriales en Adobe Illustrator (.AI), SVG, EPS, PDF para imprenta y PNG transparentes.'
+        'Manual de Identidad Visual Corporativa de 25 a 30 páginas con paletas CMYK, RGB, Pantone, tipografías y usos.',
+        'Diseño técnico de 1 empaque o etiqueta con cotas y líneas de troquel listas para imprenta.',
+        'Papelería institucional básica + kit de plantillas editables en Canva o Figma.',
+        'Archivos maestros vectoriales en Adobe Illustrator (.AI), SVG, EPS, PDF para imprenta y PNG transparentes.'
       ],
       requisitos: [
         'Llenado de cuestionario inicial de branding (valores, audiencia, competidores).',
-        'Medidas físicas y requerimientos técnicos de los empaques.'
+        'Medidas físicas y requerimientos técnicos de imprenta para el empaque.'
       ],
-      garantia: 'Garantía de satisfacción: si ninguna de las 3 primeras propuestas convence, se desarrolla una 4ta vía conceptual sin costo.',
+      garantia: 'Hasta 3 rondas de ajuste incluidas y cesión del 100% de archivos fuente al liquidar saldo.',
       wspText: 'Hola Guardabarranco Studio, deseo cotizar el desarrollo de Branding y Empaque Comercial ($450).'
     },
     'web-corp': {
@@ -878,25 +967,24 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Sitio Web Corporativo y Catálogo Digital',
       image: 'assets/catalogo/web-corp.jpg',
       priceUsd: '$490 USD / proyecto',
-      priceNio: 'C$ 17,943 NIO / proyecto',
-      timeline: 'Entrega en 7 a 10 días hábiles',
+      priceNio: 'C$ 17,944 NIO / proyecto',
+      timeline: 'Entrega en 10 a 14 días hábiles',
       target: 'Empresas y profesionales que buscan proyectar máxima solvencia comercial',
-      format: 'Hasta 5 secciones + Catálogo interactivo + WhatsApp + Hosting 1 año',
-      resumen: 'Sitio web moderno desarrollado en código limpio (HTML5/CSS3/JS puro) por los ingenieros de Dev Studio. Carga en menos de 1 segundo en redes móviles nicaragüenses, incluye catálogo de productos y cotizador directo a WhatsApp.',
+      format: 'Hasta 5 secciones + Catálogo interactivo + WhatsApp + Dominio .com 1 año',
+      resumen: 'Sitio web moderno de alta velocidad desarrollado junto a Dev Studio, con catálogo filtrable y conversión directa a WhatsApp. Para sistemas ERP, facturación DGI o apps offline, cotizamos proyecto de ingeniería aparte en Dev Studio.',
       entregables: [
         'Diseño 100% adaptable a teléfonos inteligentes, tabletas y computadoras.',
-        'Hasta 5 secciones completas (Inicio, Empresa, Catálogo de Productos o Servicios, Metodología y Contacto).',
-        'Módulo de catálogo interactivo con buscador en vivo por palabras clave y filtros de categoría.',
-        'Botón flotante y acceso rápido directo para atención inmediata de prospectos por WhatsApp.',
-        'Optimización técnica de SEO local (Google Search Console y Google Maps) para aparecer en búsquedas de Nicaragua.',
-        'Dominio .com o .net y alojamiento en la nube de alta velocidad con certificado SSL HTTPS por 1 año.',
-        'Sesión de capacitación virtual para administración y actualización de contenidos.'
+        'Hasta 5 secciones estructuradas (Inicio, Empresa, Catálogo de Productos/Servicios, Metodología y Contacto).',
+        'Módulo de catálogo interactivo con filtros de categoría y botones directos a WhatsApp Business.',
+        'Optimización técnica de SEO local (Google Search Console, Meta Pixel y Google Analytics 4).',
+        'Dominio .com y hosting SSL ultrarrápido por 1 año incluido (renovación año 2 al costo con proveedor; .ni al costo).',
+        'Sesión de capacitación virtual para actualización de contenidos.'
       ],
       requisitos: [
         'Logotipo en alta resolución, textos descriptivos del negocio y fotografías de productos o proyectos.',
         'Designación de una persona de contacto para aprobaciones intermedias.'
       ],
-      garantia: 'Garantía técnica de 6 meses contra errores de código y 99.9% de tiempo de actividad del servidor.',
+      garantia: 'Garantía técnica de 6 meses contra errores de código. Cambios estructurales o módulos software vía Dev Studio.',
       wspText: 'Hola Guardabarranco Studio, deseo contratar el Sitio Web Corporativo y Catálogo Digital ($490).'
     }
   };
@@ -949,7 +1037,10 @@ document.addEventListener('DOMContentLoaded', () => {
           modalTitle.textContent = data.title;
         }
 
-        // Render dynamic body
+        // Render dynamic body honoring active currency
+        const activeModalCurr = localStorage.getItem('gbStudioCurrency') || 'USD';
+        const modalPrimaryPrice = activeModalCurr === 'NIO' ? data.priceNio : data.priceUsd;
+        const modalSecondaryPrice = activeModalCurr === 'NIO' ? data.priceUsd : data.priceNio;
         if (modalContent) {
           modalContent.innerHTML = `
             ${data.image ? `<div class="ficha-hero-image"><img src="${data.image}" alt="${data.title}"></div>` : ''}
@@ -963,11 +1054,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="ficha-price-box">
               <div>
                 <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c-azul-marino); font-weight: 700; display: block;">Inversión Transparente</span>
-                <span class="ficha-price-primary">${data.priceUsd}</span>
+                <span class="ficha-price-primary">${modalPrimaryPrice}</span>
               </div>
               <div class="text-end">
-                <span class="ficha-price-secondary">${data.priceNio}</span>
-                <span style="display: block; font-size: 0.78rem; color: var(--c-gris-500);">Factura y recibo oficial de ley</span>
+                <span class="ficha-price-secondary">${modalSecondaryPrice}</span>
+                <span style="display: block; font-size: 0.78rem; color: var(--c-gris-500);">Factura fiscal DGI (+15% IVA si aplica)</span>
               </div>
             </div>
 
